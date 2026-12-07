@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "ed2627ml"
+assignment: "ap-project"
+owner:
+  username: "marmatariin"
+  id: 182500055
+  accepted_at: "2026-11-22T09:22:36Z"
+source:
+  owner: "ML-ED-26-27"
+  owner_id: 336654093
+  repo: "ap-project-template"
+  branch: "main"

@@ -1,0 +1,9 @@
+# Dades i memòria cau (no es pugen mai)
+data/
+cache/
+W1/cache/
+W2/cache/
+__pycache__/
+*.pkl
+*.joblib
+.DS_Store

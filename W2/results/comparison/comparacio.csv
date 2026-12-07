@@ -1,0 +1,4 @@
+feature,dim_frame,n_fft,overlap,k,val_acc,std_llavors,val_macro_f1,se_binomial,n_llavors,millor_classificador,clf_val_acc,clf_val_macro_f1,top2,top3
+mfcc,20,512,0.5,500,0.7178,0.0192,0.7144,0.0367,3,"SVM-RBF (C=10, γ=scale)",0.7533,0.748,0.86,0.96
+mel,40,512,0.5,500,0.7111,0.0154,0.7069,0.037,3,Random Forest (200),0.72,0.7147,0.8867,0.9333
+img,64,-,-,50,0.5911,0.0234,0.5905,0.0401,3,Random Forest (200),0.5933,0.5944,0.76,0.8333

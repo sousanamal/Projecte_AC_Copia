@@ -1,0 +1,9 @@
+{
+  "feature": "mfcc",
+  "n_fft": 512,
+  "overlap": 0.5,
+  "k": 500,
+  "origen_configuracio": "millor del sweep (validation)",
+  "classificador": "RandomForest(300 arbres) sobre histogrames BoAW",
+  "dades": "train per ajustar, validation per avaluar"
+}
