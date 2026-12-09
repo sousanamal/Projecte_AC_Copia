@@ -54,7 +54,13 @@ El que es valora no és el valor d'accuracy sinó **cada decisió de disseny i l
 │   │   ├── results/             <- sweep/ confidence/ classifiers/ comparison/ (una carpeta per característica)
 │   │   └── README.md
 │   ├── BlocB/                   <- (pendent) entrenament no supervisat; reutilitza BlocA/src
-│   └── BlocC/                   <- (pendent) FMA subset, split per artista; src/ propi
+│   └── BlocC/                   <- ✅ Split per artista sobre FMA (hiphop, pop, rock), mateix format que el Bloc A
+│       ├── src/                 <- config, metadata, cleaning (MP3), split (per artista), data (K-fold agrupat), features, boaw, cv, pipeline
+│       ├── experiments/
+│       │   ├── 01_split_per_artista.py <- crea results/split.json (70/15/15 per artista) + informe
+│       │   └── _common.py
+│       ├── results/             <- split.json i split/ (informe, taules, gràfiques)
+│       └── README.md
 └── W4/                          <- Setmana 4 (pendent): test fora de distribució + producte final
 ```
 
@@ -96,6 +102,10 @@ python W2/experiments/01_sweep.py --feature mfcc --plots-only
 # Setmana 3 · Bloc A (des de l'arrel del repositori)
 python W3/BlocA/experiments/00_run_all.py --quick   # prova ràpida
 python W3/BlocA/experiments/00_run_all.py           # complet: escombrat K-fold + confiança + classificadors ajustats + comparació (mfcc, mel, img)
+
+# Setmana 3 · Bloc C (des de l'arrel del repositori)
+python descarregar_dades/download_fma_subset.py     # àudio FMA -> data/fma_subset (si no el teniu)
+python W3/BlocC/experiments/01_split_per_artista.py # split per artista (70/15/15) + informe -> W3/BlocC/results/
 ```
 
 `02_confidence.py` i `03_classifiers.py` agafen **automàticament la millor configuració** del sweep de la característica
@@ -120,9 +130,16 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 * El diccionari acústic (escalat + K-Means) es **reajusta dins de cada fold**, només amb frames del train del fold.
 * L'ajust de classificadors (A4) usa **K-fold imbricat**: cerca interior de 3 folds dins de cada fold exterior.
 
+##### W3 · Bloc C (FMA, split per artista)
+
+* Subconjunt FMA (3000 clips: hiphop, pop, rock) amb metadades d'artista (`fma_subset_metadata.csv`).
+* **Es reparteixen artistes, no pistes**: 70 / 15 / 15 de pistes i mateixa proporció de gèneres a cada conjunt (`W3/BlocC/results/split.json`, mateix format que el de W2). Cap artista és a dos conjunts.
+* K-fold (5) sobre train+validation amb `StratifiedGroupKFold` (agrupat per artista); el diccionari es reajusta dins de cada fold, com al Bloc A.
+* Les dades surten en el mateix format que les d'entrada del Bloc A (`get_valid_files`, `get_data`, `get_bovw_dataset`), de manera que es reutilitzen els mateixos experiments.
+
 ##### Limitacions conegudes
 
-* GTZAN conté repeticions i múltiples clips del mateix artista, i **no té metadades d'artista**: no es pot partir per artista. Els resultats dins de GTZAN poden ser optimistes; el Bloc C de W3 (FMA, split per artista) i el test fora de distribució de W4 quantificaran quant. **K-fold no soluciona aquesta fuga.**
+* GTZAN conté repeticions i múltiples clips del mateix artista, i **no té metadades d'artista**: no es pot partir per artista. Els resultats dins de GTZAN poden ser optimistes; el Bloc C de W3 (FMA, split per artista) i el test fora de distribució de W4 quantificaran quant. **K-fold no soluciona aquesta fuga.** El Bloc C (FMA) sí que té artista i parteix per artista.
 * Amb ~150 pistes a validation (W2), diferències d'1-3 punts d'accuracy són soroll; K-fold (W3) redueix aquest soroll però els folds no són independents: «supera el soroll» (|Δ| > 2·EE) és un criteri orientatiu.
 * Triar la millor de moltes configuracions sobre les mateixes dades infla lleugerament el resultat; per això les xifres de validation/K-fold no són una estimació final (el test queda reservat).
 
@@ -153,6 +170,14 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 | MFCC vs log-mel vs imatge | _pendent_ (`results/comparison/analisi.md`) |
 | Confiança (out-of-fold) | _pendent_ (`results/confidence/<feature>/`) |
 | Classificadors ajustats | _pendent_ (`results/classifiers/<feature>/analisi.md`) |
+
+### Resum de resultats de la Setmana 3 · Bloc C
+
+| | Resultat |
+| ------ | ------ |
+| Split per artista (FMA, 3000 pistes, 932 artistes) | train 2100 / val 450 / test 450 (70.0 / 15.0 / 15.0%), 700/150/150 pistes per gènere a cada conjunt; **0 artistes compartits** |
+| Fuga amb un split aleatori per pistes | 80.9% de val i 78.9% de test tindrien l'artista a train |
+| Accuracy amb split per artista | _pendent_ (cal executar el pipeline d'A sobre FMA) |
 
 --------------------------------------------------------------------------------
 
@@ -388,6 +413,30 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 **Experiment.** `W3/BlocA/src/pipeline.py` exposa `get_bovw_dataset(feature)`: retorna histogrames de totes les pistes, etiquetes (només per avaluar els clústers), els mateixos folds i la configuració usada. Provat amb dades sintètiques. Link: [W3/BlocA/src/pipeline.py](W3/BlocA/src/pipeline.py)  
 **Result.** Funciona i s'usa igual des de qualsevol bloc (`sys.path.insert(0, "W3/BlocA")`; exemple a `W3/BlocA/README.md`).  
 **Decision.** El Bloc B importa `src.pipeline` d'A en lloc de copiar-lo. Si cal validar el clustering per folds, es reajusta el diccionari dins de cada fold amb `src/cv.py`. El Bloc C tindrà un `src/` propi perquè canvien la càrrega de dades i la partició (per artista).  
+**Owner.** *(assignar)*
+
+--------------------------------------------------------------------------------
+
+#### D12 · Split per artista sobre FMA (Setmana 3 · Bloc C)
+
+**Problem.** Si cançons del mateix artista són a train i a validation/test, el model pot reconèixer l'artista i no el gènere, i l'accuracy surt inflada. GTZAN no té metadades d'artista, de manera que no es pot partir per artista (D1, D9).  
+**Hypothesis.** Amb les metadades d'artista de FMA es pot construir una partició 70/15/15 (com al Bloc A) on cap artista és a dos conjunts, mantenint la proporció de gèneres a cada conjunt, tot i que els artistes tenen mides molt diferents (1-68 pistes). Un split aleatori per pistes, en canvi, tindria fuga per artista en la majoria de pistes de validation i test.  
+**Experiment.** Es reparteixen **artistes** (no pistes) amb un greedy aleatoritzat + cerca local (300 reinicis) que minimitza el khi-quadrat entre les pistes de cada conjunt × gènere i l'objectiu 70/15/15. El K-fold (5) sobre train+validation és `StratifiedGroupKFold` agrupat per artista. Es comprova (asserció) que cap artista és a dos conjunts ni a train i validation d'un mateix fold, i es compara amb un split aleatori estratificat per pistes. Les dades es deixen en el mateix format que les del Bloc A (`get_valid_files`, `get_data`, `get_bovw_dataset`). Link: [W3/BlocC/experiments/01_split_per_artista.py](W3/BlocC/experiments/01_split_per_artista.py), [W3/BlocC/src/split.py](W3/BlocC/src/split.py), [W3/BlocC/src/data.py](W3/BlocC/src/data.py)  
+**Result.** Dades a `W3/BlocC/results/split.json` i `W3/BlocC/results/split/` (`analisi.md`, `resum_conjunts.csv`, `resum_folds.csv`, `split_artistes.csv`, `01_composicio_conjunts.png`, `02_pistes_per_artista.png`). Xifres calculades només amb les metadades (3000 pistes); es refan executant l'script amb l'àudio descarregat.
+
+| Conjunt | Pistes | % pistes | Artistes | hiphop / pop / rock |
+| ------ | ------ | ------ | ------ | ------ |
+| train | 2100 | 70.0% | 652 | 700 / 700 / 700 |
+| val | 450 | 15.0% | 139 | 150 / 150 / 150 |
+| test | 450 | 15.0% | 141 | 150 / 150 / 150 |
+
+* **Cap artista compartit** entre train, val i test (0), ni entre train i validation de cap dels 5 folds (≈ 510 pistes i ≈ 158 artistes per fold de validació, 170 pistes per gènere).
+* **El problema és real a FMA:** amb un split aleatori per pistes (mateixes fraccions, estratificat per gènere) el 80.9% de les pistes de validation i el 78.9% de les de test tindrien un artista que també és a train.
+* Hi ha 932 artistes, 491 amb una sola pista; el més gran en té 68. 7 artistes tenen pistes a dos gèneres: es mantenen junts i cada pista conserva el seu gènere.
+* La proporció de gèneres és exacta (700/150/150) gràcies als molts artistes petits; amb una altra llavor o menys artistes petits podria desviar-se uns quants clips.
+* **Limitacions:** l'agrupament és pel nom d'artista (col·laboracions i àlies poden deixar fuga residual); només 3 gèneres (atzar 33%, no 10%), de manera que no es pot comparar numèricament amb GTZAN; no es controlen altres fonts de fuga (àlbum, sessió).
+
+**Decision.** S'usa aquest split (`W3/BlocC/results/split.json`, llavor 42) com a partició fixa de FMA; el test no es toca fins a l'avaluació final i no es refà amb `--force`. Pendent: executar el pipeline del Bloc A sobre FMA (`BlocC/README.md`) i comparar l'accuracy amb un split aleatori per quantificar quant la inflava la fuga per artista.  
 **Owner.** *(assignar)*
 
 --------------------------------------------------------------------------------
