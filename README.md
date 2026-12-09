@@ -40,7 +40,21 @@ El que es valora no és el valor d'accuracy sinó **cada decisió de disseny i l
 │   │   ├── classifiers/<feature>/ <- 03_classifiers.py: mètriques, matrius de confusió, comparació
 │   │   └── comparison/          <- 04_compare_features.py: MFCC vs log-mel vs imatge
 │   └── README.md
-├── W3/                          <- Setmana 3 (pendent): model millorat + clustering/recomanador
+├── W3/                          <- Setmana 3: tres blocs (cadascun amb el seu README)
+│   ├── README.md
+│   ├── BlocA/                   <- ✅ Refinament del classificador (mateixos experiments que W2)
+│   │   ├── src/                 <- config, neteja, features (MFCC, mel, imatge-SIFT), data (K-fold), boaw, cv, pipeline
+│   │   ├── experiments/
+│   │   │   ├── 00_run_all.py         <- executa tot (mfcc, mel, img) i la comparació
+│   │   │   ├── 01_sweep.py           <- D7/D8: k, finestra, solapament (K-fold)
+│   │   │   ├── 02_confidence.py      <- confiança, top-k, fiabilitat (out-of-fold)
+│   │   │   ├── 03_classifiers.py     <- D10: LogReg, RF, SVM ajustats (K-fold imbricat)
+│   │   │   ├── 04_compare_features.py<- MFCC vs log-mel vs imatge-SIFT
+│   │   │   └── inspect_image.py, _common.py, sweep_plots.py
+│   │   ├── results/             <- sweep/ confidence/ classifiers/ comparison/ (una carpeta per característica)
+│   │   └── README.md
+│   ├── BlocB/                   <- (pendent) entrenament no supervisat; reutilitza BlocA/src
+│   └── BlocC/                   <- (pendent) FMA subset, split per artista; src/ propi
 └── W4/                          <- Setmana 4 (pendent): test fora de distribució + producte final
 ```
 
@@ -50,7 +64,7 @@ El que es valora no és el valor d'accuracy sinó **cada decisió de disseny i l
 | ------ | ------ | ------ |
 | Àudio GTZAN (1000 clips de 30 s, 10 gèneres) | [Kaggle · GTZAN Dataset](https://www.kaggle.com/datasets/andradaolteanu/gtzan-dataset-music-genre-classification/data) | `descarregar_dades/download_data.py` |
 | Espectrogrames (imatges) del mateix dataset | idem | `descarregar_dades/download_spectrograms.py` |
-| Subconjunt FMA (només W4) | [Free Music Archive](https://github.com/mdeff/fma) | `descarregar_dades/download_fma_subset.py` |
+| Subconjunt FMA (W3-Bloc C i W4) | [Free Music Archive](https://github.com/mdeff/fma) | `descarregar_dades/download_fma_subset.py` |
 
 **No es pugen les dades al repositori.** Cal un token de Kaggle ([https://www.kaggle.com/settings](https://www.kaggle.com/settings) → *Create New Token* → `~/.kaggle/kaggle.json`; a Windows `C:\Users\<usuari>\.kaggle\`). Els dos scripts de GTZAN baixen el mateix zip (~1.2 GB) i guarden el resultat a `data/`.
 
@@ -61,7 +75,7 @@ Nota coneguda: `jazz/jazz.00054.wav` està corrupte; la neteja automàtica el de
 ```bash
 pip install -r requirements.txt            # o: conda env create -f environment.yml
 python descarregar_dades/download_data.py
-python descarregar_dades/download_spectrograms.py   # opcional (només si s'usa --feature img)
+python descarregar_dades/download_spectrograms.py   # necessari per a la imatge (característica img, W2 i W3)
 
 # Setmana 1 (baseline)
 python W1/main.py
@@ -78,25 +92,39 @@ python W2/experiments/04_compare_features.py                 # D4: comparació M
 
 # Refer només les gràfiques d'un sweep ja executat (no recalcula res):
 python W2/experiments/01_sweep.py --feature mfcc --plots-only
+
+# Setmana 3 · Bloc A (des de l'arrel del repositori)
+python W3/BlocA/experiments/00_run_all.py --quick   # prova ràpida
+python W3/BlocA/experiments/00_run_all.py           # complet: escombrat K-fold + confiança + classificadors ajustats + comparació (mfcc, mel, img)
 ```
 
 `02_confidence.py` i `03_classifiers.py` agafen **automàticament la millor configuració** del sweep de la característica
 triada; es pot forçar amb `--n_fft`, `--overlap` i `--k`. Cada resultat porta un `config.json` amb la configuració usada.
 
-La primera execució de cada configuració de finestra calcula les característiques i les desa a `W2/cache/`; les següents són immediates.
+La primera execució de cada configuració de finestra calcula les característiques i les desa a `W2/cache/` (`W3/BlocA/cache/` per a W3); les següents són immediates.
+Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 
-#### Metodologia de validació (W2)
+#### Metodologia de validació
+
+##### W2
 
 * Partició **estratificada 70 / 15 / 15** (`train` / `validation` / `test`), desada a `W2/results/split.json` perquè tothom usi exactament els mateixos fitxers.
 * Els hiperparàmetres (`k`, finestra, `C`, `gamma`...) es trien **només a validation**.
 * **Test no es toca** fins a l'avaluació final.
 * El diccionari acústic (escalat + K-Means) s'ajusta **només amb frames de train**.
 
+##### W3 · Bloc A
+
+* **El test és el mateix que a W2** (`W2/results/split.json`) i continua sense tocar-se.
+* Sobre train+validation (≈ 85% de les pistes) es fa **K-fold estratificat (K=5)**, amb els **mateixos folds** per a totes les configuracions (comparacions aparellades).
+* El diccionari acústic (escalat + K-Means) es **reajusta dins de cada fold**, només amb frames del train del fold.
+* L'ajust de classificadors (A4) usa **K-fold imbricat**: cerca interior de 3 folds dins de cada fold exterior.
+
 ##### Limitacions conegudes
 
-* GTZAN conté repeticions i múltiples clips del mateix artista, i **no té metadades d'artista**: no es pot partir per artista. Els resultats dins de GTZAN poden ser optimistes; el test fora de distribució (W4, FMA) quantificarà quant.
-* Amb ~150 pistes a validation, diferències d'1-3 punts d'accuracy són soroll; per això es repeteix amb diverses llavors (`--seeds 3`).
-* Triar la millor de moltes configuracions sobre la mateixa validation infla lleugerament el resultat; per això les xifres de validation no són una estimació final (el test queda reservat).
+* GTZAN conté repeticions i múltiples clips del mateix artista, i **no té metadades d'artista**: no es pot partir per artista. Els resultats dins de GTZAN poden ser optimistes; el Bloc C de W3 (FMA, split per artista) i el test fora de distribució de W4 quantificaran quant. **K-fold no soluciona aquesta fuga.**
+* Amb ~150 pistes a validation (W2), diferències d'1-3 punts d'accuracy són soroll; K-fold (W3) redueix aquest soroll però els folds no són independents: «supera el soroll» (|Δ| > 2·EE) és un criteri orientatiu.
+* Triar la millor de moltes configuracions sobre les mateixes dades infla lleugerament el resultat; per això les xifres de validation/K-fold no són una estimació final (el test queda reservat).
 
 --------------------------------------------------------------------------------
 
@@ -111,6 +139,20 @@ La primera execució de cada configuració de finestra calcula les característi
 | Classificadors | SVM ≈ regressió logística ≈ Random Forest (0.71-0.75 a MFCC); kNN i Naive Bayes clarament pitjors |
 | Confiança | Top-3 ≈ 96% (MFCC); probabilitats del RF sota-confiades (ECE ≈ 0.25) |
 | Pendent | Ampliar la graella (k, n_fft), calibrar probabilitats, ajustar hiperparàmetres amb CV, revisar les imatges, gèneres més confosos |
+
+### Resum de resultats de la Setmana 3 · Bloc A
+
+> ⏳ **Pendent d'executar amb GTZAN.** El codi és el de W2 amb els canvis de la guia i està provat de punta a punta
+> (amb dades sintètiques). Cal executar `python W3/BlocA/experiments/00_run_all.py` i omplir aquesta taula amb els
+> `analisi.md` de `W3/BlocA/results/`.
+
+| | Resultat (K-fold 5 sobre train+val, mitjana ± std entre folds) |
+| ------ | ------ |
+| Imatge: SIFT vs columnes (W2: 0.591) | _pendent_ (`results/sweep/img/`, `results/comparison/`) |
+| Millor k i finestra (MFCC) | _pendent_ (`results/sweep/mfcc/analisi.md`) |
+| MFCC vs log-mel vs imatge | _pendent_ (`results/comparison/analisi.md`) |
+| Confiança (out-of-fold) | _pendent_ (`results/confidence/<feature>/`) |
+| Classificadors ajustats | _pendent_ (`results/classifiers/<feature>/analisi.md`) |
 
 --------------------------------------------------------------------------------
 
@@ -250,7 +292,7 @@ La primera execució de cada configuració de finestra calcula les característi
 
 | Classificador | MFCC (k=500) | Log-mel (k=500) | Imatge (k=50) | Notes |
 | ------ | ------ | ------ | ------ | ------ |
-| SVM-RBF | **0.753** (C=10, γ=scale) | 0.680 | 0.593 (C=10, γ=0.01) | L'únic ajustat a validation |
+| SVM-RBF | **0.753** (C=10, γ=scale) | 0.680 | 0.593 (C=10, γ=0.01) | L'únic ajustat a validació |
 | Regressió logística | 0.747 | 0.680 | 0.480 | C=1 fix |
 | Random Forest (200) | 0.707 | **0.720** | **0.593** | Sense escalat |
 | kNN (k=5) | 0.627 | 0.553 | 0.400 | |
@@ -262,6 +304,90 @@ La primera execució de cada configuració de finestra calcula les característi
 * **Cautela:** només l'SVM s'ha ajustat a validation (16 combinacions), de manera que el seu valor és lleugerament optimista; RF, regressió logística i kNN no s'han ajustat. Que la regressió logística sense ajustar iguali l'SVM suggereix que hi ha marge amb més regularització.
 
 **Decision.** La hipòtesi «SVM supera RF» **no es confirma** (només a MFCC i dins del soroll); la de «Gaussian NB és el més feble» es confirma a MFCC i log-mel. Descartem kNN i Gaussian NB. Per a W3 continuem amb **SVM-RBF, regressió logística i Random Forest** sobre MFCC, ajustant-ne els hiperparàmetres amb validació creuada sobre train (no només amb validation) i amb més regularització per reduir el sobreajust.  
+**Owner.** *(assignar)*
+
+--------------------------------------------------------------------------------
+
+#### D7 · Imatge: patrons 2D amb SIFT en lloc de columnes (Setmana 3 · Bloc A)
+
+**Problem.** A W2 l'espectrograma-imatge rendia ≈ 12 punts pitjor que l'àudio (0.591 vs 0.711). Cada **columna** de la imatge (≈ 69 ms) es tractava com un frame, però una columna és un tall vertical sense context: els patrons (línies d'harmònics, atacs, textures) es perden.  
+**Hypothesis.** Si en lloc de columnes es busquen **patrons 2D** (descriptors SIFT en una graella de punts) i el vocabulari s'entrena amb K-Means sobre aquests descriptors del train, l'histograma captarà estructura 2D i reduirà la diferència amb l'àudio.  
+**Experiment.** Característica `img` canviada a SIFT dens (`SIFT_STEP=12`, `SIFT_SIZE=16`), mateix BoAW, mateix Random Forest, mateix K-fold (5) que a la resta de característiques; només varia `k` ∈ {50, 100, 200, 500, 1000}. Comparació amb MFCC i log-mel (`04_compare_features.py`). Es comprova a `inspect_image.py` si les imatges tenen marges. Link: [W3/BlocA/experiments/01_sweep.py](W3/BlocA/experiments/01_sweep.py), [W3/BlocA/src/features.py](W3/BlocA/src/features.py)  
+**Result.** ⏳ *Pendent d'executar.* Dades a `W3/BlocA/results/sweep/img/` i `W3/BlocA/results/comparison/`.
+
+| Característica | Millor configuració | Accuracy K-fold (± std) | Macro F1 | Notes |
+| ------ | ------ | ------ | ------ | ------ |
+| Imatge · columnes (W2) | k=50 | 0.591 ± 0.023 (validació única) | 0.591 | referència |
+| Imatge · SIFT | | | | |
+| MFCC | | | | |
+| Log-mel | | | | |
+
+**Decision.** *(Completar amb `comparison/analisi.md`. Si SIFT no supera el soroll, mirar `exemple_imatge.png` per marges/eixos, ajustar `IMAGE_CROP` i repetir abans de descartar la imatge.)*  
+**Owner.** *(assignar)*
+
+--------------------------------------------------------------------------------
+
+#### D8 · Finestra i k: graella reduïda i K-fold (Setmana 3 · Bloc A)
+
+**Problem.** A W2 l'òptim era a la vora de la graella (k=500 màxim; n_fft=512 mínim) i n_fft/solapament canviaven alhora el nombre de frames per pista, de manera que no es podia separar «finestra curta» de «més frames». A més, la graella incloïa valors ja descartats (n_fft 2048-4096, solapament 0 i 25%).  
+**Hypothesis.** (1) Augmentar k per sobre de 500 millora o confirma la saturació, i finestres de 256 competeixen amb 512. (2) Si l'avantatge de les finestres curtes ve només del nombre de frames, finestres diferents amb el **mateix hop** rendiran igual.  
+**Experiment.** Mateix escombrat que a W2 amb Random Forest fix, però amb K-fold (5) i graella reduïda: k ∈ {200, 500, 1000, 2000}, n_fft ∈ {256, 512, 1024}, solapament ∈ {50, 75}% (24 configuracions) per a MFCC i log-mel. Els parells 256/50% ↔ 512/75% i 512/50% ↔ 1024/75% tenen el mateix hop (control). Link: [W3/BlocA/experiments/01_sweep.py](W3/BlocA/experiments/01_sweep.py)  
+**Result.** ⏳ *Pendent d'executar.* Dades a `W3/BlocA/results/sweep/{mfcc,mel}/` (`analisi.md`, `ranking.csv`, `01_k.png`, `02a/02b`, `03a/03b`, `04a/04b`, `05a/05b`).
+
+| Configuració | Accuracy K-fold (± std) | Notes |
+| ------ | ------ | ------ |
+| `k=500, n_fft=512, 50%` (millor de W2: 0.718 amb una validació) | | |
+| Millor de W3 | | |
+| Control de hop (parells) | | |
+
+**Decision.** *(Completar amb `sweep/mfcc/analisi.md`: configuració que s'usa a D10 i al Bloc B; si l'òptim torna a ser a la vora, ampliar la graella.)*  
+**Owner.** *(assignar)*
+
+--------------------------------------------------------------------------------
+
+#### D9 · K-fold en lloc d'una única validació (Setmana 3 · Bloc A)
+
+**Problem.** Amb 150 pistes de validació l'error estàndard era ≈ ±3.7 punts: moltes diferències de W2 eren indistingibles del soroll, i només una part de les dades servia per avaluar.  
+**Hypothesis.** K-fold (5) sobre train+validation avalua cada pista un cop (≈ 850 pistes), redueix el soroll de l'estimació i permet comparar configuracions de forma aparellada. El diccionari K-Means s'ha de reajustar dins de cada fold perquè no hi hagi fuga.  
+**Experiment.** Tots els experiments de W3 (escombrat, confiança, classificadors) usen els mateixos 5 folds estratificats sobre train+validation; el **test és el de W2 i no es toca**. La configuració `k=500, n_fft=512, 50%` forma part de la graella de D8, així que es pot comparar directament amb el 0.718 de W2. Link: [W3/BlocA/src/data.py](W3/BlocA/src/data.py), [W3/BlocA/src/cv.py](W3/BlocA/src/cv.py)  
+**Result.** ⏳ *Pendent d'executar.* Es veu a `sweep/mfcc/analisi.md` (error estàndard binomial amb ≈ 850 pistes i std entre folds).
+
+| | W2 (una validació) | W3 (K-fold) |
+| ------ | ------ | ------ |
+| Pistes per avaluar | 150 | ≈ 850 |
+| Error estàndard binomial | ≈ ±3.7 pts | |
+| `k=500, n_fft=512, 50%` | 0.718 | |
+
+**Decision.** *(Completar. Recordar que K-fold no elimina la fuga per artista de GTZAN: només el Bloc C la mesura.)*  
+**Owner.** *(assignar)*
+
+--------------------------------------------------------------------------------
+
+#### D10 · Ajust dels 3 millors classificadors amb K-fold imbricat (Setmana 3 · Bloc A)
+
+**Problem.** A W2 només l'SVM s'havia ajustat (16 combinacions a validation, gamma absoluta que mai va explorar per sota de `scale`), RF i regressió logística tenien hiperparàmetres fixos i el sobreajust era enorme (train ≈ 0.999 vs val ≈ 0.70-0.75).  
+**Hypothesis.** Més regularització (C petit a la regressió logística, `min_samples_leaf`/`max_features` al RF, gamma més petita a l'SVM) reduirà la diferència train−val i millorarà l'accuracy uns quants punts, sobretot a l'SVM, que mai es va ajustar amb una gamma ben escalada.  
+**Experiment.** Sobre la millor configuració de D8, Regressió logística, Random Forest i SVM-RBF (kNN i Naive Bayes descartats a D6). K-fold exterior (5) i cerca d'hiperparàmetres interior de 3 folds (**imbricat**), de manera que l'accuracy «ajustat» no és optimista per la cerca. Es compara «default» (W2) amb «ajustat» per fold, de forma aparellada. Link: [W3/BlocA/experiments/03_classifiers.py](W3/BlocA/experiments/03_classifiers.py). També s'executa la confiança amb prediccions out-of-fold ([02_confidence.py](W3/BlocA/experiments/02_confidence.py)).  
+**Result.** ⏳ *Pendent d'executar.* Dades a `W3/BlocA/results/classifiers/<feature>/` (`metriques.csv`, `hiperparametres_per_fold.json`, `best_hyperparams.json`, `comparacio.png`, `analisi.md`) i `results/confidence/<feature>/`.
+
+| Classificador | Default (± std) | Ajustat (± std) | Δ aparellat (pts) | Train−val ajustat | Notes |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| Regressió logística | | | | | |
+| Random Forest | | | | | |
+| SVM-RBF | | | | | |
+
+**Decision.** *(Completar. Si els hiperparàmetres triats canvien molt entre folds, la superfície és plana i cal dir-ho. Triar el model/hiperparàmetres per a B i W4 a partir de `best_hyperparams.json`.)*  
+**Owner.** *(assignar)*
+
+--------------------------------------------------------------------------------
+
+#### D11 · Com reutilitza el Bloc B el processament del Bloc A (Setmana 3)
+
+**Problem.** L'entrenament no supervisat (Bloc B) ha de treballar amb la mateixa representació que el classificador, sense duplicar codi ni triar una configuració diferent.  
+**Hypothesis.** El Bag of Audio Words ja converteix cada cançó en un vector; l'aprenentatge no supervisat (K-Means, aglomeratiu, GMM) pot treballar directament sobre aquests histogrames amb la millor configuració de D8. El diccionari és no supervisat, de manera que es pot ajustar amb frames de train+validation sense etiquetes ni test.  
+**Experiment.** `W3/BlocA/src/pipeline.py` exposa `get_bovw_dataset(feature)`: retorna histogrames de totes les pistes, etiquetes (només per avaluar els clústers), els mateixos folds i la configuració usada. Provat amb dades sintètiques. Link: [W3/BlocA/src/pipeline.py](W3/BlocA/src/pipeline.py)  
+**Result.** Funciona i s'usa igual des de qualsevol bloc (`sys.path.insert(0, "W3/BlocA")`; exemple a `W3/BlocA/README.md`).  
+**Decision.** El Bloc B importa `src.pipeline` d'A en lloc de copiar-lo. Si cal validar el clustering per folds, es reajusta el diccionari dins de cada fold amb `src/cv.py`. El Bloc C tindrà un `src/` propi perquè canvien la càrrega de dades i la partició (per artista).  
 **Owner.** *(assignar)*
 
 --------------------------------------------------------------------------------

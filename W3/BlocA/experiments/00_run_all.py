@@ -1,8 +1,12 @@
-"""Executa tot el Bloc A en ordre: A1 imatge → A2 finestra/k → A3 K-fold → A4 classificadors.
+"""Executa tot el Bloc A per a MFCC, log-mel i imatge (SIFT), i al final la comparació.
 
-    python W3/BlocA/experiments/00_run_all.py            # complet (A2 és la part lenta)
-    python W3/BlocA/experiments/00_run_all.py --quick    # graelles petites, 3 folds, per provar que funciona
-    python W3/BlocA/experiments/00_run_all.py --skip A1  # salta un pas (A1 A2 A3 A4)
+Ús (des de l'arrel del repositori):
+    python W3/BlocA/experiments/00_run_all.py                    # escombrat complet (lent) + 02 + 03 + 04
+    python W3/BlocA/experiments/00_run_all.py --quick            # graelles petites, per provar
+    python W3/BlocA/experiments/00_run_all.py --sweep plots      # NO refà l'escombrat: només gràfiques dels CSV
+    python W3/BlocA/experiments/00_run_all.py --sweep skip       # salta l'escombrat (només 02, 03 i 04)
+    python W3/BlocA/experiments/00_run_all.py --features mfcc img
+Per a cada característica, 02 i 03 usen automàticament la millor configuració del seu escombrat.
 """
 import argparse
 import subprocess
@@ -20,16 +24,20 @@ def run(script, *args):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--quick", action="store_true")
-    p.add_argument("--skip", nargs="*", default=[], choices=["A1", "A2", "A3", "A4"])
+    p.add_argument("--features", nargs="+", default=["mfcc", "mel", "img"], choices=["mfcc", "mel", "img"])
+    p.add_argument("--sweep", choices=["run", "plots", "skip"], default="run")
+    p.add_argument("--quick", action="store_true", help="graella petita (k=100,300; n_fft=512,1024; solapament 50%%; 3 folds)")
     a = p.parse_args()
-    q1 = ["--ks", "50", "100", "--bands", "1", "3", "--folds", "3"] if a.quick else []
-    q2 = ["--ks", "100", "300", "--n_ffts", "512", "1024", "--overlaps", "0.5", "--folds", "3"] if a.quick else []
-    q4 = ["--quick", "--folds", "3"] if a.quick else []
-    if "A1" not in a.skip: run("01_image_patches.py", *q1)
-    if "A2" not in a.skip: run("02_window_sweep.py", *q2)
-    if "A3" not in a.skip: run("03_kfold_vs_single.py")
-    if "A4" not in a.skip: run("04_tune_classifiers.py", *q4)
+
+    for f in a.features:
+        if a.sweep == "run":
+            extra = (["--ks", "100", "300"] + ([] if f == "img" else ["--n_ffts", "512", "1024", "--overlaps", "0.5"]) + ["--folds", "3"]) if a.quick else []
+            run("01_sweep.py", "--feature", f, *extra)
+        elif a.sweep == "plots":
+            run("01_sweep.py", "--feature", f, "--plots-only")
+        run("02_confidence.py", "--feature", f)
+        run("03_classifiers.py", "--feature", f, *(["--quick"] if a.quick else []))
+    run("04_compare_features.py")
 
 
 if __name__ == "__main__":

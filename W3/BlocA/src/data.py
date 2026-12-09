@@ -1,4 +1,9 @@
-"""Partició: el TEST és el mateix que a W2 (no es toca). Sobre train+validation es fa K-fold estratificat."""
+"""Partició de les dades (W3): TEST fix com a W2 + K-FOLD sobre train+validation.
+
+  [ ---------- train+validation (85%) ---------- ][ test (15%) ]
+    fold1 | fold2 | fold3 | fold4 | fold5            <- no es toca fins a l'avaluació final
+  Cada fold és validació una vegada i train les altres quatre.
+"""
 import json
 import numpy as np
 from sklearn.model_selection import StratifiedKFold, train_test_split
@@ -9,9 +14,9 @@ from .features import extract_tracks
 OWN_SPLIT = RESULTS_DIR / "split.json"
 
 
-def load_split(files, y, seed=SEED):
-    """Reutilitza W2/results/split.json (així el test és el mateix). Si no existeix, el crea amb el
-    mateix procediment que W2 i el desa a W3/BlocA/results/split.json."""
+def make_split(files, y, seed=SEED):
+    """Partició train/val/test per NOM de fitxer. Si existeix la de W2 s'hi reutilitza (així el test és
+    exactament el mateix); si no, es crea amb el mateix procediment que W2 i es desa aquí."""
     src = W2_SPLIT if W2_SPLIT.exists() else (OWN_SPLIT if OWN_SPLIT.exists() else None)
     if src is not None:
         saved = json.loads(src.read_text())
@@ -26,22 +31,26 @@ def load_split(files, y, seed=SEED):
     return split
 
 
-def get_folds(files, y, n_splits=N_FOLDS, seed=SEED):
-    """K-fold estratificat sobre train+validation. Retorna (folds, split, trainval_idx).
-    folds = [(idx_train_fold, idx_val_fold), ...] (índexs globals). Els folds són sempre els mateixos
-    (mateixa llavor) per a totes les configuracions: així les comparacions són aparellades."""
-    split = load_split(files, y)
-    tv = np.concatenate([split["train"], split["val"]])
+def trainval_index(files, y):
+    """Índexs de train+validation (tot menys el test)."""
+    s = make_split(files, y)
+    return np.concatenate([s["train"], s["val"]])
+
+
+def make_folds(files, y, n_splits=N_FOLDS, seed=SEED):
+    """K-fold estratificat sobre train+validation. Retorna [(idx_train_fold, idx_val_fold), ...].
+    Amb la mateixa llavor els folds són SEMPRE els mateixos per a totes les configuracions: així les
+    comparacions entre configuracions són aparellades (mateixes pistes)."""
+    tv = trainval_index(files, y)
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
-    folds = [(tv[a], tv[b]) for a, b in skf.split(tv, y[tv])]
-    return folds, split, tv
+    return [(tv[a], tv[b]) for a, b in skf.split(tv, y[tv])]
 
 
 def get_data(feature="mfcc", n_fft=2048, overlap=0.5, n_folds=N_FOLDS):
+    """Retorna (tracks, y, genres, folds). `tracks[i]` = matriu de frames de la pista i."""
     files, y, genres = get_valid_files()
     tracks = extract_tracks(files, feature, n_fft, overlap)
-    folds, split, tv = get_folds(files, y, n_folds)
-    return dict(tracks=tracks, y=y, genres=genres, files=files, folds=folds, split=split, tv=tv)
+    return tracks, y, genres, make_folds(files, y, n_folds)
 
 
 def take(seq, idx):

@@ -7,4 +7,5 @@ soundfile
 matplotlib
 joblib
 pillow
+opencv-python
 kaggle
