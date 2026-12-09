@@ -8,7 +8,7 @@ Tots els scripts s'executen **des de l'arrel del repositori**. L'estructura és 
 
 | Punt de la guia | Canvi | On |
 |---|---|---|
-| **1. Imatge** | `img` ja no llegeix l'espectrograma per **columnes**: es busquen **patrons 2D** amb descriptors **SIFT densos** (graella de punts) i el mateix BoAW (K-Means entrenat amb els descriptors del train → histograma). Només varia `k` | `src/features.py` (`_sift_one`), `config.py` (`SIFT_STEP`, `SIFT_SIZE`, `IMAGE_CROP`) |
+| **1. Imatge** | `img` ja no llegeix l'espectrograma per **columnes**: es busquen **patrons 2D** amb descriptors **SIFT** i el mateix BoAW (K-Means entrenat amb els descriptors del train → histograma). Només varia `k` | `src/features.py` (`sift_descriptors`), `config.py` (`SIFT_MODE` i paràmetres) |
 | **2. Finestra / k** | Graella **reduïda** i desplaçada cap on W2 tenia l'òptim a la vora: k ∈ {200, 500, 1000, 2000}, n_fft ∈ {256, 512, 1024}, solapament ∈ {50, 75}%. Es treuen els valors descartats (n_fft 2048-4096, solapament 0 i 25%, k ≤ 100). Afegit un control de hop | `experiments/01_sweep.py` |
 | **3. K-fold** | K-fold estratificat (5) sobre train+validation; **el test és el mateix de W2** i no es toca. El diccionari K-Means es reajusta **dins de cada fold** (sense fuga) | `src/data.py`, `src/cv.py` |
 | **4. Classificadors** | Regressió logística, Random Forest i SVM-RBF amb hiperparàmetres ajustats (K-fold imbricat). kNN i Naive Bayes descartats | `experiments/03_classifiers.py` |
@@ -68,7 +68,8 @@ python W3/BlocA/experiments/inspect_image.py                    # comprova marge
 * **Graella de gamma de l'SVM.** A W2 era absoluta (0.01…1) i amb k=500 `gamma='scale'` ≈ 0.002 era més petit que tots els valors: mai es va explorar per sota. Ara gamma = f/d (d = k).
 * **Control de hop.** A W2, n_fft i solapament canviaven alhora el nombre de frames. 256/50% i 512/75% (hop 128) i 512/50% i 1024/75% (hop 256) tenen el mateix nombre de frames: `analisi.md` els compara.
 * **n_mels.** Amb n_fft=256 només hi ha 129 bins: s'usen 64 bandes mel (128 a 512 i 1024). És un canvi de preprocessament.
-* **Imatge: marges.** Mireu `inspect_image.py`; si hi ha marges/eixos, ajusteu `IMAGE_CROP` a `src/config.py`. Els descriptors SIFT es calculen a grisos (es perd el color del mapa de colors).
+* **SIFT: punts fixos o punts d'interès (un sol codi, un interruptor).** A `src/config.py`, `SIFT_MODE = "dens"` posa els punts en una graella fixa (`SIFT_STEP`, `SIFT_SIZE`); `SIFT_MODE = "detectat"` deixa que SIFT detecti els punts d'interès (`SIFT_NFEATURES`, `SIFT_CONTRAST`, `SIFT_EDGE`, `SIFT_SIGMA`). Cada mode només fa servir els seus paràmetres (està comentat a `config.py`). La memòria cau inclou mode i paràmetres, així que canviar-ne un recalcula els descriptors. Per comparar els dos modes: executa `01_sweep.py --feature img` amb un mode, reanomena `results/sweep/img` (p. ex. `img_dens`), canvia el mode i torna a executar. `inspect_image.py` dibuixa els punts del mode actiu.
+* **Imatge: marges.** Mireu `inspect_image.py`; si hi ha marges/eixos, ajusteu `IMAGE_CROP` a `src/config.py`. Els descriptors SIFT es calculen a grisos (es perd el color del mapa de colors). Els descriptors passen per un `StandardScaler` abans del K-Means (mateix codi que l'àudio); no s'ha comparat sense escalar.
 * **K-fold no elimina la fuga per artista** de GTZAN. Això només ho mesura el Bloc C.
 
 ## Per al Bloc B (entrenament no supervisat)

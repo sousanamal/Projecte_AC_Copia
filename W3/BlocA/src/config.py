@@ -17,9 +17,18 @@ VAL_SIZE = 0.15
 TEST_SIZE = 0.15
 N_FOLDS = 5
 
-# Imatges d'espectrograma -> descriptors SIFT densos (graella regular de punts)
+# Imatges d'espectrograma -> descriptors SIFT. UN SOL INTERRUPTOR escull com es trien els punts:
+#   "dens"    : punts FIXOS en una graella regular (SIFT_STEP, SIFT_SIZE)
+#   "detectat": SIFT detecta ell mateix els punts d'interès (SIFT_NFEATURES, SIFT_CONTRAST, SIFT_EDGE, SIFT_SIGMA)
+SIFT_MODE = "dens"
+# --- només per a "dens" ---
 SIFT_STEP = 12            # distància (px) entre punts de la graella
 SIFT_SIZE = 16            # mida (px) de la zona que descriu cada descriptor
+# --- només per a "detectat" ---
+SIFT_NFEATURES = 0        # màxim de punts per imatge (0 = sense límit)
+SIFT_CONTRAST = 0.04      # llindar de contrast: MÉS PETIT = més punts (valor per defecte d'OpenCV: 0.04)
+SIFT_EDGE = 10            # llindar de vores: MÉS GRAN = es descarten menys punts de vora
+SIFT_SIGMA = 1.6          # desenfocament inicial (per defecte d'OpenCV: 1.6)
 IMAGE_CROP = (0, 0, 0, 0) # (esquerra, dalt, dreta, baix) en px a retallar si la imatge té marges/eixos
 
 # Neteja (idèntica a W1/W2)
