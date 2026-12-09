@@ -1,0 +1,4 @@
+feature,dim_frame,n_fft,overlap,k,val_acc,std_folds,val_macro_f1,se_binomial,n_folds,millor_classificador,clf_val_acc,clf_val_macro_f1,top2,top3
+mfcc,20,256,0.5,1000,0.695,0.0378,0.6884,0.0158,5,Reg. logística,0.735,0.7351,0.8469,0.9152
+mel,40,1024,0.75,1000,0.6666,0.0484,0.6574,0.0162,5,Reg. logística,0.6879,0.6878,0.8233,0.8928
+img,128,-,-,500,0.5701,0.0405,0.5599,0.017,5,Reg. logística,0.5784,0.5737,0.7385,0.8257

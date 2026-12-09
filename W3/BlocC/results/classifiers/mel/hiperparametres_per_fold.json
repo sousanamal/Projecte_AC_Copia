@@ -1,0 +1,68 @@
+{
+  "random_forest": [
+    {
+      "max_depth": null,
+      "max_features": 0.3,
+      "min_samples_leaf": 3
+    },
+    {
+      "max_depth": null,
+      "max_features": 0.1,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_depth": null,
+      "max_features": 0.1,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_depth": 20,
+      "max_features": 0.3,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_depth": null,
+      "max_features": 0.3,
+      "min_samples_leaf": 1
+    }
+  ],
+  "logreg": [
+    {
+      "logisticregression__C": 0.001
+    },
+    {
+      "logisticregression__C": 0.001
+    },
+    {
+      "logisticregression__C": 0.001
+    },
+    {
+      "logisticregression__C": 0.001
+    },
+    {
+      "logisticregression__C": 0.001
+    }
+  ],
+  "svm": [
+    {
+      "svc__C": 1,
+      "svc__gamma": 0.00015
+    },
+    {
+      "svc__C": 1,
+      "svc__gamma": 0.00015
+    },
+    {
+      "svc__C": 10,
+      "svc__gamma": 5e-05
+    },
+    {
+      "svc__C": 10,
+      "svc__gamma": 5e-05
+    },
+    {
+      "svc__C": 10,
+      "svc__gamma": 5e-05
+    }
+  ]
+}

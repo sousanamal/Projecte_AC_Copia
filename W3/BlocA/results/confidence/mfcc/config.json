@@ -1,0 +1,9 @@
+{
+  "feature": "mfcc",
+  "n_fft": 256,
+  "overlap": 0.5,
+  "k": 1000,
+  "origen_configuracio": "millor de l'escombrat K-fold",
+  "classificador": "RandomForest(300 arbres) sobre histogrames BoAW",
+  "dades": "K-fold sobre train+validation; prediccions out-of-fold"
+}

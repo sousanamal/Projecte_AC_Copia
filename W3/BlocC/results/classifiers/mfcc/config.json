@@ -1,0 +1,11 @@
+{
+  "feature": "mfcc",
+  "n_fft": 512,
+  "overlap": 0.75,
+  "k": 2000,
+  "origen_configuracio": "millor de l'escombrat K-fold",
+  "folds_exteriors": 5,
+  "folds_interiors": 3,
+  "preprocessament_comu": "StandardScaler + K-Means ajustats només amb frames de train de cada fold -> histograma BoAW",
+  "nota": "K-fold imbricat: l'accuracy 'ajustat' no és optimista per la cerca d'hiperparàmetres"
+}

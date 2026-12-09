@@ -1,0 +1,7 @@
+model,variant,val_acc,val_acc_std,val_macro_f1,train_acc,overfit_gap,key,model_nom,millora_vs_default_pts,veredicte
+random_forest,default,0.682,0.0336,0.6797,1.0,0.318,random_forest,Random Forest (default),,
+random_forest,ajustat,0.6733,0.0332,0.6713,0.9969,0.3235,random_forest,Random Forest (ajustat),-0.8639,supera el soroll
+svm,ajustat,0.6643,0.0337,0.6635,0.88,0.2157,svm,SVM-RBF (ajustat),2.6694,supera el soroll
+logreg,ajustat,0.6569,0.0401,0.6564,0.8962,0.2393,logreg,Regressió logística (ajustat),4.4368,supera el soroll
+svm,default,0.6376,0.0325,0.6379,1.0,0.3624,svm,SVM-RBF (default),,
+logreg,default,0.6125,0.0373,0.6121,1.0,0.3875,logreg,Regressió logística (default),,

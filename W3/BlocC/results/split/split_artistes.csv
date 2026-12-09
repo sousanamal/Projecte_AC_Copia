@@ -1,40 +1,40 @@
 file,track_id,genre,artist,split
-hiphop/000002.mp3,2,hiphop,AWOL,train
-hiphop/000005.mp3,5,hiphop,AWOL,train
+hiphop/000002.mp3,2,hiphop,AWOL,val
+hiphop/000005.mp3,5,hiphop,AWOL,val
 pop/000010.mp3,10,pop,Kurt Vile,train
-rock/000182.mp3,182,rock,Ariel Pink's Haunted Graffiti,test
+rock/000182.mp3,182,rock,Ariel Pink's Haunted Graffiti,val
 pop/000213.mp3,213,pop,Au,val
-rock/000255.mp3,255,rock,Bird Names,test
+rock/000255.mp3,255,rock,Bird Names,train
 rock/000256.mp3,256,rock,Black Elk,train
 rock/000368.mp3,368,rock,Blah Blah Blah,train
-rock/000459.mp3,459,rock,CAVE,train
-rock/000574.mp3,574,rock,Clockcleaner,train
+rock/000459.mp3,459,rock,CAVE,val
+rock/000574.mp3,574,rock,Clockcleaner,test
 hiphop/000676.mp3,676,hiphop,Fanatic,train
-rock/000690.mp3,690,rock,Flying Luttenbachers,train
+rock/000690.mp3,690,rock,Flying Luttenbachers,test
 hiphop/000694.mp3,694,hiphop,Food For Animals,train
 hiphop/000695.mp3,695,hiphop,Food For Animals,train
 rock/000777.mp3,777,rock,Glove Compartment,train
 pop/000821.mp3,821,pop,Hecuba,train
 pop/000822.mp3,822,pop,Hecuba,train
-rock/000825.mp3,825,rock,Here Comes A Big Black Cloud!!,train
+rock/000825.mp3,825,rock,Here Comes A Big Black Cloud!!,test
 rock/000993.mp3,993,rock,Jad Fair and Jason Willett,train
 rock/001039.mp3,1039,rock,Lightning Bolt,train
 rock/001040.mp3,1040,rock,Lightning Bolt,train
-rock/001087.mp3,1087,rock,Mahjongg,val
-rock/001102.mp3,1102,rock,Mary Halvorson and Weasel Walter,val
-rock/001270.mp3,1270,rock,Necropolis,train
+rock/001087.mp3,1087,rock,Mahjongg,train
+rock/001102.mp3,1102,rock,Mary Halvorson and Weasel Walter,train
+rock/001270.mp3,1270,rock,Necropolis,test
 rock/001417.mp3,1417,rock,Pierced Arrows,train
-rock/001427.mp3,1427,rock,Plastic Crimewave Sound,test
+rock/001427.mp3,1427,rock,Plastic Crimewave Sound,val
 pop/001642.mp3,1642,pop,So Cow,train
 pop/001644.mp3,1644,pop,So Cow,train
 pop/001649.mp3,1649,pop,So Cow,train
 pop/001661.mp3,1661,pop,So Cow,train
-pop/001663.mp3,1663,pop,Softboiled Eggies,test
-pop/001666.mp3,1666,pop,Softboiled Eggies,test
-rock/001706.mp3,1706,rock,Strapping Fieldhands,val
+pop/001663.mp3,1663,pop,Softboiled Eggies,train
+pop/001666.mp3,1666,pop,Softboiled Eggies,train
+rock/001706.mp3,1706,rock,Strapping Fieldhands,train
 rock/001720.mp3,1720,rock,Sun Araw,train
 rock/001883.mp3,1883,rock,The Yolks,train
-rock/001891.mp3,1891,rock,Thee Oh Sees,train
+rock/001891.mp3,1891,rock,Thee Oh Sees,test
 rock/001930.mp3,1930,rock,Upsilon Acrux,train
 pop/002099.mp3,2099,pop,luc,train
 rock/003492.mp3,3492,rock,Citay,val
@@ -44,7 +44,7 @@ pop/003534.mp3,3534,pop,Cryptacize,train
 pop/003535.mp3,3535,pop,Cryptacize,train
 pop/003537.mp3,3537,pop,Cryptacize,train
 pop/003538.mp3,3538,pop,Cryptacize,train
-rock/003624.mp3,3624,rock,Fallen Leaves,test
+rock/003624.mp3,3624,rock,Fallen Leaves,train
 rock/003720.mp3,3720,rock,Indian Jewelry,train
 rock/003721.mp3,3721,rock,Indian Jewelry,train
 rock/003722.mp3,3722,rock,Indian Jewelry,train
@@ -79,8 +79,8 @@ rock/004799.mp3,4799,rock,Harvey Milk,train
 rock/004835.mp3,4835,rock,Peelander-Z,train
 rock/004836.mp3,4836,rock,Peelander-Z,train
 rock/004838.mp3,4838,rock,Peelander-Z,train
-rock/005006.mp3,5006,rock,New Bomb Turks,val
-pop/005191.mp3,5191,pop,caUSE co-MOTION,test
+rock/005006.mp3,5006,rock,New Bomb Turks,train
+pop/005191.mp3,5191,pop,caUSE co-MOTION,train
 hiphop/005264.mp3,5264,hiphop,Dälek,train
 hiphop/005268.mp3,5268,hiphop,Dälek,train
 hiphop/006439.mp3,6439,hiphop,EPMD,train
@@ -88,38 +88,38 @@ hiphop/006440.mp3,6440,hiphop,EPMD,train
 hiphop/006442.mp3,6442,hiphop,EPMD,train
 hiphop/006443.mp3,6443,hiphop,EPMD,train
 hiphop/006448.mp3,6448,hiphop,EPMD,train
-rock/006517.mp3,6517,rock,Sakura Madams,train
-rock/006519.mp3,6519,rock,Sakura Madams,train
-hiphop/006603.mp3,6603,hiphop,Height With Friends,train
-hiphop/006605.mp3,6605,hiphop,Height With Friends,train
-hiphop/006606.mp3,6606,hiphop,Height With Friends,train
-hiphop/006607.mp3,6607,hiphop,Height With Friends,train
-hiphop/006608.mp3,6608,hiphop,Height With Friends,train
-hiphop/006609.mp3,6609,hiphop,Height With Friends,train
-hiphop/006610.mp3,6610,hiphop,Height With Friends,train
-hiphop/006611.mp3,6611,hiphop,Height With Friends,train
+rock/006517.mp3,6517,rock,Sakura Madams,test
+rock/006519.mp3,6519,rock,Sakura Madams,test
+hiphop/006603.mp3,6603,hiphop,Height With Friends,test
+hiphop/006605.mp3,6605,hiphop,Height With Friends,test
+hiphop/006606.mp3,6606,hiphop,Height With Friends,test
+hiphop/006607.mp3,6607,hiphop,Height With Friends,test
+hiphop/006608.mp3,6608,hiphop,Height With Friends,test
+hiphop/006609.mp3,6609,hiphop,Height With Friends,test
+hiphop/006610.mp3,6610,hiphop,Height With Friends,test
+hiphop/006611.mp3,6611,hiphop,Height With Friends,test
 rock/006776.mp3,6776,rock,Japanische Kampfhorspiele,train
 rock/006778.mp3,6778,rock,Japanische Kampfhorspiele,train
 rock/006788.mp3,6788,rock,Peelander-Z,train
-hiphop/007481.mp3,7481,hiphop,BrokeMC,train
-hiphop/007482.mp3,7482,hiphop,BrokeMC,train
-hiphop/007483.mp3,7483,hiphop,BrokeMC,train
-hiphop/007487.mp3,7487,hiphop,BrokeMC,train
-hiphop/007488.mp3,7488,hiphop,BrokeMC,train
-hiphop/007489.mp3,7489,hiphop,BrokeMC,train
-hiphop/007490.mp3,7490,hiphop,BrokeMC,train
-hiphop/007491.mp3,7491,hiphop,BrokeMC,train
-hiphop/007492.mp3,7492,hiphop,BrokeMC,train
-rock/007495.mp3,7495,rock,Homosexuals,val
+hiphop/007481.mp3,7481,hiphop,BrokeMC,val
+hiphop/007482.mp3,7482,hiphop,BrokeMC,val
+hiphop/007483.mp3,7483,hiphop,BrokeMC,val
+hiphop/007487.mp3,7487,hiphop,BrokeMC,val
+hiphop/007488.mp3,7488,hiphop,BrokeMC,val
+hiphop/007489.mp3,7489,hiphop,BrokeMC,val
+hiphop/007490.mp3,7490,hiphop,BrokeMC,val
+hiphop/007491.mp3,7491,hiphop,BrokeMC,val
+hiphop/007492.mp3,7492,hiphop,BrokeMC,val
+rock/007495.mp3,7495,rock,Homosexuals,train
 pop/007526.mp3,7526,pop,Monk Turner,train
 pop/007527.mp3,7527,pop,Monk Turner,train
 pop/007528.mp3,7528,pop,Monk Turner,train
 pop/007529.mp3,7529,pop,Monk Turner,train
-rock/007872.mp3,7872,rock,Boss Hog,train
+rock/007872.mp3,7872,rock,Boss Hog,val
 rock/008056.mp3,8056,rock,The Dirtbombs,train
 rock/008208.mp3,8208,rock,Alan Vega & Oneida,train
 rock/009491.mp3,9491,rock,Toxic Lipstick,train
-rock/009511.mp3,9511,rock,Sic Alps,train
+rock/009511.mp3,9511,rock,Sic Alps,test
 rock/009513.mp3,9513,rock,Old Time Relijun,test
 rock/009550.mp3,9550,rock,Kristin Hersh,train
 rock/009553.mp3,9553,rock,Kristin Hersh,train
@@ -129,39 +129,39 @@ rock/009559.mp3,9559,rock,Kristin Hersh,train
 rock/009560.mp3,9560,rock,Kristin Hersh,train
 rock/009962.mp3,9962,rock,Avec Noir,train
 hiphop/010192.mp3,10192,hiphop,The Professional Savage,train
-rock/010668.mp3,10668,rock,Nine Inch Nails,test
-rock/010669.mp3,10669,rock,Nine Inch Nails,test
-rock/010670.mp3,10670,rock,Nine Inch Nails,test
-rock/010671.mp3,10671,rock,Nine Inch Nails,test
-rock/010672.mp3,10672,rock,Nine Inch Nails,test
-rock/010673.mp3,10673,rock,Nine Inch Nails,test
-rock/010674.mp3,10674,rock,Nine Inch Nails,test
-rock/010675.mp3,10675,rock,Nine Inch Nails,test
-rock/010676.mp3,10676,rock,Nine Inch Nails,test
-rock/010677.mp3,10677,rock,Nine Inch Nails,test
-hiphop/010693.mp3,10693,hiphop,BOPD,test
-hiphop/010694.mp3,10694,hiphop,BOPD,test
-hiphop/010695.mp3,10695,hiphop,BOPD,test
-hiphop/010696.mp3,10696,hiphop,BOPD,test
-hiphop/010697.mp3,10697,hiphop,BOPD,test
-hiphop/010698.mp3,10698,hiphop,BOPD,test
-hiphop/010699.mp3,10699,hiphop,BOPD,test
-pop/010805.mp3,10805,pop,Lesbian Afternoon,train
-pop/010806.mp3,10806,pop,Lesbian Afternoon,train
-pop/010807.mp3,10807,pop,Lesbian Afternoon,train
-pop/010808.mp3,10808,pop,Lesbian Afternoon,train
-pop/010809.mp3,10809,pop,Lesbian Afternoon,train
-pop/010810.mp3,10810,pop,Lesbian Afternoon,train
-pop/011198.mp3,11198,pop,Black Band Coal Company,val
+rock/010668.mp3,10668,rock,Nine Inch Nails,val
+rock/010669.mp3,10669,rock,Nine Inch Nails,val
+rock/010670.mp3,10670,rock,Nine Inch Nails,val
+rock/010671.mp3,10671,rock,Nine Inch Nails,val
+rock/010672.mp3,10672,rock,Nine Inch Nails,val
+rock/010673.mp3,10673,rock,Nine Inch Nails,val
+rock/010674.mp3,10674,rock,Nine Inch Nails,val
+rock/010675.mp3,10675,rock,Nine Inch Nails,val
+rock/010676.mp3,10676,rock,Nine Inch Nails,val
+rock/010677.mp3,10677,rock,Nine Inch Nails,val
+hiphop/010693.mp3,10693,hiphop,BOPD,train
+hiphop/010694.mp3,10694,hiphop,BOPD,train
+hiphop/010695.mp3,10695,hiphop,BOPD,train
+hiphop/010696.mp3,10696,hiphop,BOPD,train
+hiphop/010697.mp3,10697,hiphop,BOPD,train
+hiphop/010698.mp3,10698,hiphop,BOPD,train
+hiphop/010699.mp3,10699,hiphop,BOPD,train
+pop/010805.mp3,10805,pop,Lesbian Afternoon,test
+pop/010806.mp3,10806,pop,Lesbian Afternoon,test
+pop/010807.mp3,10807,pop,Lesbian Afternoon,test
+pop/010808.mp3,10808,pop,Lesbian Afternoon,test
+pop/010809.mp3,10809,pop,Lesbian Afternoon,test
+pop/010810.mp3,10810,pop,Lesbian Afternoon,test
+pop/011198.mp3,11198,pop,Black Band Coal Company,test
 pop/011199.mp3,11199,pop,The Sleeping Tree,train
 pop/011200.mp3,11200,pop,March Rosetta,train
-hiphop/011204.mp3,11204,hiphop,Audible Intelligence,train
-pop/011261.mp3,11261,pop,Mira Cook,val
+hiphop/011204.mp3,11204,hiphop,Audible Intelligence,val
+pop/011261.mp3,11261,pop,Mira Cook,train
 rock/011264.mp3,11264,rock,David Byrne,train
 rock/011268.mp3,11268,rock,Le Tigre,val
 hiphop/011298.mp3,11298,hiphop,Beastie Boys,train
-hiphop/011299.mp3,11299,hiphop,Chuck D,test
-rock/011306.mp3,11306,rock,Abunai!,train
+hiphop/011299.mp3,11299,hiphop,Chuck D,train
+rock/011306.mp3,11306,rock,Abunai!,val
 hiphop/011763.mp3,11763,hiphop,6th Sense,test
 hiphop/011764.mp3,11764,hiphop,6th Sense,test
 hiphop/011765.mp3,11765,hiphop,6th Sense,test
@@ -196,7 +196,7 @@ hiphop/011793.mp3,11793,hiphop,6th Sense,test
 hiphop/011794.mp3,11794,hiphop,6th Sense,test
 hiphop/011795.mp3,11795,hiphop,6th Sense,test
 hiphop/011803.mp3,11803,hiphop,Talib Kweli,test
-hiphop/011818.mp3,11818,hiphop,It's Notherground Music!!,train
+hiphop/011818.mp3,11818,hiphop,It's Notherground Music!!,test
 hiphop/011839.mp3,11839,hiphop,6th Sense &amp; Mick Boogie,val
 hiphop/011861.mp3,11861,hiphop,6th Sense &amp; Mick Boogie,val
 hiphop/011862.mp3,11862,hiphop,6th Sense &amp; Mick Boogie,val
@@ -210,37 +210,37 @@ hiphop/011920.mp3,11920,hiphop,WatFatMan,train
 hiphop/011921.mp3,11921,hiphop,WatFatMan,train
 hiphop/011922.mp3,11922,hiphop,WatFatMan,train
 rock/011933.mp3,11933,rock,Isolated Atoms,train
-pop/011937.mp3,11937,pop,DavidBowman,train
-pop/012146.mp3,12146,pop,The Slants,test
-pop/012147.mp3,12147,pop,The Slants,test
+pop/011937.mp3,11937,pop,DavidBowman,val
+pop/012146.mp3,12146,pop,The Slants,train
+pop/012147.mp3,12147,pop,The Slants,train
 hiphop/012173.mp3,12173,hiphop,Coehn und Foehrb,train
 hiphop/012174.mp3,12174,hiphop,Professor Kliq,train
 pop/012179.mp3,12179,pop,Garmisch,train
-pop/012188.mp3,12188,pop,Christine,train
+pop/012188.mp3,12188,pop,Christine,test
 pop/012376.mp3,12376,pop,The Harvey Girls,train
 pop/012387.mp3,12387,pop,Norton,train
 pop/012390.mp3,12390,pop,Pipo Pegoraro,train
-hiphop/012394.mp3,12394,hiphop,MUTE,val
+hiphop/012394.mp3,12394,hiphop,MUTE,train
 pop/012518.mp3,12518,pop,Pipo Pegoraro,train
-rock/012521.mp3,12521,rock,Brad Sucks,train
-hiphop/012526.mp3,12526,hiphop,Virtu-oso,train
-pop/012527.mp3,12527,pop,Poxfil,train
-pop/012530.mp3,12530,pop,You Are My Everything,val
+rock/012521.mp3,12521,rock,Brad Sucks,val
+hiphop/012526.mp3,12526,hiphop,Virtu-oso,val
+pop/012527.mp3,12527,pop,Poxfil,val
+pop/012530.mp3,12530,pop,You Are My Everything,test
 hiphop/012531.mp3,12531,hiphop,Empathik,train
-pop/012532.mp3,12532,pop,Nils Hoffmann,train
-pop/012537.mp3,12537,pop,Smoking After,val
+pop/012532.mp3,12532,pop,Nils Hoffmann,val
+pop/012537.mp3,12537,pop,Smoking After,train
 pop/012551.mp3,12551,pop,Georgia,val
-pop/012552.mp3,12552,pop,FortyOne,train
-pop/012654.mp3,12654,pop,Bird Names,test
-pop/013191.mp3,13191,pop,Emily In Love,test
-pop/013197.mp3,13197,pop,First,test
+pop/012552.mp3,12552,pop,FortyOne,test
+pop/012654.mp3,12654,pop,Bird Names,train
+pop/013191.mp3,13191,pop,Emily In Love,train
+pop/013197.mp3,13197,pop,First,train
 hiphop/013199.mp3,13199,hiphop,Tha Silent Partner,train
 hiphop/013201.mp3,13201,hiphop,Ghostown,train
-pop/013218.mp3,13218,pop,Sebastian Kramer,test
+pop/013218.mp3,13218,pop,Sebastian Kramer,train
 pop/013220.mp3,13220,pop,Chapi Chapo &amp; Les Petites Musiques de Pluie,train
 rock/013325.mp3,13325,rock,Josh Woodward,test
 pop/013328.mp3,13328,pop,Morad Stars,train
-pop/013362.mp3,13362,pop,Mabafu,val
+pop/013362.mp3,13362,pop,Mabafu,train
 pop/013378.mp3,13378,pop,Peter Fox Simon,train
 rock/013556.mp3,13556,rock,STEEP,train
 hiphop/013561.mp3,13561,hiphop,Sun Zoo,train
@@ -248,25 +248,25 @@ hiphop/013566.mp3,13566,hiphop,Sun Zoo,train
 hiphop/013591.mp3,13591,hiphop,Ghostown,train
 rock/013596.mp3,13596,rock,b-Shake,train
 rock/013666.mp3,13666,rock,M.A.Z.C.A.,train
-hiphop/013670.mp3,13670,hiphop,Raflesia,val
+hiphop/013670.mp3,13670,hiphop,Raflesia,train
 hiphop/013735.mp3,13735,hiphop,Tha Connection,train
-hiphop/013747.mp3,13747,hiphop,Laws,test
-hiphop/013748.mp3,13748,hiphop,Laws,test
-hiphop/013749.mp3,13749,hiphop,Laws,test
-hiphop/013767.mp3,13767,hiphop,Majik Most,train
-hiphop/013768.mp3,13768,hiphop,Majik Most,train
+hiphop/013747.mp3,13747,hiphop,Laws,train
+hiphop/013748.mp3,13748,hiphop,Laws,train
+hiphop/013749.mp3,13749,hiphop,Laws,train
+hiphop/013767.mp3,13767,hiphop,Majik Most,test
+hiphop/013768.mp3,13768,hiphop,Majik Most,test
 hiphop/013804.mp3,13804,hiphop,The Professional Savage,train
-hiphop/014358.mp3,14358,hiphop,Bilal Bashir &amp; Divine Styler,val
+hiphop/014358.mp3,14358,hiphop,Bilal Bashir &amp; Divine Styler,train
 hiphop/014363.mp3,14363,hiphop,Thaione Davis,train
 hiphop/014365.mp3,14365,hiphop,Thaione Davis,train
-hiphop/014386.mp3,14386,hiphop,9th Scientist,train
-hiphop/014391.mp3,14391,hiphop,Clan Destined,test
+hiphop/014386.mp3,14386,hiphop,9th Scientist,test
+hiphop/014391.mp3,14391,hiphop,Clan Destined,val
 hiphop/014538.mp3,14538,hiphop,Opio,train
 hiphop/014539.mp3,14539,hiphop,Opio,train
 hiphop/014541.mp3,14541,hiphop,Opio,train
 hiphop/014542.mp3,14542,hiphop,Opio,train
-rock/014653.mp3,14653,rock,Brad Sucks,train
-pop/014663.mp3,14663,pop,Coleco Music,train
+rock/014653.mp3,14653,rock,Brad Sucks,val
+pop/014663.mp3,14663,pop,Coleco Music,test
 rock/014733.mp3,14733,rock,Throwing Muses,val
 rock/014734.mp3,14734,rock,Throwing Muses,val
 rock/014735.mp3,14735,rock,Throwing Muses,val
@@ -281,20 +281,20 @@ rock/014743.mp3,14743,rock,Throwing Muses,val
 rock/014744.mp3,14744,rock,Throwing Muses,val
 rock/014745.mp3,14745,rock,Throwing Muses,val
 hiphop/015210.mp3,15210,hiphop,Seven,train
-pop/016095.mp3,16095,pop,MEGA*CHURCH,train
+pop/016095.mp3,16095,pop,MEGA*CHURCH,test
 pop/016155.mp3,16155,pop,JJM,train
-pop/016158.mp3,16158,pop,Entertainment for the Braindead,test
+pop/016158.mp3,16158,pop,Entertainment for the Braindead,train
 hiphop/016162.mp3,16162,hiphop,Comfort Fit,train
-pop/016163.mp3,16163,pop,Christopher Joel,train
+pop/016163.mp3,16163,pop,Christopher Joel,test
 pop/016337.mp3,16337,pop,Twizzle,train
 pop/016338.mp3,16338,pop,Twizzle,train
 pop/016339.mp3,16339,pop,Twizzle,train
 pop/016340.mp3,16340,pop,Twizzle,train
-rock/016354.mp3,16354,rock,Michael Gira,test
-rock/016819.mp3,16819,rock,Pharaos,val
-rock/016820.mp3,16820,rock,Pharaos,val
-rock/016821.mp3,16821,rock,Pharaos,val
-rock/016822.mp3,16822,rock,Pharaos,val
+rock/016354.mp3,16354,rock,Michael Gira,train
+rock/016819.mp3,16819,rock,Pharaos,train
+rock/016820.mp3,16820,rock,Pharaos,train
+rock/016821.mp3,16821,rock,Pharaos,train
+rock/016822.mp3,16822,rock,Pharaos,train
 hiphop/016878.mp3,16878,hiphop,Pre,train
 hiphop/016879.mp3,16879,hiphop,Pre,train
 hiphop/016880.mp3,16880,hiphop,Pre,train
@@ -309,61 +309,61 @@ hiphop/017491.mp3,17491,hiphop,Formula,train
 hiphop/017496.mp3,17496,hiphop,Formula,train
 hiphop/017499.mp3,17499,hiphop,Formula,train
 hiphop/017500.mp3,17500,hiphop,Formula,train
-rock/017735.mp3,17735,rock,Liturgy,val
+rock/017735.mp3,17735,rock,Liturgy,train
 hiphop/017782.mp3,17782,hiphop,LoveJones and Phys Edison,train
 pop/017906.mp3,17906,pop,Learning Music,train
 pop/018144.mp3,18144,pop,Funky Terrorist,train
 pop/018145.mp3,18145,pop,Funky Terrorist,train
 pop/018146.mp3,18146,pop,Funky Terrorist,train
-rock/018197.mp3,18197,rock,Kraus,val
-rock/018607.mp3,18607,rock,Kraus,val
-rock/018611.mp3,18611,rock,Kraus,val
+rock/018197.mp3,18197,rock,Kraus,train
+rock/018607.mp3,18607,rock,Kraus,train
+rock/018611.mp3,18611,rock,Kraus,train
 rock/018887.mp3,18887,rock,Seek Six Sick,train
-pop/019073.mp3,19073,pop,Bell X1,train
-pop/019074.mp3,19074,pop,Bell X1,train
+pop/019073.mp3,19073,pop,Bell X1,val
+pop/019074.mp3,19074,pop,Bell X1,val
 rock/019179.mp3,19179,rock,Special Moments,train
 rock/019184.mp3,19184,rock,Special Moments,train
 rock/019187.mp3,19187,rock,Special Moments,train
-pop/019412.mp3,19412,pop,Orquestra Popular De Paio Pires,test
-pop/019413.mp3,19413,pop,Orquestra Popular De Paio Pires,test
-pop/019415.mp3,19415,pop,Orquestra Popular De Paio Pires,test
-pop/019416.mp3,19416,pop,Orquestra Popular De Paio Pires,test
-pop/019417.mp3,19417,pop,Orquestra Popular De Paio Pires,test
-pop/019418.mp3,19418,pop,Orquestra Popular De Paio Pires,test
-pop/019420.mp3,19420,pop,Orquestra Popular De Paio Pires,test
-pop/019422.mp3,19422,pop,Orquestra Popular De Paio Pires,test
-pop/019423.mp3,19423,pop,Orquestra Popular De Paio Pires,test
+pop/019412.mp3,19412,pop,Orquestra Popular De Paio Pires,train
+pop/019413.mp3,19413,pop,Orquestra Popular De Paio Pires,train
+pop/019415.mp3,19415,pop,Orquestra Popular De Paio Pires,train
+pop/019416.mp3,19416,pop,Orquestra Popular De Paio Pires,train
+pop/019417.mp3,19417,pop,Orquestra Popular De Paio Pires,train
+pop/019418.mp3,19418,pop,Orquestra Popular De Paio Pires,train
+pop/019420.mp3,19420,pop,Orquestra Popular De Paio Pires,train
+pop/019422.mp3,19422,pop,Orquestra Popular De Paio Pires,train
+pop/019423.mp3,19423,pop,Orquestra Popular De Paio Pires,train
 pop/019425.mp3,19425,pop,Auto-Pilot,train
 hiphop/019438.mp3,19438,hiphop,Just Plain Ant,train
-hiphop/019439.mp3,19439,hiphop,Sleaze,train
-pop/019441.mp3,19441,pop,Entertainment for the Braindead,test
+hiphop/019439.mp3,19439,hiphop,Sleaze,test
+pop/019441.mp3,19441,pop,Entertainment for the Braindead,train
 pop/019442.mp3,19442,pop,Paper Navy,train
 rock/019685.mp3,19685,rock,Paik,train
-pop/019689.mp3,19689,pop,NOW,train
-hiphop/019729.mp3,19729,hiphop,Shlohmo,test
+pop/019689.mp3,19689,pop,NOW,test
+hiphop/019729.mp3,19729,hiphop,Shlohmo,train
 pop/019758.mp3,19758,pop,Dirty Mittens,train
 pop/019759.mp3,19759,pop,Dirty Mittens,train
 pop/019760.mp3,19760,pop,Dirty Mittens,train
-rock/020050.mp3,20050,rock,Family Of The Year,test
-hiphop/020469.mp3,20469,hiphop,ZONA MC,train
-pop/020704.mp3,20704,pop,Appetite,test
-hiphop/021228.mp3,21228,hiphop,Lasswell,val
+rock/020050.mp3,20050,rock,Family Of The Year,train
+hiphop/020469.mp3,20469,hiphop,ZONA MC,val
+pop/020704.mp3,20704,pop,Appetite,train
+hiphop/021228.mp3,21228,hiphop,Lasswell,train
 pop/021231.mp3,21231,pop,TheJoe,train
-pop/021232.mp3,21232,pop,Alex077,train
+pop/021232.mp3,21232,pop,Alex077,test
 pop/021400.mp3,21400,pop,Montag,train
-pop/021401.mp3,21401,pop,Ghost Bees,test
-pop/021402.mp3,21402,pop,Liger,test
-pop/021403.mp3,21403,pop,Candy Claws,val
+pop/021401.mp3,21401,pop,Ghost Bees,val
+pop/021402.mp3,21402,pop,Liger,train
+pop/021403.mp3,21403,pop,Candy Claws,train
 pop/021404.mp3,21404,pop,Airships,train
 pop/021409.mp3,21409,pop,Peter Fuhry,train
-pop/021565.mp3,21565,pop,Santosh,train
-pop/021587.mp3,21587,pop,Santosh,train
+pop/021565.mp3,21565,pop,Santosh,val
+pop/021587.mp3,21587,pop,Santosh,val
 pop/021657.mp3,21657,pop,Volumina,train
-pop/021672.mp3,21672,pop,Guidance Counselor,val
-pop/021676.mp3,21676,pop,Guidance Counselor,val
-pop/021677.mp3,21677,pop,Guidance Counselor,val
-rock/021859.mp3,21859,rock,Paint and Copter,val
-rock/021860.mp3,21860,rock,Paint and Copter,val
+pop/021672.mp3,21672,pop,Guidance Counselor,train
+pop/021676.mp3,21676,pop,Guidance Counselor,train
+pop/021677.mp3,21677,pop,Guidance Counselor,train
+rock/021859.mp3,21859,rock,Paint and Copter,train
+rock/021860.mp3,21860,rock,Paint and Copter,train
 pop/021995.mp3,21995,pop,Katapulto,train
 pop/021996.mp3,21996,pop,Katapulto,train
 pop/021997.mp3,21997,pop,Katapulto,train
@@ -372,13 +372,13 @@ pop/021999.mp3,21999,pop,Katapulto,train
 pop/022000.mp3,22000,pop,Katapulto,train
 pop/022001.mp3,22001,pop,Katapulto,train
 hiphop/022088.mp3,22088,hiphop,Tab & Anitek,train
-hiphop/022091.mp3,22091,hiphop,ETHX,train
+hiphop/022091.mp3,22091,hiphop,ETHX,val
 rock/022093.mp3,22093,rock,Josh Woodward,test
-hiphop/022094.mp3,22094,hiphop,Gates,val
+hiphop/022094.mp3,22094,hiphop,Gates,train
 pop/022097.mp3,22097,pop,The Gasoline Brothers,train
 hiphop/022295.mp3,22295,hiphop,Comfort Fit,train
-hiphop/022296.mp3,22296,hiphop,DJ /rupture,val
-pop/022348.mp3,22348,pop,Boys Suck,val
+hiphop/022296.mp3,22296,hiphop,DJ /rupture,train
+pop/022348.mp3,22348,pop,Boys Suck,train
 pop/022472.mp3,22472,pop,Ergo Phizmiz,train
 pop/022473.mp3,22473,pop,Ergo Phizmiz,train
 pop/022474.mp3,22474,pop,Ergo Phizmiz,train
@@ -392,7 +392,7 @@ pop/022481.mp3,22481,pop,Ergo Phizmiz,train
 rock/023037.mp3,23037,rock,major Major,train
 pop/023039.mp3,23039,pop,Pinkle,train
 rock/023041.mp3,23041,rock,Stromble Fix,train
-rock/023172.mp3,23172,rock,Juanitos,val
+rock/023172.mp3,23172,rock,Juanitos,train
 hiphop/024418.mp3,24418,hiphop,Black Ant,train
 hiphop/024420.mp3,24420,hiphop,Black Ant,train
 hiphop/024421.mp3,24421,hiphop,Black Ant,train
@@ -424,66 +424,66 @@ hiphop/026021.mp3,26021,hiphop,Comfort Fit,train
 hiphop/026022.mp3,26022,hiphop,Comfort Fit,train
 hiphop/026025.mp3,26025,hiphop,Comfort Fit,train
 hiphop/026026.mp3,26026,hiphop,Comfort Fit,train
-hiphop/026034.mp3,26034,hiphop,Cvees,train
-hiphop/026035.mp3,26035,hiphop,Cvees,train
-hiphop/026036.mp3,26036,hiphop,Cvees,train
+hiphop/026034.mp3,26034,hiphop,Cvees,val
+hiphop/026035.mp3,26035,hiphop,Cvees,val
+hiphop/026036.mp3,26036,hiphop,Cvees,val
 pop/026169.mp3,26169,pop,Monk Turner,train
 pop/026174.mp3,26174,pop,Monk Turner,train
-pop/026298.mp3,26298,pop,Karl Blau,val
-rock/026638.mp3,26638,rock,Flowerheads,train
-rock/026639.mp3,26639,rock,Flowerheads,train
-rock/026640.mp3,26640,rock,Flowerheads,train
-rock/026641.mp3,26641,rock,Flowerheads,train
-rock/026642.mp3,26642,rock,Flowerheads,train
-rock/026643.mp3,26643,rock,Flowerheads,train
+pop/026298.mp3,26298,pop,Karl Blau,train
+rock/026638.mp3,26638,rock,Flowerheads,val
+rock/026639.mp3,26639,rock,Flowerheads,val
+rock/026640.mp3,26640,rock,Flowerheads,val
+rock/026641.mp3,26641,rock,Flowerheads,val
+rock/026642.mp3,26642,rock,Flowerheads,val
+rock/026643.mp3,26643,rock,Flowerheads,val
 rock/026674.mp3,26674,rock,Disen Gage,train
 rock/026681.mp3,26681,rock,Disen Gage,train
 pop/026754.mp3,26754,pop,Tiny Creatures,val
 pop/026765.mp3,26765,pop,Tiny Creatures,val
-pop/027164.mp3,27164,pop,Rhoda,val
+pop/027164.mp3,27164,pop,Rhoda,train
 pop/027547.mp3,27547,pop,Frau,train
 pop/027548.mp3,27548,pop,Frau,train
 pop/027549.mp3,27549,pop,Frau,train
 pop/027550.mp3,27550,pop,Frau,train
 pop/027551.mp3,27551,pop,Frau,train
 pop/027552.mp3,27552,pop,Frau,train
-pop/027797.mp3,27797,pop,The Orchestral Movement of 1932,test
+pop/027797.mp3,27797,pop,The Orchestral Movement of 1932,train
 hiphop/027799.mp3,27799,hiphop,Ms.Vybe,test
 pop/027802.mp3,27802,pop,onlymeith,train
 pop/027805.mp3,27805,pop,State Shirt,train
 rock/028070.mp3,28070,rock,Bare Wires,train
 rock/028072.mp3,28072,rock,Bare Wires,train
 rock/028260.mp3,28260,rock,Cloud Nothings,train
-rock/028266.mp3,28266,rock,Lame Drivers,val
-rock/028274.mp3,28274,rock,Sultan,test
-pop/028477.mp3,28477,pop,The Pop Winds,val
-pop/028478.mp3,28478,pop,The Pop Winds,val
-pop/028479.mp3,28479,pop,The Pop Winds,val
-pop/028480.mp3,28480,pop,The Pop Winds,val
-pop/028481.mp3,28481,pop,The Pop Winds,val
-pop/028482.mp3,28482,pop,The Pop Winds,val
-pop/028483.mp3,28483,pop,The Pop Winds,val
-pop/028484.mp3,28484,pop,The Pop Winds,val
-pop/028485.mp3,28485,pop,The Pop Winds,val
+rock/028266.mp3,28266,rock,Lame Drivers,train
+rock/028274.mp3,28274,rock,Sultan,train
+pop/028477.mp3,28477,pop,The Pop Winds,train
+pop/028478.mp3,28478,pop,The Pop Winds,train
+pop/028479.mp3,28479,pop,The Pop Winds,train
+pop/028480.mp3,28480,pop,The Pop Winds,train
+pop/028481.mp3,28481,pop,The Pop Winds,train
+pop/028482.mp3,28482,pop,The Pop Winds,train
+pop/028483.mp3,28483,pop,The Pop Winds,train
+pop/028484.mp3,28484,pop,The Pop Winds,train
+pop/028485.mp3,28485,pop,The Pop Winds,train
 pop/028608.mp3,28608,pop,Ergo Phizmiz,train
 rock/028692.mp3,28692,rock,The Black Bug,train
 pop/028802.mp3,28802,pop,Grave Babies,train
-pop/029045.mp3,29045,pop,Buffalo Stance,train
-pop/029128.mp3,29128,pop,Jim Morisson mon cul,train
+pop/029045.mp3,29045,pop,Buffalo Stance,val
+pop/029128.mp3,29128,pop,Jim Morisson mon cul,test
 pop/029180.mp3,29180,pop,Charlene Darling,train
 pop/029243.mp3,29243,pop,Benjamin Bret,train
 pop/029245.mp3,29245,pop,Benjamin Bret,train
 pop/029255.mp3,29255,pop,Benjamin Bret,train
-pop/029271.mp3,29271,pop,Dan Bryk,test
+pop/029271.mp3,29271,pop,Dan Bryk,val
 hiphop/029587.mp3,29587,hiphop,Mr. Busalot,train
 hiphop/029602.mp3,29602,hiphop,KenLo Craqnuques,train
-hiphop/029718.mp3,29718,hiphop,Codex Machine,val
-hiphop/029719.mp3,29719,hiphop,Codex Machine,val
-hiphop/029720.mp3,29720,hiphop,Codex Machine,val
-hiphop/029721.mp3,29721,hiphop,Codex Machine,val
+hiphop/029718.mp3,29718,hiphop,Codex Machine,train
+hiphop/029719.mp3,29719,hiphop,Codex Machine,train
+hiphop/029720.mp3,29720,hiphop,Codex Machine,train
+hiphop/029721.mp3,29721,hiphop,Codex Machine,train
 rock/029807.mp3,29807,rock,The Dreams,train
 rock/029813.mp3,29813,rock,The Dreams,train
-hiphop/029961.mp3,29961,hiphop,Deal The Villain,train
+hiphop/029961.mp3,29961,hiphop,Deal The Villain,test
 hiphop/030041.mp3,30041,hiphop,Cullah,test
 hiphop/030043.mp3,30043,hiphop,Cullah,test
 hiphop/030050.mp3,30050,hiphop,Cullah,test
@@ -497,8 +497,8 @@ pop/030488.mp3,30488,pop,Amil Byleckie,train
 rock/031999.mp3,31999,rock,Twin Sister,train
 rock/032001.mp3,32001,rock,Twin Sister,train
 rock/032021.mp3,32021,rock,Das Black Milk,train
-rock/032075.mp3,32075,rock,Single Bullet Theory,train
-rock/032081.mp3,32081,rock,Single Bullet Theory,train
+rock/032075.mp3,32075,rock,Single Bullet Theory,test
+rock/032081.mp3,32081,rock,Single Bullet Theory,test
 pop/032325.mp3,32325,pop,Plushgoolash,test
 pop/032326.mp3,32326,pop,Plushgoolash,test
 pop/032327.mp3,32327,pop,Plushgoolash,test
@@ -523,40 +523,40 @@ hiphop/032693.mp3,32693,hiphop,transient,train
 hiphop/032694.mp3,32694,hiphop,transient,train
 hiphop/032695.mp3,32695,hiphop,transient,train
 hiphop/032755.mp3,32755,hiphop,Anitek,val
-pop/032759.mp3,32759,pop,Heifervescent,test
-pop/032760.mp3,32760,pop,Christophe Marc,test
-hiphop/032882.mp3,32882,hiphop,Katrah-Quey,train
+pop/032759.mp3,32759,pop,Heifervescent,val
+pop/032760.mp3,32760,pop,Christophe Marc,train
+hiphop/032882.mp3,32882,hiphop,Katrah-Quey,test
 rock/033020.mp3,33020,rock,Dublin Duck Dispensary,train
-rock/033459.mp3,33459,rock,Unrest,val
-rock/033460.mp3,33460,rock,Unrest,val
-rock/033461.mp3,33461,rock,Unrest,val
-rock/033465.mp3,33465,rock,Unrest,val
+rock/033459.mp3,33459,rock,Unrest,train
+rock/033460.mp3,33460,rock,Unrest,train
+rock/033461.mp3,33461,rock,Unrest,train
+rock/033465.mp3,33465,rock,Unrest,train
 rock/033538.mp3,33538,rock,Calexico,train
 rock/033992.mp3,33992,rock,The Pleasure Kills,train
 hiphop/034167.mp3,34167,hiphop,Blitz The Ambassador,train
 pop/034511.mp3,34511,pop,Symfoniorkestern,train
 pop/035182.mp3,35182,pop,Garmisch,train
 pop/035184.mp3,35184,pop,Garmisch,train
-rock/035527.mp3,35527,rock,Lorenzo's Music,val
-rock/035534.mp3,35534,rock,Lorenzo's Music,val
-rock/035535.mp3,35535,rock,Lorenzo's Music,val
-rock/035537.mp3,35537,rock,Lorenzo's Music,val
-rock/035539.mp3,35539,rock,Lorenzo's Music,val
-rock/035541.mp3,35541,rock,Lorenzo's Music,val
-rock/035543.mp3,35543,rock,Lorenzo's Music,val
+rock/035527.mp3,35527,rock,Lorenzo's Music,test
+rock/035534.mp3,35534,rock,Lorenzo's Music,test
+rock/035535.mp3,35535,rock,Lorenzo's Music,test
+rock/035537.mp3,35537,rock,Lorenzo's Music,test
+rock/035539.mp3,35539,rock,Lorenzo's Music,test
+rock/035541.mp3,35541,rock,Lorenzo's Music,test
+rock/035543.mp3,35543,rock,Lorenzo's Music,test
 pop/035544.mp3,35544,pop,Garmisch,train
 pop/035545.mp3,35545,pop,Garmisch,train
 pop/035549.mp3,35549,pop,Garmisch,train
 pop/035550.mp3,35550,pop,Garmisch,train
-rock/035571.mp3,35571,rock,Marvelry Skimmer,train
+rock/035571.mp3,35571,rock,Marvelry Skimmer,test
 pop/035608.mp3,35608,pop,Stan,train
-hiphop/036302.mp3,36302,hiphop,Asthmatic Astronaut,train
+hiphop/036302.mp3,36302,hiphop,Asthmatic Astronaut,val
 hiphop/036304.mp3,36304,hiphop,Burning Bright,val
-pop/036371.mp3,36371,pop,ZOE.LEELA,test
-pop/036388.mp3,36388,pop,ZOE.LEELA,test
+pop/036371.mp3,36371,pop,ZOE.LEELA,val
+pop/036388.mp3,36388,pop,ZOE.LEELA,val
 rock/036481.mp3,36481,rock,Las Ruinas,train
-rock/036526.mp3,36526,rock,Lou Barlow,train
-pop/036560.mp3,36560,pop,Manuel J Grotesk,train
+rock/036526.mp3,36526,rock,Lou Barlow,test
+pop/036560.mp3,36560,pop,Manuel J Grotesk,test
 pop/036614.mp3,36614,pop,Amil Byleckie,train
 pop/036615.mp3,36615,pop,Amil Byleckie,train
 pop/036616.mp3,36616,pop,Amil Byleckie,train
@@ -577,97 +577,97 @@ hiphop/036992.mp3,36992,hiphop,Black Ant,train
 hiphop/036994.mp3,36994,hiphop,Black Ant,train
 hiphop/036997.mp3,36997,hiphop,Black Ant,train
 pop/037136.mp3,37136,pop,X-tokyo-river-god,train
-rock/037147.mp3,37147,rock,Zombie Raiders,val
+rock/037147.mp3,37147,rock,Zombie Raiders,train
 pop/037324.mp3,37324,pop,Zuby Nehty,train
 pop/037325.mp3,37325,pop,Zuby Nehty,train
-pop/037368.mp3,37368,pop,Útidúr,val
-pop/037369.mp3,37369,pop,Útidúr,val
+pop/037368.mp3,37368,pop,Útidúr,train
+pop/037369.mp3,37369,pop,Útidúr,train
 hiphop/037416.mp3,37416,hiphop,Church Of When The Shit Hits The Fan,train
 hiphop/037417.mp3,37417,hiphop,Church Of When The Shit Hits The Fan,train
 hiphop/037423.mp3,37423,hiphop,Church Of When The Shit Hits The Fan,train
 rock/037592.mp3,37592,rock,The Communion,train
-rock/037725.mp3,37725,rock,Bardo Pond,train
-rock/037727.mp3,37727,rock,Bardo Pond,train
-rock/037730.mp3,37730,rock,Bardo Pond,train
-rock/037731.mp3,37731,rock,Bardo Pond,train
-rock/037859.mp3,37859,rock,The Itchy Creeps,test
-rock/038435.mp3,38435,rock,Kraus,val
-rock/038522.mp3,38522,rock,Transmitters,test
-rock/038557.mp3,38557,rock,Party People in a Can,train
+rock/037725.mp3,37725,rock,Bardo Pond,val
+rock/037727.mp3,37727,rock,Bardo Pond,val
+rock/037730.mp3,37730,rock,Bardo Pond,val
+rock/037731.mp3,37731,rock,Bardo Pond,val
+rock/037859.mp3,37859,rock,The Itchy Creeps,train
+rock/038435.mp3,38435,rock,Kraus,train
+rock/038522.mp3,38522,rock,Transmitters,val
+rock/038557.mp3,38557,rock,Party People in a Can,val
 pop/038955.mp3,38955,pop,Liam Stewart,val
-pop/038961.mp3,38961,pop,The Pop Winds,val
+pop/038961.mp3,38961,pop,The Pop Winds,train
 rock/039298.mp3,39298,rock,Gina Artworth,val
 rock/039359.mp3,39359,rock,i'dawn,train
 pop/039530.mp3,39530,pop,Liam Stewart,val
-pop/039658.mp3,39658,pop,Quiet Hooves,train
-pop/039659.mp3,39659,pop,Quiet Hooves,train
-pop/039660.mp3,39660,pop,Quiet Hooves,train
-pop/039661.mp3,39661,pop,Quiet Hooves,train
-pop/039662.mp3,39662,pop,Quiet Hooves,train
-pop/039663.mp3,39663,pop,Quiet Hooves,train
-pop/039664.mp3,39664,pop,Quiet Hooves,train
-pop/039665.mp3,39665,pop,Quiet Hooves,train
-pop/039666.mp3,39666,pop,Quiet Hooves,train
-pop/039667.mp3,39667,pop,Quiet Hooves,train
+pop/039658.mp3,39658,pop,Quiet Hooves,val
+pop/039659.mp3,39659,pop,Quiet Hooves,val
+pop/039660.mp3,39660,pop,Quiet Hooves,val
+pop/039661.mp3,39661,pop,Quiet Hooves,val
+pop/039662.mp3,39662,pop,Quiet Hooves,val
+pop/039663.mp3,39663,pop,Quiet Hooves,val
+pop/039664.mp3,39664,pop,Quiet Hooves,val
+pop/039665.mp3,39665,pop,Quiet Hooves,val
+pop/039666.mp3,39666,pop,Quiet Hooves,val
+pop/039667.mp3,39667,pop,Quiet Hooves,val
 rock/040133.mp3,40133,rock,Behold! The Living Corpse,test
 rock/040134.mp3,40134,rock,Behold! The Living Corpse,test
 rock/040139.mp3,40139,rock,Krestovsky,val
 rock/040141.mp3,40141,rock,Krestovsky,val
-hiphop/040525.mp3,40525,hiphop,Duke Hugh,test
+hiphop/040525.mp3,40525,hiphop,Duke Hugh,val
 hiphop/040541.mp3,40541,hiphop,uiutna,train
 hiphop/040542.mp3,40542,hiphop,uiutna,train
-rock/040903.mp3,40903,rock,James Beaudreau,train
+rock/040903.mp3,40903,rock,James Beaudreau,val
 rock/040938.mp3,40938,rock,The Sights,train
 rock/040940.mp3,40940,rock,The Sights,train
 rock/040984.mp3,40984,rock,Kristin Hersh,train
-rock/040985.mp3,40985,rock,Xiu Xiu,val
+rock/040985.mp3,40985,rock,Xiu Xiu,train
 rock/040986.mp3,40986,rock,The Corin Tucker Band,train
-rock/041095.mp3,41095,rock,Johnny Hawaii,train
+rock/041095.mp3,41095,rock,Johnny Hawaii,test
 pop/041381.mp3,41381,pop,Phemale,train
 pop/041568.mp3,41568,pop,Fabryka,train
-rock/041812.mp3,41812,rock,Raden Anom Prakoso,test
+rock/041812.mp3,41812,rock,Raden Anom Prakoso,train
 pop/041819.mp3,41819,pop,Phemale,train
 pop/041820.mp3,41820,pop,Phemale,train
 pop/041825.mp3,41825,pop,Phemale,train
-rock/041961.mp3,41961,rock,Ga'an,train
-rock/041962.mp3,41962,rock,Ga'an,train
-rock/041965.mp3,41965,rock,Ga'an,train
+rock/041961.mp3,41961,rock,Ga'an,test
+rock/041962.mp3,41962,rock,Ga'an,test
+rock/041965.mp3,41965,rock,Ga'an,test
 hiphop/042040.mp3,42040,hiphop,Coolzey,train
-rock/042044.mp3,42044,rock,NanowaR Of Steel,train
+rock/042044.mp3,42044,rock,NanowaR Of Steel,test
 hiphop/042045.mp3,42045,hiphop,The Insider,train
 hiphop/042046.mp3,42046,hiphop,Dead Poets,train
 pop/042048.mp3,42048,pop,Pinkle,train
 rock/042310.mp3,42310,rock,Lockerbie,train
 rock/042442.mp3,42442,rock,univeria zekt,train
-rock/042475.mp3,42475,rock,Art Boys Collection,train
-pop/042751.mp3,42751,pop,Delicate Steve,train
-rock/042761.mp3,42761,rock,voyageurs,val
-rock/042789.mp3,42789,rock,voyageurs,val
-rock/042844.mp3,42844,rock,Waylon Thornton and the Heavy Hands,test
-rock/042851.mp3,42851,rock,Waylon Thornton and the Heavy Hands,test
+rock/042475.mp3,42475,rock,Art Boys Collection,test
+pop/042751.mp3,42751,pop,Delicate Steve,test
+rock/042761.mp3,42761,rock,voyageurs,train
+rock/042789.mp3,42789,rock,voyageurs,train
+rock/042844.mp3,42844,rock,Waylon Thornton and the Heavy Hands,train
+rock/042851.mp3,42851,rock,Waylon Thornton and the Heavy Hands,train
 pop/042911.mp3,42911,pop,Phemale,train
 pop/042914.mp3,42914,pop,Phemale,train
 pop/042915.mp3,42915,pop,Phemale,train
-pop/043773.mp3,43773,pop,Bird Names,test
-hiphop/043844.mp3,43844,hiphop,Katrah-Quey,train
+pop/043773.mp3,43773,pop,Bird Names,train
+hiphop/043844.mp3,43844,hiphop,Katrah-Quey,test
 hiphop/043856.mp3,43856,hiphop,Chicken Jones,train
-hiphop/043857.mp3,43857,hiphop,Akathasquid,train
-hiphop/043858.mp3,43858,hiphop,This One,val
+hiphop/043857.mp3,43857,hiphop,Akathasquid,test
+hiphop/043858.mp3,43858,hiphop,This One,train
 hiphop/043859.mp3,43859,hiphop,Katrah-Quey ft. dj Alekzander,val
-hiphop/043860.mp3,43860,hiphop,This One,val
-hiphop/043861.mp3,43861,hiphop,Akathasquid,train
-hiphop/043863.mp3,43863,hiphop,This One,val
-hiphop/043865.mp3,43865,hiphop,This One,val
-hiphop/043866.mp3,43866,hiphop,Katrah-Quey,train
+hiphop/043860.mp3,43860,hiphop,This One,train
+hiphop/043861.mp3,43861,hiphop,Akathasquid,test
+hiphop/043863.mp3,43863,hiphop,This One,train
+hiphop/043865.mp3,43865,hiphop,This One,train
+hiphop/043866.mp3,43866,hiphop,Katrah-Quey,test
 hiphop/043867.mp3,43867,hiphop,Chicken Jones,train
-hiphop/043868.mp3,43868,hiphop,Akathasquid,train
+hiphop/043868.mp3,43868,hiphop,Akathasquid,test
 hiphop/043869.mp3,43869,hiphop,Chicken Jones,train
-hiphop/043899.mp3,43899,hiphop,The Duo,train
-hiphop/043911.mp3,43911,hiphop,This One,val
+hiphop/043899.mp3,43899,hiphop,The Duo,test
+hiphop/043911.mp3,43911,hiphop,This One,train
 hiphop/044236.mp3,44236,hiphop,Joey Ripps,train
-pop/044805.mp3,44805,pop,Monk Turner + Fascinoma,test
-pop/044806.mp3,44806,pop,Monk Turner + Fascinoma,test
-pop/044809.mp3,44809,pop,Monk Turner + Fascinoma,test
+pop/044805.mp3,44805,pop,Monk Turner + Fascinoma,train
+pop/044806.mp3,44806,pop,Monk Turner + Fascinoma,train
+pop/044809.mp3,44809,pop,Monk Turner + Fascinoma,train
 rock/044917.mp3,44917,rock,Apache Dropout,train
 rock/044918.mp3,44918,rock,Apache Dropout,train
 rock/045055.mp3,45055,rock,I Drug Moy Gruzovik...,train
@@ -677,13 +677,13 @@ pop/045125.mp3,45125,pop,Phemale,train
 pop/045126.mp3,45126,pop,Phemale,train
 pop/045127.mp3,45127,pop,Phemale,train
 pop/045128.mp3,45128,pop,Phemale,train
-pop/045335.mp3,45335,pop,Baby Jazz,train
-rock/045474.mp3,45474,rock,Original Innocence,train
-rock/045475.mp3,45475,rock,Original Innocence,train
+pop/045335.mp3,45335,pop,Baby Jazz,val
+rock/045474.mp3,45474,rock,Original Innocence,test
+rock/045475.mp3,45475,rock,Original Innocence,test
 rock/046024.mp3,46024,rock,Obits,train
 hiphop/046078.mp3,46078,hiphop,Ki Jarot,train
-hiphop/046726.mp3,46726,hiphop,13adluck & uh-oh,val
-pop/046732.mp3,46732,pop,Moon & Sun,val
+hiphop/046726.mp3,46726,hiphop,13adluck & uh-oh,train
+pop/046732.mp3,46732,pop,Moon & Sun,train
 pop/046733.mp3,46733,pop,KASHKA,train
 pop/046736.mp3,46736,pop,Palloc,train
 pop/046839.mp3,46839,pop,Monk Turner,train
@@ -696,37 +696,37 @@ pop/046854.mp3,46854,pop,Monk Turner,train
 pop/046855.mp3,46855,pop,Monk Turner,train
 pop/046928.mp3,46928,pop,Monk Turner,train
 pop/046930.mp3,46930,pop,Monk Turner,train
-rock/047032.mp3,47032,rock,Waylon Thornton and the Heavy Hands,test
-pop/047100.mp3,47100,pop,Manuel J Grotesk,train
-rock/047471.mp3,47471,rock,Elks,train
+rock/047032.mp3,47032,rock,Waylon Thornton and the Heavy Hands,train
+pop/047100.mp3,47100,pop,Manuel J Grotesk,test
+rock/047471.mp3,47471,rock,Elks,test
 rock/047510.mp3,47510,rock,The Whines,train
 rock/047526.mp3,47526,rock,Bare Wires,train
 pop/047665.mp3,47665,pop,Berlinist,train
 pop/047666.mp3,47666,pop,Berlinist,train
 pop/047670.mp3,47670,pop,Shady Action,train
 pop/047671.mp3,47671,pop,Shady Action,train
-pop/047835.mp3,47835,pop,Révolution Musicale,test
-pop/047894.mp3,47894,pop,Superhumanoids,train
-pop/047895.mp3,47895,pop,Superhumanoids,train
-pop/047896.mp3,47896,pop,Superhumanoids,train
-pop/047897.mp3,47897,pop,Superhumanoids,train
+pop/047835.mp3,47835,pop,Révolution Musicale,train
+pop/047894.mp3,47894,pop,Superhumanoids,test
+pop/047895.mp3,47895,pop,Superhumanoids,test
+pop/047896.mp3,47896,pop,Superhumanoids,test
+pop/047897.mp3,47897,pop,Superhumanoids,test
 rock/047916.mp3,47916,rock,Dumbo Gets Mad,train
 rock/047921.mp3,47921,rock,Dumbo Gets Mad,train
 rock/048015.mp3,48015,rock,Spy Over There,train
-rock/048367.mp3,48367,rock,Cloudkicker,train
-rock/048368.mp3,48368,rock,Cloudkicker,train
-rock/048369.mp3,48369,rock,Cloudkicker,train
-pop/048444.mp3,48444,pop,AlexandreDavidGabriel,train
-pop/048446.mp3,48446,pop,AlexandreDavidGabriel,train
-pop/048450.mp3,48450,pop,AlexandreDavidGabriel,train
-pop/048452.mp3,48452,pop,AlexandreDavidGabriel,train
-pop/048453.mp3,48453,pop,AlexandredavidgabrielMehdi,train
-pop/048454.mp3,48454,pop,AlexandreDavidGabriel,train
-pop/048456.mp3,48456,pop,AlexandreDavidGabriel,train
-pop/048457.mp3,48457,pop,AlexandreDavidGabriel,train
+rock/048367.mp3,48367,rock,Cloudkicker,val
+rock/048368.mp3,48368,rock,Cloudkicker,val
+rock/048369.mp3,48369,rock,Cloudkicker,val
+pop/048444.mp3,48444,pop,AlexandreDavidGabriel,test
+pop/048446.mp3,48446,pop,AlexandreDavidGabriel,test
+pop/048450.mp3,48450,pop,AlexandreDavidGabriel,test
+pop/048452.mp3,48452,pop,AlexandreDavidGabriel,test
+pop/048453.mp3,48453,pop,AlexandredavidgabrielMehdi,val
+pop/048454.mp3,48454,pop,AlexandreDavidGabriel,test
+pop/048456.mp3,48456,pop,AlexandreDavidGabriel,test
+pop/048457.mp3,48457,pop,AlexandreDavidGabriel,test
 rock/048763.mp3,48763,rock,Sun Araw,train
-rock/048990.mp3,48990,rock,Les Baudouins Morts,train
-rock/048999.mp3,48999,rock,The Great Wilderness,test
+rock/048990.mp3,48990,rock,Les Baudouins Morts,test
+rock/048999.mp3,48999,rock,The Great Wilderness,train
 pop/049039.mp3,49039,pop,Sexton Ming,train
 rock/049441.mp3,49441,rock,Bush Tetras,train
 pop/049473.mp3,49473,pop,Adam & Alma,train
@@ -734,10 +734,10 @@ hiphop/049476.mp3,49476,hiphop,BADLUCK,train
 pop/049477.mp3,49477,pop,Garmisch,train
 hiphop/049478.mp3,49478,hiphop,A-Rec,train
 hiphop/049479.mp3,49479,hiphop,Suhov,train
-rock/049812.mp3,49812,rock,Ice Age,test
-rock/049817.mp3,49817,rock,Ice Age,test
+rock/049812.mp3,49812,rock,Ice Age,train
+rock/049817.mp3,49817,rock,Ice Age,train
 hiphop/050264.mp3,50264,hiphop,Square Flare,train
-pop/050272.mp3,50272,pop,ZOE.LEELA,test
+pop/050272.mp3,50272,pop,ZOE.LEELA,val
 rock/050444.mp3,50444,rock,Milk Music,train
 rock/050445.mp3,50445,rock,Milk Music,train
 rock/050446.mp3,50446,rock,Milk Music,train
@@ -749,19 +749,19 @@ rock/050543.mp3,50543,rock,The Men,train
 rock/050752.mp3,50752,rock,Metalmorphosis,train
 rock/050753.mp3,50753,rock,Metalmorphosis,train
 rock/050754.mp3,50754,rock,Metalmorphosis,train
-pop/051120.mp3,51120,pop,Moppi Ja Aivokurkiaiset,train
-pop/051260.mp3,51260,pop,Les Filles et les Garçons,val
+pop/051120.mp3,51120,pop,Moppi Ja Aivokurkiaiset,val
+pop/051260.mp3,51260,pop,Les Filles et les Garçons,train
 pop/051261.mp3,51261,pop,Casa Del Mirto,train
-pop/051262.mp3,51262,pop,Party Girl,train
-pop/051263.mp3,51263,pop,Germany Germany,test
+pop/051262.mp3,51262,pop,Party Girl,test
+pop/051263.mp3,51263,pop,Germany Germany,train
 pop/051265.mp3,51265,pop,Skeleton Hands,train
-pop/051267.mp3,51267,pop,Teeel,test
+pop/051267.mp3,51267,pop,Teeel,train
 pop/051268.mp3,51268,pop,Lisbonne,train
 pop/051269.mp3,51269,pop,Bad Dourif,val
 pop/051271.mp3,51271,pop,Azure Blue,train
 pop/051272.mp3,51272,pop,Work Drugs,train
 pop/051273.mp3,51273,pop,Radioseven,train
-pop/051274.mp3,51274,pop,The Never Years,test
+pop/051274.mp3,51274,pop,The Never Years,train
 pop/051275.mp3,51275,pop,Mother Of Pearl,train
 pop/051276.mp3,51276,pop,Kelton Prima,train
 pop/051278.mp3,51278,pop,Phemale,train
@@ -781,29 +781,29 @@ pop/052375.mp3,52375,pop,Phemale,train
 pop/052380.mp3,52380,pop,Phemale,train
 pop/052389.mp3,52389,pop,Phemale,train
 pop/052393.mp3,52393,pop,Phemale,train
-rock/052522.mp3,52522,rock,The Very Most,val
-hiphop/052579.mp3,52579,hiphop,The Honorable Sleaze,train
-pop/053228.mp3,53228,pop,Fruit Flesh,train
-pop/053229.mp3,53229,pop,Fruit Flesh,train
-hiphop/053379.mp3,53379,hiphop,The Hate Noise,val
-hiphop/053381.mp3,53381,hiphop,The Hate Noise,val
-pop/053591.mp3,53591,pop,The Parish of Little Clifton,test
-pop/053592.mp3,53592,pop,The Parish of Little Clifton,test
-rock/053807.mp3,53807,rock,Sex Church,train
+rock/052522.mp3,52522,rock,The Very Most,train
+hiphop/052579.mp3,52579,hiphop,The Honorable Sleaze,test
+pop/053228.mp3,53228,pop,Fruit Flesh,val
+pop/053229.mp3,53229,pop,Fruit Flesh,val
+hiphop/053379.mp3,53379,hiphop,The Hate Noise,train
+hiphop/053381.mp3,53381,hiphop,The Hate Noise,train
+pop/053591.mp3,53591,pop,The Parish of Little Clifton,train
+pop/053592.mp3,53592,pop,The Parish of Little Clifton,train
+rock/053807.mp3,53807,rock,Sex Church,test
 pop/053937.mp3,53937,pop,Scraps,train
-pop/054031.mp3,54031,pop,alright lover,train
-pop/054032.mp3,54032,pop,alright lover,train
-pop/054033.mp3,54033,pop,alright lover,train
-pop/054034.mp3,54034,pop,alright lover,train
-pop/054037.mp3,54037,pop,alright lover,train
-pop/054039.mp3,54039,pop,alright lover,train
-rock/054163.mp3,54163,rock,San Pedro El Cortez,train
+pop/054031.mp3,54031,pop,alright lover,val
+pop/054032.mp3,54032,pop,alright lover,val
+pop/054033.mp3,54033,pop,alright lover,val
+pop/054034.mp3,54034,pop,alright lover,val
+pop/054037.mp3,54037,pop,alright lover,val
+pop/054039.mp3,54039,pop,alright lover,val
+rock/054163.mp3,54163,rock,San Pedro El Cortez,test
 pop/054234.mp3,54234,pop,Ivy,train
 pop/054235.mp3,54235,pop,Ivy,train
 pop/054236.mp3,54236,pop,Ivy,train
 pop/054237.mp3,54237,pop,Ivy,train
-hiphop/054365.mp3,54365,hiphop,K. Sparks,train
-hiphop/054376.mp3,54376,hiphop,K. Sparks,train
+hiphop/054365.mp3,54365,hiphop,K. Sparks,test
+hiphop/054376.mp3,54376,hiphop,K. Sparks,test
 rock/054621.mp3,54621,rock,Starseed,train
 rock/054623.mp3,54623,rock,Starseed,train
 rock/054624.mp3,54624,rock,Starseed,train
@@ -813,10 +813,10 @@ pop/054664.mp3,54664,pop,Monday Night Fever,train
 pop/054665.mp3,54665,pop,Monday Night Fever,train
 pop/054666.mp3,54666,pop,Monday Night Fever,train
 pop/054667.mp3,54667,pop,Monday Night Fever,train
-rock/054735.mp3,54735,rock,Disco Zombies,val
+rock/054735.mp3,54735,rock,Disco Zombies,train
 hiphop/054753.mp3,54753,hiphop,BADLUCK,train
 rock/054942.mp3,54942,rock,Dolorvotre,test
-pop/055076.mp3,55076,pop,The Polyps,val
+pop/055076.mp3,55076,pop,The Polyps,train
 hiphop/055097.mp3,55097,hiphop,Alaclair Ensemble,train
 hiphop/055100.mp3,55100,hiphop,Alaclair Ensemble,train
 hiphop/055101.mp3,55101,hiphop,Alaclair Ensemble,train
@@ -840,9 +840,9 @@ pop/055293.mp3,55293,pop,The Kyoto Connection,train
 pop/055294.mp3,55294,pop,The Kyoto Connection,train
 pop/055295.mp3,55295,pop,The Kyoto Connection,train
 rock/055402.mp3,55402,rock,The Soft Moon,train
-pop/055430.mp3,55430,pop,Bird Names,test
-pop/055436.mp3,55436,pop,Bird Names,test
-pop/055437.mp3,55437,pop,Bird Names,test
+pop/055430.mp3,55430,pop,Bird Names,train
+pop/055436.mp3,55436,pop,Bird Names,train
+pop/055437.mp3,55437,pop,Bird Names,train
 hiphop/055549.mp3,55549,hiphop,Eaters,train
 hiphop/055572.mp3,55572,hiphop,BADLUCK,train
 rock/055709.mp3,55709,rock,et_,train
@@ -856,13 +856,13 @@ rock/055716.mp3,55716,rock,et_,train
 rock/055717.mp3,55717,rock,et_,train
 rock/055718.mp3,55718,rock,et_,train
 rock/055719.mp3,55719,rock,et_,train
-hiphop/055900.mp3,55900,hiphop,Tickle,val
-pop/056247.mp3,56247,pop,Jiony,test
-pop/056248.mp3,56248,pop,Jiony,test
-pop/056249.mp3,56249,pop,Jiony,test
-pop/056273.mp3,56273,pop,Orca Team,test
-pop/056274.mp3,56274,pop,Orca Team,test
-pop/056275.mp3,56275,pop,Orca Team,test
+hiphop/055900.mp3,55900,hiphop,Tickle,train
+pop/056247.mp3,56247,pop,Jiony,val
+pop/056248.mp3,56248,pop,Jiony,val
+pop/056249.mp3,56249,pop,Jiony,val
+pop/056273.mp3,56273,pop,Orca Team,val
+pop/056274.mp3,56274,pop,Orca Team,val
+pop/056275.mp3,56275,pop,Orca Team,val
 pop/056460.mp3,56460,pop,Phemale,train
 hiphop/056493.mp3,56493,hiphop,Opio,train
 hiphop/056495.mp3,56495,hiphop,Opio,train
@@ -870,8 +870,8 @@ hiphop/056496.mp3,56496,hiphop,Opio,train
 hiphop/056497.mp3,56497,hiphop,Opio,train
 hiphop/056498.mp3,56498,hiphop,Opio,train
 hiphop/056499.mp3,56499,hiphop,Opio,train
-rock/056552.mp3,56552,rock,Krebs,train
-rock/056559.mp3,56559,rock,Krebs,train
+rock/056552.mp3,56552,rock,Krebs,val
+rock/056559.mp3,56559,rock,Krebs,val
 hiphop/056639.mp3,56639,hiphop,BADLUCK,train
 hiphop/056640.mp3,56640,hiphop,BADLUCK,train
 hiphop/056641.mp3,56641,hiphop,BADLUCK,train
@@ -881,17 +881,17 @@ rock/056648.mp3,56648,rock,Jackie & The Cedrics,train
 rock/056649.mp3,56649,rock,Jackie & The Cedrics,train
 rock/056650.mp3,56650,rock,Jackie & The Cedrics,train
 rock/056651.mp3,56651,rock,Jackie & The Cedrics,train
-pop/056895.mp3,56895,pop,Lame Drivers,val
+pop/056895.mp3,56895,pop,Lame Drivers,train
 rock/056929.mp3,56929,rock,Jack Ruby,train
-pop/057078.mp3,57078,pop,Belkastrelka,train
-pop/057178.mp3,57178,pop,Skeletons,train
-pop/057179.mp3,57179,pop,Skeletons,train
-pop/057180.mp3,57180,pop,Skeletons,train
+pop/057078.mp3,57078,pop,Belkastrelka,val
+pop/057178.mp3,57178,pop,Skeletons,test
+pop/057179.mp3,57179,pop,Skeletons,test
+pop/057180.mp3,57180,pop,Skeletons,test
 pop/057435.mp3,57435,pop,Decade in Exile,train
 pop/057437.mp3,57437,pop,Decade in Exile,train
 pop/057439.mp3,57439,pop,Decade in Exile,train
 rock/057500.mp3,57500,rock,Barreracudas,train
-rock/057569.mp3,57569,rock,King Louie's Missing Monuments,val
+rock/057569.mp3,57569,rock,King Louie's Missing Monuments,train
 rock/057658.mp3,57658,rock,Shark?,train
 rock/057661.mp3,57661,rock,Shark?,train
 rock/057662.mp3,57662,rock,Shark?,train
@@ -901,28 +901,28 @@ hiphop/057820.mp3,57820,hiphop,Blue Ducks,train
 hiphop/057821.mp3,57821,hiphop,Blue Ducks,train
 hiphop/057822.mp3,57822,hiphop,Blue Ducks,train
 hiphop/057823.mp3,57823,hiphop,Blue Ducks,train
-rock/057891.mp3,57891,rock,Krebs,train
-rock/057892.mp3,57892,rock,Krebs,train
+rock/057891.mp3,57891,rock,Krebs,val
+rock/057892.mp3,57892,rock,Krebs,val
 rock/057968.mp3,57968,rock,Ljudske Potrebe,train
 pop/058115.mp3,58115,pop,The Golden Hours,train
 pop/058116.mp3,58116,pop,The Golden Hours,train
 pop/058117.mp3,58117,pop,The Golden Hours,train
-pop/058161.mp3,58161,pop,Elvis Herod,train
-pop/058162.mp3,58162,pop,Elvis Herod,train
-pop/058164.mp3,58164,pop,Elvis Herod,train
-pop/058166.mp3,58166,pop,Elvis Herod,train
-pop/058169.mp3,58169,pop,Elvis Herod,train
-pop/058170.mp3,58170,pop,Elvis Herod,train
-pop/058173.mp3,58173,pop,Elvis Herod,train
-pop/058174.mp3,58174,pop,Elvis Herod,train
+pop/058161.mp3,58161,pop,Elvis Herod,val
+pop/058162.mp3,58162,pop,Elvis Herod,val
+pop/058164.mp3,58164,pop,Elvis Herod,val
+pop/058166.mp3,58166,pop,Elvis Herod,val
+pop/058169.mp3,58169,pop,Elvis Herod,val
+pop/058170.mp3,58170,pop,Elvis Herod,val
+pop/058173.mp3,58173,pop,Elvis Herod,val
+pop/058174.mp3,58174,pop,Elvis Herod,val
 hiphop/058207.mp3,58207,hiphop,Kellee Maize,train
-hiphop/058212.mp3,58212,hiphop,Elemint,train
-hiphop/058213.mp3,58213,hiphop,Vanatei ft. Semi,train
+hiphop/058212.mp3,58212,hiphop,Elemint,test
+hiphop/058213.mp3,58213,hiphop,Vanatei ft. Semi,test
 hiphop/058215.mp3,58215,hiphop,Mouth's Cradle,train
-rock/058221.mp3,58221,rock,Sick of Sarah,test
+rock/058221.mp3,58221,rock,Sick of Sarah,train
 rock/058225.mp3,58225,rock,The Woolen Men,train
-rock/058333.mp3,58333,rock,Jono Bacon,test
-rock/058334.mp3,58334,rock,Jono Bacon,test
+rock/058333.mp3,58333,rock,Jono Bacon,train
+rock/058334.mp3,58334,rock,Jono Bacon,train
 pop/058474.mp3,58474,pop,Plushgoolash,test
 rock/058539.mp3,58539,rock,Man Bites Dog,train
 rock/058540.mp3,58540,rock,Man Bites Dog,train
@@ -930,8 +930,8 @@ rock/058541.mp3,58541,rock,Man Bites Dog,train
 rock/058542.mp3,58542,rock,Man Bites Dog,train
 rock/058543.mp3,58543,rock,Man Bites Dog,train
 rock/059078.mp3,59078,rock,Dublin Duck Dispensary,train
-rock/059373.mp3,59373,rock,Twin Guns,test
-rock/059374.mp3,59374,rock,Twin Guns,test
+rock/059373.mp3,59373,rock,Twin Guns,train
+rock/059374.mp3,59374,rock,Twin Guns,train
 pop/059443.mp3,59443,pop,Phemale,train
 pop/059445.mp3,59445,pop,Phemale,train
 pop/059446.mp3,59446,pop,Phemale,train
@@ -941,13 +941,13 @@ pop/059451.mp3,59451,pop,Phemale,train
 pop/059454.mp3,59454,pop,Phemale,train
 rock/059561.mp3,59561,rock,Sponsors,train
 rock/059562.mp3,59562,rock,Handgrenades,train
-rock/059876.mp3,59876,rock,Boy Friend,train
+rock/059876.mp3,59876,rock,Boy Friend,val
 hiphop/060472.mp3,60472,hiphop,Laguna,train
-hiphop/060474.mp3,60474,hiphop,Citizen Crane,train
-hiphop/060476.mp3,60476,hiphop,Mokhov,test
-hiphop/060477.mp3,60477,hiphop,Centz,test
+hiphop/060474.mp3,60474,hiphop,Citizen Crane,test
+hiphop/060476.mp3,60476,hiphop,Mokhov,val
+hiphop/060477.mp3,60477,hiphop,Centz,train
 hiphop/060478.mp3,60478,hiphop,Mr. Moods,train
-hiphop/060510.mp3,60510,hiphop,MUTE,val
+hiphop/060510.mp3,60510,hiphop,MUTE,train
 rock/060736.mp3,60736,rock,Mexican Holiday,train
 hiphop/061159.mp3,61159,hiphop,Alaclair Ensemble,train
 hiphop/061160.mp3,61160,hiphop,Alaclair Ensemble,train
@@ -964,20 +964,20 @@ pop/061587.mp3,61587,pop,Ergo Phizmiz,train
 pop/061589.mp3,61589,pop,Ergo Phizmiz,train
 pop/061591.mp3,61591,pop,Ergo Phizmiz,train
 pop/061592.mp3,61592,pop,Ergo Phizmiz,train
-hiphop/061668.mp3,61668,hiphop,T Bird,train
-pop/061670.mp3,61670,pop,Gosprom,train
+hiphop/061668.mp3,61668,hiphop,T Bird,test
+pop/061670.mp3,61670,pop,Gosprom,test
 pop/061679.mp3,61679,pop,Duellen,train
 pop/061734.mp3,61734,pop,Soft Serve,train
 pop/061736.mp3,61736,pop,Soft Serve,train
 pop/061742.mp3,61742,pop,Soft Serve,train
-rock/061814.mp3,61814,rock,Kalashnikov,train
+rock/061814.mp3,61814,rock,Kalashnikov,test
 rock/061820.mp3,61820,rock,Ed Saad,train
 rock/061821.mp3,61821,rock,Ed Saad,train
 hiphop/061884.mp3,61884,hiphop,Cullah,test
-hiphop/062001.mp3,62001,hiphop,mGee,train
-pop/062163.mp3,62163,pop,Sophia Knapp,val
-pop/062164.mp3,62164,pop,Sophia Knapp,val
-pop/062165.mp3,62165,pop,Sophia Knapp,val
+hiphop/062001.mp3,62001,hiphop,mGee,val
+pop/062163.mp3,62163,pop,Sophia Knapp,train
+pop/062164.mp3,62164,pop,Sophia Knapp,train
+pop/062165.mp3,62165,pop,Sophia Knapp,train
 rock/062337.mp3,62337,rock,The Woolen Men,train
 pop/062436.mp3,62436,pop,Jahzzar,test
 rock/062445.mp3,62445,rock,Jahzzar,test
@@ -987,8 +987,8 @@ pop/062449.mp3,62449,pop,Jahzzar,test
 pop/062450.mp3,62450,pop,Jahzzar,test
 pop/062452.mp3,62452,pop,Jahzzar,test
 rock/062458.mp3,62458,rock,Jahzzar,test
-rock/062586.mp3,62586,rock,Strange Forces,train
-rock/062655.mp3,62655,rock,Pitchman,val
+rock/062586.mp3,62586,rock,Strange Forces,val
+rock/062655.mp3,62655,rock,Pitchman,train
 pop/062742.mp3,62742,pop,Jahzzar,test
 pop/062748.mp3,62748,pop,Jahzzar,test
 pop/062749.mp3,62749,pop,Jahzzar,test
@@ -1015,29 +1015,29 @@ hiphop/063803.mp3,63803,hiphop,Lushlife,train
 hiphop/063804.mp3,63804,hiphop,Lushlife,train
 hiphop/063805.mp3,63805,hiphop,Lushlife,train
 hiphop/063874.mp3,63874,hiphop,Tha Silent Partner,train
-hiphop/063900.mp3,63900,hiphop,Tab,test
-hiphop/063908.mp3,63908,hiphop,Tab,test
+hiphop/063900.mp3,63900,hiphop,Tab,train
+hiphop/063908.mp3,63908,hiphop,Tab,train
 rock/063922.mp3,63922,rock,Beme Seed,train
-pop/063999.mp3,63999,pop,Gosprom,train
-pop/064005.mp3,64005,pop,Gosprom,train
-pop/064006.mp3,64006,pop,Gosprom,train
-pop/064007.mp3,64007,pop,Gosprom,train
-pop/064008.mp3,64008,pop,Gosprom,train
-pop/064009.mp3,64009,pop,Gosprom,train
-rock/064035.mp3,64035,rock,Literature,val
-pop/064079.mp3,64079,pop,Girlseeker,test
+pop/063999.mp3,63999,pop,Gosprom,test
+pop/064005.mp3,64005,pop,Gosprom,test
+pop/064006.mp3,64006,pop,Gosprom,test
+pop/064007.mp3,64007,pop,Gosprom,test
+pop/064008.mp3,64008,pop,Gosprom,test
+pop/064009.mp3,64009,pop,Gosprom,test
+rock/064035.mp3,64035,rock,Literature,test
+pop/064079.mp3,64079,pop,Girlseeker,train
 hiphop/064338.mp3,64338,hiphop,LOWdown,train
 pop/064364.mp3,64364,pop,Bergitta Victor,train
 pop/064365.mp3,64365,pop,Bergitta Victor,train
 pop/064366.mp3,64366,pop,Bergitta Victor,train
-hiphop/064515.mp3,64515,hiphop,Heavy Links,test
-hiphop/064516.mp3,64516,hiphop,Heavy Links,test
-hiphop/064517.mp3,64517,hiphop,Heavy Links,test
-hiphop/064519.mp3,64519,hiphop,Heavy Links,test
-hiphop/064520.mp3,64520,hiphop,Heavy Links,test
-hiphop/064521.mp3,64521,hiphop,Heavy Links,test
-hiphop/064522.mp3,64522,hiphop,Heavy Links,test
-hiphop/064523.mp3,64523,hiphop,Heavy Links,test
+hiphop/064515.mp3,64515,hiphop,Heavy Links,val
+hiphop/064516.mp3,64516,hiphop,Heavy Links,val
+hiphop/064517.mp3,64517,hiphop,Heavy Links,val
+hiphop/064519.mp3,64519,hiphop,Heavy Links,val
+hiphop/064520.mp3,64520,hiphop,Heavy Links,val
+hiphop/064521.mp3,64521,hiphop,Heavy Links,val
+hiphop/064522.mp3,64522,hiphop,Heavy Links,val
+hiphop/064523.mp3,64523,hiphop,Heavy Links,val
 rock/064567.mp3,64567,rock,Starring,train
 hiphop/064625.mp3,64625,hiphop,Blank & Kytt,train
 hiphop/064626.mp3,64626,hiphop,Blank & Kytt,train
@@ -1046,16 +1046,16 @@ hiphop/064628.mp3,64628,hiphop,Blank & Kytt,train
 hiphop/064629.mp3,64629,hiphop,Blank & Kytt,train
 hiphop/064630.mp3,64630,hiphop,Blank & Kytt,train
 hiphop/064631.mp3,64631,hiphop,Blank & Kytt,train
-rock/064659.mp3,64659,rock,Labasheeda,val
-pop/064787.mp3,64787,pop,Invisible Sports,val
-pop/064788.mp3,64788,pop,Invisible Sports,val
-pop/064789.mp3,64789,pop,Invisible Sports,val
+rock/064659.mp3,64659,rock,Labasheeda,test
+pop/064787.mp3,64787,pop,Invisible Sports,train
+pop/064788.mp3,64788,pop,Invisible Sports,train
+pop/064789.mp3,64789,pop,Invisible Sports,train
 pop/064796.mp3,64796,pop,Jenny Mayhem,train
 pop/064834.mp3,64834,pop,Radioactive Sparrow,train
 pop/064840.mp3,64840,pop,Radioactive Sparrow,train
 pop/064841.mp3,64841,pop,Radioactive Sparrow,train
-rock/064918.mp3,64918,rock,The Units,train
-rock/064919.mp3,64919,rock,The Units,train
+rock/064918.mp3,64918,rock,The Units,val
+rock/064919.mp3,64919,rock,The Units,val
 hiphop/064988.mp3,64988,hiphop,Action Davis,train
 hiphop/064989.mp3,64989,hiphop,Action Davis,train
 hiphop/064990.mp3,64990,hiphop,Action Davis,train
@@ -1064,19 +1064,19 @@ hiphop/064992.mp3,64992,hiphop,Action Davis,train
 hiphop/064993.mp3,64993,hiphop,Action Davis,train
 hiphop/064994.mp3,64994,hiphop,Action Davis,train
 hiphop/064995.mp3,64995,hiphop,Action Davis,train
-rock/065619.mp3,65619,rock,BlackBox Red,test
-hiphop/065745.mp3,65745,hiphop,Super Galactic Expansive,test
+rock/065619.mp3,65619,rock,BlackBox Red,train
+hiphop/065745.mp3,65745,hiphop,Super Galactic Expansive,val
 hiphop/065752.mp3,65752,hiphop,Alaclair Ensemble,train
-pop/065755.mp3,65755,pop,Emerald Park,train
+pop/065755.mp3,65755,pop,Emerald Park,val
 pop/065756.mp3,65756,pop,The Black Atlantic,train
-rock/066394.mp3,66394,rock,Yellow Dogs,test
-rock/066405.mp3,66405,rock,Free Keys,train
-rock/066534.mp3,66534,rock,Waylon Thornton,val
-rock/066535.mp3,66535,rock,Waylon Thornton,val
-rock/066536.mp3,66536,rock,Waylon Thornton,val
-rock/066537.mp3,66537,rock,Waylon Thornton,val
-rock/066538.mp3,66538,rock,Waylon Thornton,val
-rock/066539.mp3,66539,rock,Waylon Thornton,val
+rock/066394.mp3,66394,rock,Yellow Dogs,train
+rock/066405.mp3,66405,rock,Free Keys,val
+rock/066534.mp3,66534,rock,Waylon Thornton,train
+rock/066535.mp3,66535,rock,Waylon Thornton,train
+rock/066536.mp3,66536,rock,Waylon Thornton,train
+rock/066537.mp3,66537,rock,Waylon Thornton,train
+rock/066538.mp3,66538,rock,Waylon Thornton,train
+rock/066539.mp3,66539,rock,Waylon Thornton,train
 pop/066641.mp3,66641,pop,The Suzan,train
 pop/066643.mp3,66643,pop,The Suzan,train
 pop/066644.mp3,66644,pop,The Suzan,train
@@ -1084,16 +1084,16 @@ pop/066646.mp3,66646,pop,The Suzan,train
 pop/066648.mp3,66648,pop,The Suzan,train
 pop/066649.mp3,66649,pop,The Suzan,train
 pop/066650.mp3,66650,pop,The Suzan,train
-rock/066717.mp3,66717,rock,Young Love,test
+rock/066717.mp3,66717,rock,Young Love,val
 pop/066782.mp3,66782,pop,Supercute,train
 pop/066783.mp3,66783,pop,Supercute,train
 pop/067007.mp3,67007,pop,Kid Flicks,train
 pop/067010.mp3,67010,pop,Kid Flicks,train
 rock/067121.mp3,67121,rock,A Banda de Joseph Tourton,val
 rock/067163.mp3,67163,rock,Hisko Detria,train
-hiphop/067232.mp3,67232,hiphop,The Honorable Sleaze,train
-hiphop/067233.mp3,67233,hiphop,The Honorable Sleaze,train
-hiphop/067235.mp3,67235,hiphop,The Honorable Sleaze,train
+hiphop/067232.mp3,67232,hiphop,The Honorable Sleaze,test
+hiphop/067233.mp3,67233,hiphop,The Honorable Sleaze,test
+hiphop/067235.mp3,67235,hiphop,The Honorable Sleaze,test
 rock/067237.mp3,67237,rock,Thomas Allan,train
 pop/067330.mp3,67330,pop,Drama for Yamaha,train
 pop/067331.mp3,67331,pop,Drama for Yamaha,train
@@ -1101,43 +1101,43 @@ pop/067332.mp3,67332,pop,Drama for Yamaha,train
 pop/067333.mp3,67333,pop,Drama for Yamaha,train
 pop/067334.mp3,67334,pop,Drama for Yamaha,train
 pop/067336.mp3,67336,pop,Drama for Yamaha,train
-pop/067357.mp3,67357,pop,Pompey,val
+pop/067357.mp3,67357,pop,Pompey,test
 pop/067358.mp3,67358,pop,Brutal Vainqueur,train
-pop/067359.mp3,67359,pop,Emperors of Blefuscu,val
-pop/067360.mp3,67360,pop,Inquiet,train
-pop/067361.mp3,67361,pop,Squimaoto,train
+pop/067359.mp3,67359,pop,Emperors of Blefuscu,train
+pop/067360.mp3,67360,pop,Inquiet,val
+pop/067361.mp3,67361,pop,Squimaoto,val
 pop/067362.mp3,67362,pop,Design A Wave,test
 pop/067363.mp3,67363,pop,Directorsound,train
-pop/067364.mp3,67364,pop,Andersens,train
+pop/067364.mp3,67364,pop,Andersens,test
 pop/067365.mp3,67365,pop,Saitto Elettrico Goodsound,train
 pop/067366.mp3,67366,pop,Aranos,train
 pop/067367.mp3,67367,pop,Poland,train
-pop/067368.mp3,67368,pop,Super Creep,train
+pop/067368.mp3,67368,pop,Super Creep,val
 rock/067412.mp3,67412,rock,Dress Up As Natives,train
-rock/067556.mp3,67556,rock,The Jacobins,test
-rock/067557.mp3,67557,rock,The Jacobins,test
-rock/067558.mp3,67558,rock,The Jacobins,test
+rock/067556.mp3,67556,rock,The Jacobins,train
+rock/067557.mp3,67557,rock,The Jacobins,train
+rock/067558.mp3,67558,rock,The Jacobins,train
 rock/067660.mp3,67660,rock,Dyman,val
 rock/067661.mp3,67661,rock,Dyman,val
-rock/067673.mp3,67673,rock,James Beaudreau,train
+rock/067673.mp3,67673,rock,James Beaudreau,val
 pop/067760.mp3,67760,pop,Rites Wild,train
-hiphop/067784.mp3,67784,hiphop,The Honorable Sleaze,train
-hiphop/067793.mp3,67793,hiphop,The Honorable Sleaze,train
+hiphop/067784.mp3,67784,hiphop,The Honorable Sleaze,test
+hiphop/067793.mp3,67793,hiphop,The Honorable Sleaze,test
 pop/068353.mp3,68353,pop,Caroline Gorman,train
 pop/068354.mp3,68354,pop,Caroline Gorman,train
 pop/068355.mp3,68355,pop,Caroline Gorman,train
 pop/068356.mp3,68356,pop,Caroline Gorman,train
-rock/068404.mp3,68404,rock,LAZY,train
+rock/068404.mp3,68404,rock,LAZY,val
 hiphop/068531.mp3,68531,hiphop,Tha Silent Partner,train
-hiphop/068592.mp3,68592,hiphop,The Hate Noise,val
-hiphop/068600.mp3,68600,hiphop,The Hate Noise,val
-hiphop/068601.mp3,68601,hiphop,The Hate Noise,val
-rock/068820.mp3,68820,rock,Zulus,val
-rock/068821.mp3,68821,rock,Zulus,val
-rock/068909.mp3,68909,rock,Inperfektion,test
-pop/069181.mp3,69181,pop,Samoln,train
-pop/069182.mp3,69182,pop,Samoln,train
-pop/069188.mp3,69188,pop,Samoln,train
+hiphop/068592.mp3,68592,hiphop,The Hate Noise,train
+hiphop/068600.mp3,68600,hiphop,The Hate Noise,train
+hiphop/068601.mp3,68601,hiphop,The Hate Noise,train
+rock/068820.mp3,68820,rock,Zulus,train
+rock/068821.mp3,68821,rock,Zulus,train
+rock/068909.mp3,68909,rock,Inperfektion,train
+pop/069181.mp3,69181,pop,Samoln,test
+pop/069182.mp3,69182,pop,Samoln,test
+pop/069188.mp3,69188,pop,Samoln,test
 hiphop/069554.mp3,69554,hiphop,The NSJ Crew,train
 hiphop/069555.mp3,69555,hiphop,The NSJ Crew,train
 hiphop/069561.mp3,69561,hiphop,The NSJ Crew,train
@@ -1146,28 +1146,28 @@ hiphop/069564.mp3,69564,hiphop,The NSJ Crew,train
 rock/069723.mp3,69723,rock,ROGER ROBERT,val
 rock/069726.mp3,69726,rock,ROGER ROBERT,val
 rock/069727.mp3,69727,rock,ROGER ROBERT,val
-pop/069744.mp3,69744,pop,Manueljgrotesque,train
-pop/069745.mp3,69745,pop,Manueljgrotesque,train
-pop/069746.mp3,69746,pop,Manueljgrotesque,train
-pop/069747.mp3,69747,pop,Manueljgrotesque,train
-rock/069781.mp3,69781,rock,Home Blitz,test
-hiphop/069822.mp3,69822,hiphop,Infinite Livez,val
-hiphop/069823.mp3,69823,hiphop,Infinite Livez,val
-hiphop/069824.mp3,69824,hiphop,Infinite Livez,val
-hiphop/069825.mp3,69825,hiphop,Infinite Livez,val
-hiphop/069826.mp3,69826,hiphop,Infinite Livez,val
-hiphop/069827.mp3,69827,hiphop,Infinite Livez,val
-hiphop/069828.mp3,69828,hiphop,Infinite Livez,val
-hiphop/069830.mp3,69830,hiphop,The Honorable Sleaze,train
-hiphop/069833.mp3,69833,hiphop,The Honorable Sleaze,train
-hiphop/069904.mp3,69904,hiphop,Oddish,train
+pop/069744.mp3,69744,pop,Manueljgrotesque,val
+pop/069745.mp3,69745,pop,Manueljgrotesque,val
+pop/069746.mp3,69746,pop,Manueljgrotesque,val
+pop/069747.mp3,69747,pop,Manueljgrotesque,val
+rock/069781.mp3,69781,rock,Home Blitz,train
+hiphop/069822.mp3,69822,hiphop,Infinite Livez,train
+hiphop/069823.mp3,69823,hiphop,Infinite Livez,train
+hiphop/069824.mp3,69824,hiphop,Infinite Livez,train
+hiphop/069825.mp3,69825,hiphop,Infinite Livez,train
+hiphop/069826.mp3,69826,hiphop,Infinite Livez,train
+hiphop/069827.mp3,69827,hiphop,Infinite Livez,train
+hiphop/069828.mp3,69828,hiphop,Infinite Livez,train
+hiphop/069830.mp3,69830,hiphop,The Honorable Sleaze,test
+hiphop/069833.mp3,69833,hiphop,The Honorable Sleaze,test
+hiphop/069904.mp3,69904,hiphop,Oddish,test
 rock/069947.mp3,69947,rock,White Wires,train
 rock/069949.mp3,69949,rock,White Wires,train
 hiphop/070206.mp3,70206,hiphop,Spray Lodge,train
 hiphop/070207.mp3,70207,hiphop,Spray Lodge,train
 hiphop/070208.mp3,70208,hiphop,Spray Lodge,train
 rock/070402.mp3,70402,rock,Saralee,train
-rock/070403.mp3,70403,rock,Pile,test
+rock/070403.mp3,70403,rock,Pile,train
 rock/070409.mp3,70409,rock,Kid Romance,val
 pop/070423.mp3,70423,pop,Supercute,train
 pop/070424.mp3,70424,pop,Supercute,train
@@ -1177,28 +1177,28 @@ hiphop/070654.mp3,70654,hiphop,C-Doc,val
 hiphop/070655.mp3,70655,hiphop,C-Doc,val
 hiphop/070657.mp3,70657,hiphop,C-Doc,val
 hiphop/070660.mp3,70660,hiphop,C-Doc,val
-hiphop/070768.mp3,70768,hiphop,S.J. Mellia,test
-hiphop/070770.mp3,70770,hiphop,S.J. Mellia,test
-hiphop/070772.mp3,70772,hiphop,S.J. Mellia,test
-hiphop/070773.mp3,70773,hiphop,S.J. Mellia,test
-hiphop/070774.mp3,70774,hiphop,S.J. Mellia,test
-hiphop/070775.mp3,70775,hiphop,S.J. Mellia,test
+hiphop/070768.mp3,70768,hiphop,S.J. Mellia,train
+hiphop/070770.mp3,70770,hiphop,S.J. Mellia,train
+hiphop/070772.mp3,70772,hiphop,S.J. Mellia,train
+hiphop/070773.mp3,70773,hiphop,S.J. Mellia,train
+hiphop/070774.mp3,70774,hiphop,S.J. Mellia,train
+hiphop/070775.mp3,70775,hiphop,S.J. Mellia,train
 rock/070813.mp3,70813,rock,Hellcore,train
-pop/070873.mp3,70873,pop,owlface,val
-pop/070875.mp3,70875,pop,owlface,val
-pop/070878.mp3,70878,pop,owlface,val
-pop/070879.mp3,70879,pop,owlface,val
+pop/070873.mp3,70873,pop,owlface,test
+pop/070875.mp3,70875,pop,owlface,test
+pop/070878.mp3,70878,pop,owlface,test
+pop/070879.mp3,70879,pop,owlface,test
 hiphop/071157.mp3,71157,hiphop,C-Doc,val
 hiphop/071158.mp3,71158,hiphop,C-Doc,val
 hiphop/071172.mp3,71172,hiphop,Frenic,train
 hiphop/071173.mp3,71173,hiphop,Frenic,train
 hiphop/071174.mp3,71174,hiphop,Frenic,train
 hiphop/071175.mp3,71175,hiphop,Frenic,train
-hiphop/071216.mp3,71216,hiphop,J-K,val
-hiphop/071225.mp3,71225,hiphop,J-K,val
-hiphop/071228.mp3,71228,hiphop,J-K,val
-hiphop/071230.mp3,71230,hiphop,J-K,val
-hiphop/071231.mp3,71231,hiphop,J-K,val
+hiphop/071216.mp3,71216,hiphop,J-K,train
+hiphop/071225.mp3,71225,hiphop,J-K,train
+hiphop/071228.mp3,71228,hiphop,J-K,train
+hiphop/071230.mp3,71230,hiphop,J-K,train
+hiphop/071231.mp3,71231,hiphop,J-K,train
 hiphop/071240.mp3,71240,hiphop,Dengaz,train
 hiphop/071241.mp3,71241,hiphop,Dengaz,train
 hiphop/071242.mp3,71242,hiphop,Dengaz,train
@@ -1215,14 +1215,14 @@ hiphop/071252.mp3,71252,hiphop,Dengaz,train
 hiphop/071253.mp3,71253,hiphop,Dengaz,train
 hiphop/071254.mp3,71254,hiphop,Dengaz,train
 hiphop/071255.mp3,71255,hiphop,Dengaz,train
-rock/071276.mp3,71276,rock,Pink Reason,train
-rock/071303.mp3,71303,rock,Mules,train
-rock/071304.mp3,71304,rock,Mules,train
-rock/071371.mp3,71371,rock,Black Bones,train
-rock/071372.mp3,71372,rock,Black Bones,train
-rock/071617.mp3,71617,rock,NanowaR,test
-rock/071620.mp3,71620,rock,NanowaR,test
-rock/071622.mp3,71622,rock,NanowaR,test
+rock/071276.mp3,71276,rock,Pink Reason,test
+rock/071303.mp3,71303,rock,Mules,val
+rock/071304.mp3,71304,rock,Mules,val
+rock/071371.mp3,71371,rock,Black Bones,val
+rock/071372.mp3,71372,rock,Black Bones,val
+rock/071617.mp3,71617,rock,NanowaR,train
+rock/071620.mp3,71620,rock,NanowaR,train
+rock/071622.mp3,71622,rock,NanowaR,train
 hiphop/071690.mp3,71690,hiphop,C-Doc,val
 hiphop/071691.mp3,71691,hiphop,C-Doc,val
 hiphop/071692.mp3,71692,hiphop,C-Doc,val
@@ -1230,10 +1230,10 @@ hiphop/071693.mp3,71693,hiphop,C-Doc,val
 hiphop/071694.mp3,71694,hiphop,C-Doc,val
 hiphop/071695.mp3,71695,hiphop,C-Doc,val
 pop/071709.mp3,71709,pop,The Ginger Ale Revolution,train
-rock/071711.mp3,71711,rock,Bad Party,test
-rock/071714.mp3,71714,rock,Sros Lords,train
-rock/071715.mp3,71715,rock,Feelings,train
-rock/071719.mp3,71719,rock,Black Tia,train
+rock/071711.mp3,71711,rock,Bad Party,train
+rock/071714.mp3,71714,rock,Sros Lords,test
+rock/071715.mp3,71715,rock,Feelings,val
+rock/071719.mp3,71719,rock,Black Tia,val
 rock/071721.mp3,71721,rock,Gardens,train
 rock/071937.mp3,71937,rock,Dark Asylum Music,train
 rock/071938.mp3,71938,rock,Dark Asylum Music,train
@@ -1244,16 +1244,16 @@ hiphop/072131.mp3,72131,hiphop,C-Doc,val
 hiphop/072134.mp3,72134,hiphop,C-Doc,val
 hiphop/072135.mp3,72135,hiphop,C-Doc,val
 hiphop/072136.mp3,72136,hiphop,C-Doc,val
-hiphop/072234.mp3,72234,hiphop,Magic Daddy,val
+hiphop/072234.mp3,72234,hiphop,Magic Daddy,train
 rock/072287.mp3,72287,rock,Squarehead,train
 rock/072288.mp3,72288,rock,Squarehead,train
 rock/072289.mp3,72289,rock,Squarehead,train
 rock/072290.mp3,72290,rock,Squarehead,train
-rock/072456.mp3,72456,rock,The Blind Shake,val
+rock/072456.mp3,72456,rock,The Blind Shake,train
 hiphop/072468.mp3,72468,hiphop,Frenic,train
-pop/072476.mp3,72476,pop,Björn & Gorden,test
-rock/072513.mp3,72513,rock,Zero V,train
-pop/072514.mp3,72514,pop,Zero V,train
+pop/072476.mp3,72476,pop,Björn & Gorden,val
+rock/072513.mp3,72513,rock,Zero V,test
+pop/072514.mp3,72514,pop,Zero V,test
 rock/072738.mp3,72738,rock,Expwy,train
 hiphop/072781.mp3,72781,hiphop,Tha Silent Partner,train
 hiphop/072782.mp3,72782,hiphop,Tha Silent Partner,train
@@ -1266,8 +1266,8 @@ hiphop/072788.mp3,72788,hiphop,Tha Silent Partner,train
 hiphop/072789.mp3,72789,hiphop,Tha Silent Partner,train
 hiphop/072790.mp3,72790,hiphop,Tha Silent Partner,train
 pop/073087.mp3,73087,pop,No Nature,train
-rock/073192.mp3,73192,rock,Foster Care,train
-rock/073193.mp3,73193,rock,Foster Care,train
+rock/073192.mp3,73192,rock,Foster Care,test
+rock/073193.mp3,73193,rock,Foster Care,test
 rock/073306.mp3,73306,rock,Ex Cops,train
 rock/073309.mp3,73309,rock,Ex Cops,train
 rock/073318.mp3,73318,rock,Thee Nodes,train
@@ -1283,21 +1283,21 @@ rock/073521.mp3,73521,rock,Hounds Of Hate,train
 rock/073522.mp3,73522,rock,Hounds Of Hate,train
 hiphop/073550.mp3,73550,hiphop,C-Doc,val
 hiphop/073551.mp3,73551,hiphop,C-Doc,val
-pop/073792.mp3,73792,pop,Sleeping Policemen,train
-pop/073921.mp3,73921,pop,Dott,train
+pop/073792.mp3,73792,pop,Sleeping Policemen,test
+pop/073921.mp3,73921,pop,Dott,test
 pop/074002.mp3,74002,pop,Mystery Pills,train
-rock/074348.mp3,74348,rock,Marco Trovatello,train
+rock/074348.mp3,74348,rock,Marco Trovatello,val
 rock/074669.mp3,74669,rock,Long Hair,train
 rock/074671.mp3,74671,rock,Long Hair,train
-rock/074706.mp3,74706,rock,springtide,train
+rock/074706.mp3,74706,rock,springtide,test
 rock/074908.mp3,74908,rock,Did You Just Hex Me?,train
 pop/074945.mp3,74945,pop,Mate,train
 hiphop/074954.mp3,74954,hiphop,C-Doc,val
 hiphop/074955.mp3,74955,hiphop,C-Doc,val
 pop/075194.mp3,75194,pop,Sanawon,train
 rock/075211.mp3,75211,rock,SOB Pariassound,train
-rock/075221.mp3,75221,rock,Holy Pain,train
-rock/075230.mp3,75230,rock,Aching Beauty,test
+rock/075221.mp3,75221,rock,Holy Pain,test
+rock/075230.mp3,75230,rock,Aching Beauty,train
 pop/075310.mp3,75310,pop,Geese,train
 pop/075314.mp3,75314,pop,Geese,train
 pop/075317.mp3,75317,pop,Geese,train
@@ -1353,48 +1353,48 @@ rock/075787.mp3,75787,rock,Square People,train
 rock/075788.mp3,75788,rock,Square People,train
 rock/075903.mp3,75903,rock,The Monitors,train
 rock/075908.mp3,75908,rock,The Monitors,train
-hiphop/075925.mp3,75925,hiphop,Tricky Diesel,val
-hiphop/075926.mp3,75926,hiphop,Tricky Diesel,val
-hiphop/075927.mp3,75927,hiphop,Tricky Diesel,val
-hiphop/075928.mp3,75928,hiphop,Tricky Diesel,val
-hiphop/075929.mp3,75929,hiphop,Tricky Diesel,val
-hiphop/075930.mp3,75930,hiphop,Tricky Diesel,val
-hiphop/075931.mp3,75931,hiphop,Tricky Diesel,val
-hiphop/075932.mp3,75932,hiphop,Tricky Diesel,val
-hiphop/075933.mp3,75933,hiphop,Tricky Diesel,val
-hiphop/075935.mp3,75935,hiphop,Tricky Diesel,val
-hiphop/075936.mp3,75936,hiphop,Tricky Diesel,val
-hiphop/075937.mp3,75937,hiphop,Tricky Diesel,val
-rock/076121.mp3,76121,rock,Happy Prescriptions,train
-pop/076128.mp3,76128,pop,Broke For Free,test
-pop/076129.mp3,76129,pop,Broke For Free,test
-pop/076130.mp3,76130,pop,Broke For Free,test
-pop/076131.mp3,76131,pop,Broke For Free,test
+hiphop/075925.mp3,75925,hiphop,Tricky Diesel,train
+hiphop/075926.mp3,75926,hiphop,Tricky Diesel,train
+hiphop/075927.mp3,75927,hiphop,Tricky Diesel,train
+hiphop/075928.mp3,75928,hiphop,Tricky Diesel,train
+hiphop/075929.mp3,75929,hiphop,Tricky Diesel,train
+hiphop/075930.mp3,75930,hiphop,Tricky Diesel,train
+hiphop/075931.mp3,75931,hiphop,Tricky Diesel,train
+hiphop/075932.mp3,75932,hiphop,Tricky Diesel,train
+hiphop/075933.mp3,75933,hiphop,Tricky Diesel,train
+hiphop/075935.mp3,75935,hiphop,Tricky Diesel,train
+hiphop/075936.mp3,75936,hiphop,Tricky Diesel,train
+hiphop/075937.mp3,75937,hiphop,Tricky Diesel,train
+rock/076121.mp3,76121,rock,Happy Prescriptions,val
+pop/076128.mp3,76128,pop,Broke For Free,train
+pop/076129.mp3,76129,pop,Broke For Free,train
+pop/076130.mp3,76130,pop,Broke For Free,train
+pop/076131.mp3,76131,pop,Broke For Free,train
 pop/077564.mp3,77564,pop,Bryyn,train
-hiphop/077571.mp3,77571,hiphop,Apex Realm,test
+hiphop/077571.mp3,77571,hiphop,Apex Realm,train
 pop/077572.mp3,77572,pop,Evils That Never Came,train
 hiphop/078156.mp3,78156,hiphop,Burning Bright,val
 hiphop/078516.mp3,78516,hiphop,The Custodian of Records,train
-hiphop/078833.mp3,78833,hiphop,Stray,train
-hiphop/078834.mp3,78834,hiphop,Stray,train
-hiphop/078839.mp3,78839,hiphop,Stray,train
-hiphop/078841.mp3,78841,hiphop,Stray,train
-hiphop/078843.mp3,78843,hiphop,Stray,train
-hiphop/078845.mp3,78845,hiphop,Stray,train
-hiphop/078847.mp3,78847,hiphop,Stray,train
-hiphop/078848.mp3,78848,hiphop,Stray,train
-hiphop/078849.mp3,78849,hiphop,Stray,train
-hiphop/078850.mp3,78850,hiphop,Stray,train
-hiphop/078851.mp3,78851,hiphop,Stray,train
-hiphop/078852.mp3,78852,hiphop,Stray,train
+hiphop/078833.mp3,78833,hiphop,Stray,val
+hiphop/078834.mp3,78834,hiphop,Stray,val
+hiphop/078839.mp3,78839,hiphop,Stray,val
+hiphop/078841.mp3,78841,hiphop,Stray,val
+hiphop/078843.mp3,78843,hiphop,Stray,val
+hiphop/078845.mp3,78845,hiphop,Stray,val
+hiphop/078847.mp3,78847,hiphop,Stray,val
+hiphop/078848.mp3,78848,hiphop,Stray,val
+hiphop/078849.mp3,78849,hiphop,Stray,val
+hiphop/078850.mp3,78850,hiphop,Stray,val
+hiphop/078851.mp3,78851,hiphop,Stray,val
+hiphop/078852.mp3,78852,hiphop,Stray,val
 hiphop/078984.mp3,78984,hiphop,The Custodian of Records,train
 hiphop/078998.mp3,78998,hiphop,The Custodian of Records,train
 rock/079575.mp3,79575,rock,Games,train
 hiphop/079610.mp3,79610,hiphop,Ill Papa Giraffe,train
 hiphop/079616.mp3,79616,hiphop,Ill Papa Giraffe,train
-pop/079741.mp3,79741,pop,YELLOW CHAIR,test
-rock/080035.mp3,80035,rock,Damage it,test
-hiphop/080293.mp3,80293,hiphop,AWOL,train
+pop/079741.mp3,79741,pop,YELLOW CHAIR,val
+rock/080035.mp3,80035,rock,Damage it,train
+hiphop/080293.mp3,80293,hiphop,AWOL,val
 rock/082462.mp3,82462,rock,Throwing Muses,val
 rock/082464.mp3,82464,rock,Throwing Muses,val
 hiphop/082778.mp3,82778,hiphop,The Impossebulls,train
@@ -1408,17 +1408,17 @@ hiphop/083715.mp3,83715,hiphop,Cullah,test
 hiphop/083717.mp3,83717,hiphop,Cullah,test
 hiphop/083718.mp3,83718,hiphop,Cullah,test
 hiphop/083719.mp3,83719,hiphop,Cullah,test
-rock/083789.mp3,83789,rock,Brutal Whiskers,train
-rock/083790.mp3,83790,rock,Brutal Whiskers,train
-rock/083791.mp3,83791,rock,Brutal Whiskers,train
+rock/083789.mp3,83789,rock,Brutal Whiskers,val
+rock/083790.mp3,83790,rock,Brutal Whiskers,val
+rock/083791.mp3,83791,rock,Brutal Whiskers,val
 rock/083969.mp3,83969,rock,Foot Village,train
 hiphop/084111.mp3,84111,hiphop,Tha Silent Partner,train
 rock/084290.mp3,84290,rock,Mudhoney,train
 rock/084291.mp3,84291,rock,Mudhoney,train
 pop/084605.mp3,84605,pop,EARTH-ENEMY,train
 rock/084743.mp3,84743,rock,Whore Paint,train
-rock/084757.mp3,84757,rock,No Joy,train
-rock/084788.mp3,84788,rock,TV Ghost,train
+rock/084757.mp3,84757,rock,No Joy,val
+rock/084788.mp3,84788,rock,TV Ghost,test
 pop/084817.mp3,84817,pop,Robin Mitchell,train
 rock/085027.mp3,85027,rock,Maan,train
 pop/085307.mp3,85307,pop,Garmisch,train
@@ -1426,16 +1426,16 @@ pop/085308.mp3,85308,pop,Garmisch,train
 pop/085309.mp3,85309,pop,Garmisch,train
 pop/085310.mp3,85310,pop,Garmisch,train
 pop/085311.mp3,85311,pop,Garmisch,train
-pop/085419.mp3,85419,pop,Orange Peels,test
-pop/085420.mp3,85420,pop,Orange Peels,test
-pop/085421.mp3,85421,pop,Orange Peels,test
-pop/085422.mp3,85422,pop,Orange Peels,test
-pop/085423.mp3,85423,pop,Orange Peels,test
-pop/085424.mp3,85424,pop,Orange Peels,test
-pop/085425.mp3,85425,pop,Orange Peels,test
-pop/085426.mp3,85426,pop,Orange Peels,test
-pop/085427.mp3,85427,pop,Orange Peels,test
-pop/085428.mp3,85428,pop,Orange Peels,test
+pop/085419.mp3,85419,pop,Orange Peels,train
+pop/085420.mp3,85420,pop,Orange Peels,train
+pop/085421.mp3,85421,pop,Orange Peels,train
+pop/085422.mp3,85422,pop,Orange Peels,train
+pop/085423.mp3,85423,pop,Orange Peels,train
+pop/085424.mp3,85424,pop,Orange Peels,train
+pop/085425.mp3,85425,pop,Orange Peels,train
+pop/085426.mp3,85426,pop,Orange Peels,train
+pop/085427.mp3,85427,pop,Orange Peels,train
+pop/085428.mp3,85428,pop,Orange Peels,train
 pop/085592.mp3,85592,pop,Garmisch,train
 pop/085593.mp3,85593,pop,Garmisch,train
 pop/085594.mp3,85594,pop,Garmisch,train
@@ -1444,10 +1444,10 @@ pop/085596.mp3,85596,pop,Garmisch,train
 pop/085598.mp3,85598,pop,Garmisch,train
 pop/085599.mp3,85599,pop,Garmisch,train
 pop/085600.mp3,85600,pop,Garmisch,train
-rock/085787.mp3,85787,rock,Rations,train
-rock/085788.mp3,85788,rock,Rations,train
-rock/085791.mp3,85791,rock,Rations,train
-rock/085792.mp3,85792,rock,Rations,train
+rock/085787.mp3,85787,rock,Rations,test
+rock/085788.mp3,85788,rock,Rations,test
+rock/085791.mp3,85791,rock,Rations,test
+rock/085792.mp3,85792,rock,Rations,test
 rock/085816.mp3,85816,rock,Radio 421,train
 rock/085817.mp3,85817,rock,Radio 421,train
 pop/085950.mp3,85950,pop,Pete Galub,train
@@ -1462,27 +1462,27 @@ pop/086116.mp3,86116,pop,Garmisch,train
 pop/086117.mp3,86117,pop,Garmisch,train
 pop/086118.mp3,86118,pop,Garmisch,train
 pop/086119.mp3,86119,pop,Garmisch,train
-rock/086262.mp3,86262,rock,Angstbreaker,train
-rock/086263.mp3,86263,rock,Angstbreaker,train
+rock/086262.mp3,86262,rock,Angstbreaker,val
+rock/086263.mp3,86263,rock,Angstbreaker,val
 hiphop/086415.mp3,86415,hiphop,The Impossebulls,train
 hiphop/086416.mp3,86416,hiphop,The Impossebulls,train
 rock/086417.mp3,86417,rock,One Master,train
 rock/086419.mp3,86419,rock,One Master,train
-rock/086441.mp3,86441,rock,Fever Dream,val
-rock/086443.mp3,86443,rock,Fever Dream,val
+rock/086441.mp3,86441,rock,Fever Dream,train
+rock/086443.mp3,86443,rock,Fever Dream,train
 rock/086562.mp3,86562,rock,Sugar Overdose,train
 pop/086634.mp3,86634,pop,David Blair,train
 hiphop/086678.mp3,86678,hiphop,Krowne,train
 hiphop/086679.mp3,86679,hiphop,Krowne,train
 hiphop/086680.mp3,86680,hiphop,Krowne,train
-rock/086761.mp3,86761,rock,Marco Trovatello,train
-rock/086762.mp3,86762,rock,Marco Trovatello,train
-rock/086763.mp3,86763,rock,Marco Trovatello,train
+rock/086761.mp3,86761,rock,Marco Trovatello,val
+rock/086762.mp3,86762,rock,Marco Trovatello,val
+rock/086763.mp3,86763,rock,Marco Trovatello,val
 rock/086788.mp3,86788,rock,Die Leere im Kern Deiner Hoffnung,train
-rock/086795.mp3,86795,rock,Singvøgel,train
+rock/086795.mp3,86795,rock,Singvøgel,test
 rock/086799.mp3,86799,rock,Von Korf,train
-rock/086993.mp3,86993,rock,Galleon,train
-rock/087121.mp3,87121,rock,The Planes,train
+rock/086993.mp3,86993,rock,Galleon,val
+rock/087121.mp3,87121,rock,The Planes,val
 rock/087151.mp3,87151,rock,Still Pluto,train
 rock/087152.mp3,87152,rock,Still Pluto,train
 rock/087153.mp3,87153,rock,Still Pluto,train
@@ -1505,21 +1505,21 @@ pop/087325.mp3,87325,pop,Sally Seltmann,train
 rock/087361.mp3,87361,rock,Nisi Period,train
 rock/087362.mp3,87362,rock,Nisi Period,train
 rock/087363.mp3,87363,rock,Nisi Period,train
-rock/087430.mp3,87430,rock,Bludded Head,train
-rock/087431.mp3,87431,rock,Bludded Head,train
+rock/087430.mp3,87430,rock,Bludded Head,val
+rock/087431.mp3,87431,rock,Bludded Head,val
 rock/087490.mp3,87490,rock,Born Loose,train
 pop/088428.mp3,88428,pop,Human Resources,train
 pop/088429.mp3,88429,pop,Human Resources,train
-rock/088899.mp3,88899,rock,Hunter-Gatherer,train
-rock/088900.mp3,88900,rock,Hunter-Gatherer,train
+rock/088899.mp3,88899,rock,Hunter-Gatherer,test
+rock/088900.mp3,88900,rock,Hunter-Gatherer,test
 rock/088959.mp3,88959,rock,TIGERBERRY,train
 rock/088960.mp3,88960,rock,TIGERBERRY,train
-hiphop/089178.mp3,89178,hiphop,Chuzausen,train
-hiphop/089179.mp3,89179,hiphop,Chuzausen,train
-hiphop/089192.mp3,89192,hiphop,Chuzausen,train
-hiphop/089195.mp3,89195,hiphop,Chuzausen,train
-hiphop/089196.mp3,89196,hiphop,Chuzausen,train
-hiphop/089445.mp3,89445,hiphop,Shad + Skratch Bastid,val
+hiphop/089178.mp3,89178,hiphop,Chuzausen,val
+hiphop/089179.mp3,89179,hiphop,Chuzausen,val
+hiphop/089192.mp3,89192,hiphop,Chuzausen,val
+hiphop/089195.mp3,89195,hiphop,Chuzausen,val
+hiphop/089196.mp3,89196,hiphop,Chuzausen,val
+hiphop/089445.mp3,89445,hiphop,Shad + Skratch Bastid,train
 hiphop/089447.mp3,89447,hiphop,Anitek,val
 hiphop/089456.mp3,89456,hiphop,Alaclair Ensemble,train
 hiphop/089473.mp3,89473,hiphop,Public Enemy,train
@@ -1532,26 +1532,26 @@ hiphop/089848.mp3,89848,hiphop,Not The 1s,train
 hiphop/089857.mp3,89857,hiphop,Not The 1s,train
 hiphop/089859.mp3,89859,hiphop,Not The 1s,train
 hiphop/089860.mp3,89860,hiphop,Not The 1s,train
-pop/090570.mp3,90570,pop,Pilesar,val
-pop/090579.mp3,90579,pop,Pilesar,val
-pop/090582.mp3,90582,pop,Pilesar,val
-pop/090583.mp3,90583,pop,Pilesar,val
-pop/090587.mp3,90587,pop,Pilesar,val
-pop/090589.mp3,90589,pop,Pilesar,val
-pop/090590.mp3,90590,pop,Pilesar,val
-pop/090591.mp3,90591,pop,Pilesar,val
-pop/090592.mp3,90592,pop,Pilesar,val
+pop/090570.mp3,90570,pop,Pilesar,test
+pop/090579.mp3,90579,pop,Pilesar,test
+pop/090582.mp3,90582,pop,Pilesar,test
+pop/090583.mp3,90583,pop,Pilesar,test
+pop/090587.mp3,90587,pop,Pilesar,test
+pop/090589.mp3,90589,pop,Pilesar,test
+pop/090590.mp3,90590,pop,Pilesar,test
+pop/090591.mp3,90591,pop,Pilesar,test
+pop/090592.mp3,90592,pop,Pilesar,test
 rock/090639.mp3,90639,rock,Noaidi,train
-rock/090652.mp3,90652,rock,Wreck and Reference,train
-rock/090695.mp3,90695,rock,Aussitôt Mort,val
-pop/090824.mp3,90824,pop,The Mantles,train
-pop/090826.mp3,90826,pop,The Mantles,train
-pop/090828.mp3,90828,pop,The Mantles,train
+rock/090652.mp3,90652,rock,Wreck and Reference,val
+rock/090695.mp3,90695,rock,Aussitôt Mort,train
+pop/090824.mp3,90824,pop,The Mantles,test
+pop/090826.mp3,90826,pop,The Mantles,test
+pop/090828.mp3,90828,pop,The Mantles,test
 hiphop/090982.mp3,90982,hiphop,Mported Flows,train
 hiphop/090987.mp3,90987,hiphop,Mported Flows,train
 hiphop/090993.mp3,90993,hiphop,Mported Flows,train
-rock/091092.mp3,91092,rock,Cuntz,val
-rock/091093.mp3,91093,rock,Cuntz,val
+rock/091092.mp3,91092,rock,Cuntz,train
+rock/091093.mp3,91093,rock,Cuntz,train
 pop/091157.mp3,91157,pop,Monroeville Music Center,test
 pop/091158.mp3,91158,pop,Monroeville Music Center,test
 pop/091159.mp3,91159,pop,Monroeville Music Center,test
@@ -1560,7 +1560,7 @@ pop/091161.mp3,91161,pop,Monroeville Music Center,test
 pop/091162.mp3,91162,pop,Monroeville Music Center,test
 pop/091163.mp3,91163,pop,Monroeville Music Center,test
 pop/091164.mp3,91164,pop,Monroeville Music Center,test
-rock/091205.mp3,91205,rock,Lorenzo's Music,val
+rock/091205.mp3,91205,rock,Lorenzo's Music,test
 hiphop/091306.mp3,91306,hiphop,BADLUCK,train
 hiphop/091309.mp3,91309,hiphop,Mported Flows,train
 hiphop/091312.mp3,91312,hiphop,Mported Flows,train
@@ -1569,10 +1569,10 @@ hiphop/091317.mp3,91317,hiphop,Mported Flows,train
 hiphop/091318.mp3,91318,hiphop,Mported Flows,train
 hiphop/091319.mp3,91319,hiphop,Mported Flows,train
 rock/091329.mp3,91329,rock,Obits,train
-pop/091349.mp3,91349,pop,The Mantles,train
-rock/091455.mp3,91455,rock,Free Pizza,val
-rock/091458.mp3,91458,rock,Free Pizza,val
-rock/091459.mp3,91459,rock,Free Pizza,val
+pop/091349.mp3,91349,pop,The Mantles,test
+rock/091455.mp3,91455,rock,Free Pizza,train
+rock/091458.mp3,91458,rock,Free Pizza,train
+rock/091459.mp3,91459,rock,Free Pizza,train
 pop/091468.mp3,91468,pop,Mystery Pills,train
 pop/091471.mp3,91471,pop,Mystery Pills,train
 rock/091851.mp3,91851,rock,Archétypo 120,train
@@ -1592,18 +1592,18 @@ pop/093943.mp3,93943,pop,Ready for Men,train
 pop/093944.mp3,93944,pop,Ready for Men,train
 rock/093950.mp3,93950,rock,Lemur,train
 rock/093956.mp3,93956,rock,Lemur,train
-rock/093983.mp3,93983,rock,Bugs and Rats,train
-rock/093985.mp3,93985,rock,Bugs and Rats,train
-rock/093986.mp3,93986,rock,Bugs and Rats,train
-rock/094026.mp3,94026,rock,Obnox,train
-rock/094093.mp3,94093,rock,Westy Reflector,val
-rock/094099.mp3,94099,rock,Westy Reflector,val
-rock/094101.mp3,94101,rock,Westy Reflector,val
-rock/094102.mp3,94102,rock,Westy Reflector,val
-rock/094348.mp3,94348,rock,Railkid Station,val
+rock/093983.mp3,93983,rock,Bugs and Rats,test
+rock/093985.mp3,93985,rock,Bugs and Rats,test
+rock/093986.mp3,93986,rock,Bugs and Rats,test
+rock/094026.mp3,94026,rock,Obnox,test
+rock/094093.mp3,94093,rock,Westy Reflector,train
+rock/094099.mp3,94099,rock,Westy Reflector,train
+rock/094101.mp3,94101,rock,Westy Reflector,train
+rock/094102.mp3,94102,rock,Westy Reflector,train
+rock/094348.mp3,94348,rock,Railkid Station,train
 rock/094419.mp3,94419,rock,That Awful Rhythm,train
-pop/094423.mp3,94423,pop,Bored With Four,train
-hiphop/094426.mp3,94426,hiphop,The Bins & Nardo,test
+pop/094423.mp3,94423,pop,Bored With Four,val
+hiphop/094426.mp3,94426,hiphop,The Bins & Nardo,train
 hiphop/094449.mp3,94449,hiphop,Tha Silent Partner,train
 hiphop/094465.mp3,94465,hiphop,Tha Silent Partner,train
 hiphop/094467.mp3,94467,hiphop,Tha Silent Partner,train
@@ -1615,17 +1615,17 @@ pop/094632.mp3,94632,pop,Mike Morton,train
 pop/094634.mp3,94634,pop,Mike Morton,train
 pop/094635.mp3,94635,pop,Mike Morton,train
 pop/094638.mp3,94638,pop,Mike Morton,train
-rock/095231.mp3,95231,rock,Violins is not the answer,val
-rock/095248.mp3,95248,rock,Valley Lodge,train
-rock/095249.mp3,95249,rock,Valley Lodge,train
-rock/095250.mp3,95250,rock,Valley Lodge,train
-rock/095251.mp3,95251,rock,Valley Lodge,train
-rock/095308.mp3,95308,rock,Mário Gajarský,test
-rock/095309.mp3,95309,rock,Mário Gajarský,test
-rock/095310.mp3,95310,rock,Mário Gajarský,test
+rock/095231.mp3,95231,rock,Violins is not the answer,test
+rock/095248.mp3,95248,rock,Valley Lodge,test
+rock/095249.mp3,95249,rock,Valley Lodge,test
+rock/095250.mp3,95250,rock,Valley Lodge,test
+rock/095251.mp3,95251,rock,Valley Lodge,test
+rock/095308.mp3,95308,rock,Mário Gajarský,train
+rock/095309.mp3,95309,rock,Mário Gajarský,train
+rock/095310.mp3,95310,rock,Mário Gajarský,train
 pop/095486.mp3,95486,pop,Ventolyn & Becotyde,train
 rock/095506.mp3,95506,rock,Flamin' Groovies,train
-rock/095535.mp3,95535,rock,Westy Reflector,val
+rock/095535.mp3,95535,rock,Westy Reflector,train
 hiphop/095908.mp3,95908,hiphop,Suicidal Rap Orgy,train
 hiphop/095910.mp3,95910,hiphop,Suicidal Rap Orgy,train
 hiphop/095911.mp3,95911,hiphop,Suicidal Rap Orgy,train
@@ -1637,41 +1637,41 @@ rock/096400.mp3,96400,rock,Insane Ride,train
 rock/096401.mp3,96401,rock,Insane Ride,train
 rock/096402.mp3,96402,rock,Insane Ride,train
 rock/096403.mp3,96403,rock,Insane Ride,train
-rock/096408.mp3,96408,rock,Mário Gajarský,test
-rock/096560.mp3,96560,rock,Bugs and Rats,train
+rock/096408.mp3,96408,rock,Mário Gajarský,train
+rock/096560.mp3,96560,rock,Bugs and Rats,test
 hiphop/096657.mp3,96657,hiphop,Tha Silent Partner,train
 hiphop/096675.mp3,96675,hiphop,Deadly Combo,train
 hiphop/096678.mp3,96678,hiphop,Deadly Combo,train
-rock/096718.mp3,96718,rock,Evil Sword,train
+rock/096718.mp3,96718,rock,Evil Sword,val
 rock/096759.mp3,96759,rock,Protomartyr,train
-rock/096935.mp3,96935,rock,Violins is not the answer,val
-rock/096936.mp3,96936,rock,Violins is not the answer,val
-pop/096944.mp3,96944,pop,The Cosmic Setter,val
-pop/096945.mp3,96945,pop,The Cosmic Setter ft. Make Like A Tree,test
-pop/096946.mp3,96946,pop,The Cosmic Setter,val
+rock/096935.mp3,96935,rock,Violins is not the answer,test
+rock/096936.mp3,96936,rock,Violins is not the answer,test
+pop/096944.mp3,96944,pop,The Cosmic Setter,train
+pop/096945.mp3,96945,pop,The Cosmic Setter ft. Make Like A Tree,train
+pop/096946.mp3,96946,pop,The Cosmic Setter,train
 hiphop/097037.mp3,97037,hiphop,CuzOH! Black Feat. Wordsmith,train
 hiphop/097041.mp3,97041,hiphop,John Graham,train
-hiphop/097043.mp3,97043,hiphop,KINGS OF THE CITY,test
+hiphop/097043.mp3,97043,hiphop,KINGS OF THE CITY,train
 rock/097286.mp3,97286,rock,Чокнутый Пропеллер,train
-hiphop/097568.mp3,97568,hiphop,E-Prosounds,test
-hiphop/097569.mp3,97569,hiphop,E-Prosounds,test
-hiphop/097570.mp3,97570,hiphop,E-Prosounds,test
+hiphop/097568.mp3,97568,hiphop,E-Prosounds,train
+hiphop/097569.mp3,97569,hiphop,E-Prosounds,train
+hiphop/097570.mp3,97570,hiphop,E-Prosounds,train
 rock/097690.mp3,97690,rock,TIGERBERRY,train
-hiphop/097691.mp3,97691,hiphop,Tickle,val
-hiphop/097692.mp3,97692,hiphop,Tickle,val
-hiphop/097697.mp3,97697,hiphop,Tickle,val
+hiphop/097691.mp3,97691,hiphop,Tickle,train
+hiphop/097692.mp3,97692,hiphop,Tickle,train
+hiphop/097697.mp3,97697,hiphop,Tickle,train
 rock/097886.mp3,97886,rock,Easy Rider,test
 rock/097887.mp3,97887,rock,Easy Rider,test
-rock/097894.mp3,97894,rock,intouch,test
+rock/097894.mp3,97894,rock,intouch,train
 hiphop/097980.mp3,97980,hiphop,Deadly Combo,train
 hiphop/097986.mp3,97986,hiphop,Deadly Combo,train
 hiphop/097987.mp3,97987,hiphop,Deadly Combo,train
 hiphop/097988.mp3,97988,hiphop,Deadly Combo,train
 hiphop/097989.mp3,97989,hiphop,Deadly Combo,train
-rock/098025.mp3,98025,rock,Chat Logs,train
+rock/098025.mp3,98025,rock,Chat Logs,val
 rock/098077.mp3,98077,rock,Чокнутый Пропеллер,train
 rock/098251.mp3,98251,rock,Ljudske Potrebe,train
-rock/098297.mp3,98297,rock,Mário Gajarský,test
+rock/098297.mp3,98297,rock,Mário Gajarský,train
 hiphop/098547.mp3,98547,hiphop,Kellee Maize,train
 hiphop/098548.mp3,98548,hiphop,Kellee Maize,train
 hiphop/098549.mp3,98549,hiphop,Kellee Maize,train
@@ -1683,43 +1683,40 @@ hiphop/098554.mp3,98554,hiphop,Kellee Maize,train
 hiphop/098555.mp3,98555,hiphop,Kellee Maize,train
 hiphop/098556.mp3,98556,hiphop,Kellee Maize,train
 hiphop/098557.mp3,98557,hiphop,Kellee Maize,train
-hiphop/098565.mp3,98565,hiphop,Hi-Rez,val
-hiphop/098567.mp3,98567,hiphop,Hi-Rez,val
-hiphop/098569.mp3,98569,hiphop,Hi-Rez,val
-hiphop/098573.mp3,98573,hiphop,Hi-Rez,val
-hiphop/098574.mp3,98574,hiphop,Hi-Rez,val
-hiphop/098575.mp3,98575,hiphop,Hi-Rez,val
-hiphop/098576.mp3,98576,hiphop,Hi-Rez,val
-hiphop/098577.mp3,98577,hiphop,Hi-Rez,val
-hiphop/098578.mp3,98578,hiphop,Hi-Rez,val
-hiphop/098579.mp3,98579,hiphop,Hi-Rez,val
-hiphop/098580.mp3,98580,hiphop,Hi-Rez,val
-hiphop/098581.mp3,98581,hiphop,Hi-Rez,val
-hiphop/098582.mp3,98582,hiphop,Hi-Rez,val
-hiphop/098583.mp3,98583,hiphop,Hi-Rez,val
-hiphop/098584.mp3,98584,hiphop,Hi-Rez,val
-hiphop/098585.mp3,98585,hiphop,Hi-Rez,val
-hiphop/098613.mp3,98613,hiphop,KINGS OF THE CITY,test
-hiphop/098617.mp3,98617,hiphop,KINGS OF THE CITY,test
-hiphop/098618.mp3,98618,hiphop,KINGS OF THE CITY,test
-hiphop/098619.mp3,98619,hiphop,KINGS OF THE CITY,test
-hiphop/098620.mp3,98620,hiphop,KINGS OF THE CITY,test
-hiphop/098621.mp3,98621,hiphop,KINGS OF THE CITY,test
-hiphop/098622.mp3,98622,hiphop,KINGS OF THE CITY,test
-hiphop/098623.mp3,98623,hiphop,KINGS OF THE CITY,test
-hiphop/098624.mp3,98624,hiphop,KINGS OF THE CITY,test
-hiphop/098625.mp3,98625,hiphop,KINGS OF THE CITY,test
-hiphop/098626.mp3,98626,hiphop,KINGS OF THE CITY,test
-hiphop/098627.mp3,98627,hiphop,KINGS OF THE CITY,test
-hiphop/098628.mp3,98628,hiphop,KINGS OF THE CITY,test
+hiphop/098573.mp3,98573,hiphop,Hi-Rez,test
+hiphop/098574.mp3,98574,hiphop,Hi-Rez,test
+hiphop/098575.mp3,98575,hiphop,Hi-Rez,test
+hiphop/098576.mp3,98576,hiphop,Hi-Rez,test
+hiphop/098577.mp3,98577,hiphop,Hi-Rez,test
+hiphop/098578.mp3,98578,hiphop,Hi-Rez,test
+hiphop/098579.mp3,98579,hiphop,Hi-Rez,test
+hiphop/098580.mp3,98580,hiphop,Hi-Rez,test
+hiphop/098581.mp3,98581,hiphop,Hi-Rez,test
+hiphop/098582.mp3,98582,hiphop,Hi-Rez,test
+hiphop/098583.mp3,98583,hiphop,Hi-Rez,test
+hiphop/098584.mp3,98584,hiphop,Hi-Rez,test
+hiphop/098585.mp3,98585,hiphop,Hi-Rez,test
+hiphop/098613.mp3,98613,hiphop,KINGS OF THE CITY,train
+hiphop/098617.mp3,98617,hiphop,KINGS OF THE CITY,train
+hiphop/098618.mp3,98618,hiphop,KINGS OF THE CITY,train
+hiphop/098619.mp3,98619,hiphop,KINGS OF THE CITY,train
+hiphop/098620.mp3,98620,hiphop,KINGS OF THE CITY,train
+hiphop/098621.mp3,98621,hiphop,KINGS OF THE CITY,train
+hiphop/098622.mp3,98622,hiphop,KINGS OF THE CITY,train
+hiphop/098623.mp3,98623,hiphop,KINGS OF THE CITY,train
+hiphop/098624.mp3,98624,hiphop,KINGS OF THE CITY,train
+hiphop/098625.mp3,98625,hiphop,KINGS OF THE CITY,train
+hiphop/098626.mp3,98626,hiphop,KINGS OF THE CITY,train
+hiphop/098627.mp3,98627,hiphop,KINGS OF THE CITY,train
+hiphop/098628.mp3,98628,hiphop,KINGS OF THE CITY,train
 rock/098701.mp3,98701,rock,Vitamin Pets,train
 hiphop/099093.mp3,99093,hiphop,The Impossebulls,train
 hiphop/099095.mp3,99095,hiphop,The Impossebulls,train
 hiphop/099096.mp3,99096,hiphop,The Impossebulls,train
 rock/099260.mp3,99260,rock,Distemper,train
 rock/099345.mp3,99345,rock,Still Pluto,train
-rock/099411.mp3,99411,rock,Pampers,test
-rock/099419.mp3,99419,rock,Pampers,test
+rock/099411.mp3,99411,rock,Pampers,train
+rock/099419.mp3,99419,rock,Pampers,train
 rock/099436.mp3,99436,rock,Atlantic Thrills,train
 rock/099437.mp3,99437,rock,Atlantic Thrills,train
 rock/099438.mp3,99438,rock,Atlantic Thrills,train
@@ -1736,31 +1733,31 @@ rock/100802.mp3,100802,rock,Margina,train
 hiphop/100949.mp3,100949,hiphop,DJ Def Chad,test
 hiphop/100958.mp3,100958,hiphop,DJ Def Chad,test
 hiphop/100959.mp3,100959,hiphop,DJ Def Chad,test
-rock/101951.mp3,101951,rock,Nancy,test
+rock/101951.mp3,101951,rock,Nancy,val
 rock/102195.mp3,102195,rock,Eidetic Seeing,train
 hiphop/103800.mp3,103800,hiphop,DJ Def Chad,test
 hiphop/103808.mp3,103808,hiphop,DJ Def Chad,test
 rock/104062.mp3,104062,rock,Etcetera Music,train
 rock/104063.mp3,104063,rock,Etcetera Music,train
-pop/104064.mp3,104064,pop,Boogarins,val
-pop/104065.mp3,104065,pop,Boogarins,val
-pop/104066.mp3,104066,pop,Boogarins,val
-pop/104067.mp3,104067,pop,Boogarins,val
-pop/104068.mp3,104068,pop,Boogarins,val
+pop/104064.mp3,104064,pop,Boogarins,train
+pop/104065.mp3,104065,pop,Boogarins,train
+pop/104066.mp3,104066,pop,Boogarins,train
+pop/104067.mp3,104067,pop,Boogarins,train
+pop/104068.mp3,104068,pop,Boogarins,train
 rock/104086.mp3,104086,rock,Carsick Cars,train
-rock/104227.mp3,104227,rock,The Marty Kings,val
-rock/104668.mp3,104668,rock,BIG BUG,test
+rock/104227.mp3,104227,rock,The Marty Kings,train
+rock/104668.mp3,104668,rock,BIG BUG,train
 pop/104779.mp3,104779,pop,Unthunk,train
 pop/104780.mp3,104780,pop,Unthunk,train
-rock/105119.mp3,105119,rock,Sonic Avenues,val
-rock/105141.mp3,105141,rock,Waste Disposal Machine,test
+rock/105119.mp3,105119,rock,Sonic Avenues,train
+rock/105141.mp3,105141,rock,Waste Disposal Machine,train
 rock/105142.mp3,105142,rock,Waste Disposal Machine feat. Sci Fi Industries,train
-rock/105144.mp3,105144,rock,Waste Disposal Machine,test
-rock/105145.mp3,105145,rock,Mikroben Krieg,train
+rock/105144.mp3,105144,rock,Waste Disposal Machine,train
+rock/105145.mp3,105145,rock,Mikroben Krieg,test
 hiphop/105443.mp3,105443,hiphop,M.O.B. Stars,train
 hiphop/105450.mp3,105450,hiphop,Deadly Combo,train
 hiphop/105451.mp3,105451,hiphop,CM aka Creative,train
-rock/105682.mp3,105682,rock,intouch,test
+rock/105682.mp3,105682,rock,intouch,train
 hiphop/105683.mp3,105683,hiphop,Clipping,test
 hiphop/105685.mp3,105685,hiphop,Clipping,test
 hiphop/105824.mp3,105824,hiphop,All Urban Outfield,test
@@ -1770,8 +1767,8 @@ hiphop/105827.mp3,105827,hiphop,All Urban Outfield,test
 rock/105912.mp3,105912,rock,Split Single,train
 rock/106274.mp3,106274,rock,Night Rally,train
 rock/106277.mp3,106277,rock,Night Rally,train
-rock/106463.mp3,106463,rock,Dinosaur Jugnot,train
-rock/106465.mp3,106465,rock,Dinosaur Jugnot,train
+rock/106463.mp3,106463,rock,Dinosaur Jugnot,test
+rock/106465.mp3,106465,rock,Dinosaur Jugnot,test
 rock/106562.mp3,106562,rock,Apache Tomcat,train
 rock/106563.mp3,106563,rock,Apache Tomcat,train
 rock/106564.mp3,106564,rock,Apache Tomcat,train
@@ -1781,9 +1778,9 @@ rock/106568.mp3,106568,rock,Apache Tomcat,train
 rock/106569.mp3,106569,rock,Apache Tomcat,train
 rock/106570.mp3,106570,rock,Apache Tomcat,train
 rock/106571.mp3,106571,rock,Apache Tomcat,train
-rock/106872.mp3,106872,rock,Westy Reflector,val
-rock/106876.mp3,106876,rock,Westy Reflector,val
-rock/106877.mp3,106877,rock,Westy Reflector,val
+rock/106872.mp3,106872,rock,Westy Reflector,train
+rock/106876.mp3,106876,rock,Westy Reflector,train
+rock/106877.mp3,106877,rock,Westy Reflector,train
 rock/106948.mp3,106948,rock,pHoaming Edison,train
 rock/106951.mp3,106951,rock,pHoaming Edison,train
 rock/106952.mp3,106952,rock,pHoaming Edison,train
@@ -1809,28 +1806,28 @@ rock/107388.mp3,107388,rock,Aussitôt Mort / MORT MORT MORT,train
 rock/107389.mp3,107389,rock,Aussitôt Mort / MORT MORT MORT,train
 rock/107390.mp3,107390,rock,Aussitôt Mort / MORT MORT MORT,train
 rock/107391.mp3,107391,rock,Aussitôt Mort / MORT MORT MORT,train
-rock/107476.mp3,107476,rock,CRTVTR,train
-rock/107506.mp3,107506,rock,The United Sons of Toil,train
-rock/107659.mp3,107659,rock,Tony Gage,test
+rock/107476.mp3,107476,rock,CRTVTR,val
+rock/107506.mp3,107506,rock,The United Sons of Toil,test
+rock/107659.mp3,107659,rock,Tony Gage,train
 rock/107799.mp3,107799,rock,Landskap,train
-rock/107805.mp3,107805,rock,Acherontia,train
-hiphop/107809.mp3,107809,hiphop,J.O.,val
-pop/107810.mp3,107810,pop,TV Girl,train
-hiphop/107850.mp3,107850,hiphop,The Honorable Sleaze,train
+rock/107805.mp3,107805,rock,Acherontia,test
+hiphop/107809.mp3,107809,hiphop,J.O.,train
+pop/107810.mp3,107810,pop,TV Girl,val
+hiphop/107850.mp3,107850,hiphop,The Honorable Sleaze,test
 rock/108031.mp3,108031,rock,Wann,train
 rock/108036.mp3,108036,rock,Wann,train
 rock/108037.mp3,108037,rock,Kubark,test
 rock/108038.mp3,108038,rock,Kubark,test
 rock/108079.mp3,108079,rock,Viva Belgrado,train
-rock/108155.mp3,108155,rock,Interlude,val
+rock/108155.mp3,108155,rock,Interlude,train
 rock/108290.mp3,108290,rock,Celebration,train
 rock/108297.mp3,108297,rock,Celebration,train
 rock/108298.mp3,108298,rock,Celebration,train
-pop/108425.mp3,108425,pop,cultureculture,test
-pop/108426.mp3,108426,pop,cultureculture,test
-pop/108427.mp3,108427,pop,cultureculture,test
-pop/108428.mp3,108428,pop,cultureculture,test
-pop/108429.mp3,108429,pop,cultureculture,test
+pop/108425.mp3,108425,pop,cultureculture,train
+pop/108426.mp3,108426,pop,cultureculture,train
+pop/108427.mp3,108427,pop,cultureculture,train
+pop/108428.mp3,108428,pop,cultureculture,train
+pop/108429.mp3,108429,pop,cultureculture,train
 pop/108456.mp3,108456,pop,Miracles of Modern Science,test
 pop/108457.mp3,108457,pop,Miracles of Modern Science,test
 pop/108459.mp3,108459,pop,Miracles of Modern Science,test
@@ -1851,16 +1848,16 @@ hiphop/108498.mp3,108498,hiphop,Sun Sunych ft. Alex East Block,train
 hiphop/108499.mp3,108499,hiphop,Sun Sunych,train
 hiphop/108500.mp3,108500,hiphop,Sun Sunych ft. Sunniq & Alex East Block,train
 hiphop/108501.mp3,108501,hiphop,Sun Sunych,train
-rock/108502.mp3,108502,rock,Voodoo Puppets,val
-rock/108503.mp3,108503,rock,Voodoo Puppets,val
-rock/108504.mp3,108504,rock,Botinki Ra,test
-rock/108505.mp3,108505,rock,Botinki Ra,test
-hiphop/108745.mp3,108745,hiphop,Cheese N Pot-C,train
-hiphop/108774.mp3,108774,hiphop,Cheese N Pot-C,train
-hiphop/108799.mp3,108799,hiphop,D3Zs,train
-hiphop/108808.mp3,108808,hiphop,D3Zs,train
-hiphop/108809.mp3,108809,hiphop,D3Zs,train
-hiphop/108812.mp3,108812,hiphop,D3Zs,train
+rock/108502.mp3,108502,rock,Voodoo Puppets,train
+rock/108503.mp3,108503,rock,Voodoo Puppets,train
+rock/108504.mp3,108504,rock,Botinki Ra,train
+rock/108505.mp3,108505,rock,Botinki Ra,train
+hiphop/108745.mp3,108745,hiphop,Cheese N Pot-C,val
+hiphop/108774.mp3,108774,hiphop,Cheese N Pot-C,val
+hiphop/108799.mp3,108799,hiphop,D3Zs,test
+hiphop/108808.mp3,108808,hiphop,D3Zs,test
+hiphop/108809.mp3,108809,hiphop,D3Zs,test
+hiphop/108812.mp3,108812,hiphop,D3Zs,test
 hiphop/108836.mp3,108836,hiphop,Tha Silent Partner,train
 hiphop/108837.mp3,108837,hiphop,Tha Silent Partner,train
 hiphop/108838.mp3,108838,hiphop,Tha Silent Partner,train
@@ -1872,18 +1869,17 @@ hiphop/108843.mp3,108843,hiphop,The Impossebulls,train
 hiphop/108845.mp3,108845,hiphop,The Impossebulls,train
 hiphop/108846.mp3,108846,hiphop,The Impossebulls,train
 hiphop/108847.mp3,108847,hiphop,The Impossebulls,train
-rock/108925.mp3,108925,rock,Awkward Girls,test
-rock/108957.mp3,108957,rock,The Mystery Artist,test
-rock/108961.mp3,108961,rock,The Mystery Artist,test
-rock/108962.mp3,108962,rock,The Mystery Artist,test
-rock/108967.mp3,108967,rock,The Judy Blooms,test
-rock/108968.mp3,108968,rock,The Judy Blooms,test
-rock/108969.mp3,108969,rock,The Judy Blooms,test
-rock/108970.mp3,108970,rock,The Judy Blooms,test
+rock/108957.mp3,108957,rock,The Mystery Artist,train
+rock/108961.mp3,108961,rock,The Mystery Artist,train
+rock/108962.mp3,108962,rock,The Mystery Artist,train
+rock/108967.mp3,108967,rock,The Judy Blooms,train
+rock/108968.mp3,108968,rock,The Judy Blooms,train
+rock/108969.mp3,108969,rock,The Judy Blooms,train
+rock/108970.mp3,108970,rock,The Judy Blooms,train
 rock/108992.mp3,108992,rock,Vaniish,train
-rock/109203.mp3,109203,rock,Mário Gajarský,test
-rock/109235.mp3,109235,rock,Vicky and The Vengents,val
-rock/109349.mp3,109349,rock,intouch,test
+rock/109203.mp3,109203,rock,Mário Gajarský,train
+rock/109235.mp3,109235,rock,Vicky and The Vengents,train
+rock/109349.mp3,109349,rock,intouch,train
 rock/109350.mp3,109350,rock,TIGERBERRY,train
 rock/109355.mp3,109355,rock,TIGERBERRY,train
 rock/109356.mp3,109356,rock,TIGERBERRY,train
@@ -1891,12 +1887,12 @@ rock/109357.mp3,109357,rock,TIGERBERRY,train
 rock/109468.mp3,109468,rock,The Pink Tiles,train
 rock/109481.mp3,109481,rock,Doom,train
 rock/109497.mp3,109497,rock,Doom,train
-hiphop/109670.mp3,109670,hiphop,D3Zs,train
-hiphop/109681.mp3,109681,hiphop,CM & Tha Silent Partner,test
-hiphop/109684.mp3,109684,hiphop,CM & Tha Silent Partner,test
-hiphop/109685.mp3,109685,hiphop,CM & Tha Silent Partner,test
-hiphop/109686.mp3,109686,hiphop,CM & Tha Silent Partner,test
-hiphop/109687.mp3,109687,hiphop,CM & Tha Silent Partner,test
+hiphop/109670.mp3,109670,hiphop,D3Zs,test
+hiphop/109681.mp3,109681,hiphop,CM & Tha Silent Partner,train
+hiphop/109684.mp3,109684,hiphop,CM & Tha Silent Partner,train
+hiphop/109685.mp3,109685,hiphop,CM & Tha Silent Partner,train
+hiphop/109686.mp3,109686,hiphop,CM & Tha Silent Partner,train
+hiphop/109687.mp3,109687,hiphop,CM & Tha Silent Partner,train
 pop/109957.mp3,109957,pop,Phemale,train
 pop/109958.mp3,109958,pop,Phemale,train
 pop/109960.mp3,109960,pop,Phemale,train
@@ -1917,23 +1913,23 @@ hiphop/110085.mp3,110085,hiphop,The Impossebulls,train
 hiphop/110086.mp3,110086,hiphop,The Impossebulls,train
 rock/110166.mp3,110166,rock,The #1s,train
 rock/110167.mp3,110167,rock,The #1s,train
-hiphop/110259.mp3,110259,hiphop,Kellee Maize & J. Glaze Productions,val
-hiphop/110260.mp3,110260,hiphop,Kellee Maize & J. Glaze Productions,val
-hiphop/110261.mp3,110261,hiphop,Kellee Maize & J. Glaze Productions,val
-hiphop/110262.mp3,110262,hiphop,Kellee Maize & J. Glaze Productions,val
+hiphop/110259.mp3,110259,hiphop,Kellee Maize & J. Glaze Productions,test
+hiphop/110260.mp3,110260,hiphop,Kellee Maize & J. Glaze Productions,test
+hiphop/110261.mp3,110261,hiphop,Kellee Maize & J. Glaze Productions,test
+hiphop/110262.mp3,110262,hiphop,Kellee Maize & J. Glaze Productions,test
 hiphop/110263.mp3,110263,hiphop,Kellee Maize & J. Glaze & Udachi,train
-hiphop/110264.mp3,110264,hiphop,Kellee Maize & J. Glaze Productions,val
+hiphop/110264.mp3,110264,hiphop,Kellee Maize & J. Glaze Productions,test
 hiphop/110265.mp3,110265,hiphop,Kellee Maize & J. Glaze & Udachi,train
 hiphop/110266.mp3,110266,hiphop,Kellee Maize & J. Glaze & Mike Cash,train
-hiphop/110267.mp3,110267,hiphop,Kellee Maize & J. Glaze Productions,val
+hiphop/110267.mp3,110267,hiphop,Kellee Maize & J. Glaze Productions,test
 rock/110410.mp3,110410,rock,Vows,train
 rock/110417.mp3,110417,rock,Vows,train
 rock/110546.mp3,110546,rock,High Times,train
 rock/110634.mp3,110634,rock,Eidetic Seeing,train
 rock/110636.mp3,110636,rock,Eidetic Seeing,train
 rock/110637.mp3,110637,rock,Eidetic Seeing,train
-hiphop/110735.mp3,110735,hiphop,D3Zs,train
-hiphop/110736.mp3,110736,hiphop,D3Zs,train
+hiphop/110735.mp3,110735,hiphop,D3Zs,test
+hiphop/110736.mp3,110736,hiphop,D3Zs,test
 hiphop/110743.mp3,110743,hiphop,The Impossebulls,train
 hiphop/110744.mp3,110744,hiphop,The Impossebulls,train
 hiphop/110756.mp3,110756,hiphop,The Impossebulls,train
@@ -1948,13 +1944,13 @@ hiphop/110776.mp3,110776,hiphop,The Impossebulls,train
 hiphop/110777.mp3,110777,hiphop,The Impossebulls,train
 hiphop/110778.mp3,110778,hiphop,The Impossebulls,train
 hiphop/110779.mp3,110779,hiphop,The Impossebulls,train
-rock/110980.mp3,110980,rock,Antethic,test
-rock/110982.mp3,110982,rock,Antethic,test
-rock/110983.mp3,110983,rock,Antethic,test
-rock/110985.mp3,110985,rock,Antethic,test
-rock/111306.mp3,111306,rock,Lately Kind of Yeah,test
-rock/111311.mp3,111311,rock,Lately Kind of Yeah,test
-rock/111335.mp3,111335,rock,springtide,train
+rock/110980.mp3,110980,rock,Antethic,train
+rock/110982.mp3,110982,rock,Antethic,train
+rock/110983.mp3,110983,rock,Antethic,train
+rock/110985.mp3,110985,rock,Antethic,train
+rock/111306.mp3,111306,rock,Lately Kind of Yeah,val
+rock/111311.mp3,111311,rock,Lately Kind of Yeah,val
+rock/111335.mp3,111335,rock,springtide,test
 pop/111367.mp3,111367,pop,Fierbinteanu,val
 pop/111368.mp3,111368,pop,Fierbinteanu,val
 pop/111371.mp3,111371,pop,Fierbinteanu,val
@@ -1983,8 +1979,8 @@ pop/111399.mp3,111399,pop,Fierbinteanu,val
 pop/111400.mp3,111400,pop,Fierbinteanu,val
 pop/111401.mp3,111401,pop,Fierbinteanu,val
 pop/111402.mp3,111402,pop,Fierbinteanu,val
-rock/111658.mp3,111658,rock,springtide,train
-rock/111747.mp3,111747,rock,Soko,val
+rock/111658.mp3,111658,rock,springtide,test
+rock/111747.mp3,111747,rock,Soko,train
 rock/111911.mp3,111911,rock,Camden,train
 hiphop/111934.mp3,111934,hiphop,Ebsa,train
 hiphop/111935.mp3,111935,hiphop,Ebsa,train
@@ -1992,15 +1988,15 @@ hiphop/111936.mp3,111936,hiphop,Ebsa,train
 hiphop/111937.mp3,111937,hiphop,Ebsa,train
 hiphop/111938.mp3,111938,hiphop,Ebsa,train
 rock/111974.mp3,111974,rock,Gal Pals,train
-rock/111982.mp3,111982,rock,Chat Logs,train
-rock/112020.mp3,112020,rock,springtide,train
+rock/111982.mp3,111982,rock,Chat Logs,val
+rock/112020.mp3,112020,rock,springtide,test
 rock/112065.mp3,112065,rock,Still Pluto,train
 rock/112066.mp3,112066,rock,Still Pluto,train
-rock/112314.mp3,112314,rock,Cloudkicker,train
-rock/112315.mp3,112315,rock,Cloudkicker,train
-rock/112316.mp3,112316,rock,Cloudkicker,train
-rock/112317.mp3,112317,rock,Cloudkicker,train
-rock/112318.mp3,112318,rock,Cloudkicker,train
+rock/112314.mp3,112314,rock,Cloudkicker,val
+rock/112315.mp3,112315,rock,Cloudkicker,val
+rock/112316.mp3,112316,rock,Cloudkicker,val
+rock/112317.mp3,112317,rock,Cloudkicker,val
+rock/112318.mp3,112318,rock,Cloudkicker,val
 hiphop/112468.mp3,112468,hiphop,The Impossebulls,train
 hiphop/112481.mp3,112481,hiphop,The Impossebulls,train
 hiphop/112483.mp3,112483,hiphop,The Impossebulls,train
@@ -2009,13 +2005,13 @@ hiphop/112485.mp3,112485,hiphop,The Impossebulls,train
 hiphop/112486.mp3,112486,hiphop,The Impossebulls,train
 hiphop/112487.mp3,112487,hiphop,The Impossebulls,train
 hiphop/112488.mp3,112488,hiphop,The Impossebulls,train
-rock/112526.mp3,112526,rock,Action Will Be Taken,train
-rock/112527.mp3,112527,rock,Action Will Be Taken,train
-rock/112528.mp3,112528,rock,Action Will Be Taken,train
-rock/112529.mp3,112529,rock,Action Will Be Taken,train
-rock/112733.mp3,112733,rock,Is,val
-rock/112734.mp3,112734,rock,Is,val
-rock/112735.mp3,112735,rock,Is,val
+rock/112526.mp3,112526,rock,Action Will Be Taken,val
+rock/112527.mp3,112527,rock,Action Will Be Taken,val
+rock/112528.mp3,112528,rock,Action Will Be Taken,val
+rock/112529.mp3,112529,rock,Action Will Be Taken,val
+rock/112733.mp3,112733,rock,Is,train
+rock/112734.mp3,112734,rock,Is,train
+rock/112735.mp3,112735,rock,Is,train
 pop/113016.mp3,113016,pop,Malaventura,train
 pop/113017.mp3,113017,pop,Malaventura,train
 pop/113018.mp3,113018,pop,Malaventura,train
@@ -2029,15 +2025,15 @@ pop/113025.mp3,113025,pop,Malaventura,train
 pop/113026.mp3,113026,pop,Malaventura,train
 pop/113027.mp3,113027,pop,Malaventura,train
 pop/113028.mp3,113028,pop,Malaventura,train
-hiphop/113030.mp3,113030,hiphop,One S.P.,train
-hiphop/113031.mp3,113031,hiphop,One S.P.,train
-hiphop/113032.mp3,113032,hiphop,One S.P.,train
-hiphop/113033.mp3,113033,hiphop,One S.P.,train
-hiphop/113034.mp3,113034,hiphop,Tickle,val
-hiphop/113035.mp3,113035,hiphop,Tickle,val
-hiphop/113036.mp3,113036,hiphop,Tickle,val
-hiphop/113037.mp3,113037,hiphop,Tickle,val
-rock/113063.mp3,113063,rock,intouch,test
+hiphop/113030.mp3,113030,hiphop,One S.P.,val
+hiphop/113031.mp3,113031,hiphop,One S.P.,val
+hiphop/113032.mp3,113032,hiphop,One S.P.,val
+hiphop/113033.mp3,113033,hiphop,One S.P.,val
+hiphop/113034.mp3,113034,hiphop,Tickle,train
+hiphop/113035.mp3,113035,hiphop,Tickle,train
+hiphop/113036.mp3,113036,hiphop,Tickle,train
+hiphop/113037.mp3,113037,hiphop,Tickle,train
+rock/113063.mp3,113063,rock,intouch,train
 rock/113164.mp3,113164,rock,I Re della Spiaggia,train
 rock/113165.mp3,113165,rock,I Re della Spiaggia,train
 rock/113166.mp3,113166,rock,I Re della Spiaggia,train
@@ -2045,20 +2041,20 @@ rock/113294.mp3,113294,rock,Los Margaritos,train
 rock/113303.mp3,113303,rock,Los Margaritos,train
 rock/113304.mp3,113304,rock,Los Margaritos,train
 rock/113305.mp3,113305,rock,Los Margaritos,train
-rock/113311.mp3,113311,rock,Mamá Burger,val
+rock/113311.mp3,113311,rock,Mamá Burger,test
 rock/113511.mp3,113511,rock,A Crooked Pulse,train
 rock/113512.mp3,113512,rock,A Crooked Pulse,train
 rock/113513.mp3,113513,rock,A Crooked Pulse,train
-rock/113530.mp3,113530,rock,Sarin,val
-rock/113574.mp3,113574,rock,Lorenzo's Music,val
-pop/113808.mp3,113808,pop,The Copycuts,val
-pop/113809.mp3,113809,pop,The Copycuts,val
-pop/113810.mp3,113810,pop,The Copycuts,val
+rock/113530.mp3,113530,rock,Sarin,train
+rock/113574.mp3,113574,rock,Lorenzo's Music,test
+pop/113808.mp3,113808,pop,The Copycuts,train
+pop/113809.mp3,113809,pop,The Copycuts,train
+pop/113810.mp3,113810,pop,The Copycuts,train
 rock/113822.mp3,113822,rock,Fixtures,train
-pop/113932.mp3,113932,pop,Chris Herb,test
-pop/113933.mp3,113933,pop,Chris Herb,test
-pop/113934.mp3,113934,pop,Chris Herb,test
-pop/113935.mp3,113935,pop,Chris Herb,test
+pop/113932.mp3,113932,pop,Chris Herb,val
+pop/113933.mp3,113933,pop,Chris Herb,val
+pop/113934.mp3,113934,pop,Chris Herb,val
+pop/113935.mp3,113935,pop,Chris Herb,val
 hiphop/114036.mp3,114036,hiphop,Aviscerall,train
 hiphop/114037.mp3,114037,hiphop,Aviscerall,train
 hiphop/114040.mp3,114040,hiphop,Aviscerall,train
@@ -2071,16 +2067,16 @@ hiphop/114048.mp3,114048,hiphop,Aviscerall,train
 hiphop/114049.mp3,114049,hiphop,Aviscerall,train
 hiphop/114050.mp3,114050,hiphop,Aviscerall,train
 hiphop/114051.mp3,114051,hiphop,Aviscerall,train
-rock/114198.mp3,114198,rock,Fallen to Flux,test
-rock/114199.mp3,114199,rock,Fallen to Flux,test
-rock/114200.mp3,114200,rock,Fallen to Flux,test
-rock/114201.mp3,114201,rock,Fallen to Flux,test
-hiphop/114265.mp3,114265,hiphop,Uncle Milk,test
-hiphop/114266.mp3,114266,hiphop,Uncle Milk,test
-hiphop/114268.mp3,114268,hiphop,Uncle Milk,test
-hiphop/114272.mp3,114272,hiphop,Uncle Milk,test
-hiphop/114274.mp3,114274,hiphop,Uncle Milk,test
-hiphop/114275.mp3,114275,hiphop,Uncle Milk,test
+rock/114198.mp3,114198,rock,Fallen to Flux,train
+rock/114199.mp3,114199,rock,Fallen to Flux,train
+rock/114200.mp3,114200,rock,Fallen to Flux,train
+rock/114201.mp3,114201,rock,Fallen to Flux,train
+hiphop/114265.mp3,114265,hiphop,Uncle Milk,train
+hiphop/114266.mp3,114266,hiphop,Uncle Milk,train
+hiphop/114268.mp3,114268,hiphop,Uncle Milk,train
+hiphop/114272.mp3,114272,hiphop,Uncle Milk,train
+hiphop/114274.mp3,114274,hiphop,Uncle Milk,train
+hiphop/114275.mp3,114275,hiphop,Uncle Milk,train
 rock/114395.mp3,114395,rock,Scott Holmes,train
 rock/114396.mp3,114396,rock,Scott Holmes,train
 rock/114397.mp3,114397,rock,Scott Holmes,train
@@ -2102,18 +2098,18 @@ rock/114413.mp3,114413,rock,Scott Holmes,train
 rock/114414.mp3,114414,rock,Scott Holmes,train
 rock/114415.mp3,114415,rock,Scott Holmes,train
 rock/114416.mp3,114416,rock,Scott Holmes,train
-rock/114430.mp3,114430,rock,Patrick Lee,test
+rock/114430.mp3,114430,rock,Patrick Lee,train
 rock/115735.mp3,115735,rock,Still Pluto,train
-rock/115761.mp3,115761,rock,Zoliborz,val
-rock/115762.mp3,115762,rock,Zoliborz,val
-rock/115764.mp3,115764,rock,Zoliborz,val
-rock/115765.mp3,115765,rock,Zoliborz,val
-rock/115766.mp3,115766,rock,Zoliborz,val
-hiphop/116388.mp3,116388,hiphop,Asthmatic Astronaut,train
-hiphop/116389.mp3,116389,hiphop,Asthmatic Astronaut,train
-hiphop/116390.mp3,116390,hiphop,Asthmatic Astronaut,train
-hiphop/116407.mp3,116407,hiphop,Asthmatic Astronaut,train
-rock/116547.mp3,116547,rock,Andrew Howes,train
+rock/115761.mp3,115761,rock,Zoliborz,train
+rock/115762.mp3,115762,rock,Zoliborz,train
+rock/115764.mp3,115764,rock,Zoliborz,train
+rock/115765.mp3,115765,rock,Zoliborz,train
+rock/115766.mp3,115766,rock,Zoliborz,train
+hiphop/116388.mp3,116388,hiphop,Asthmatic Astronaut,val
+hiphop/116389.mp3,116389,hiphop,Asthmatic Astronaut,val
+hiphop/116390.mp3,116390,hiphop,Asthmatic Astronaut,val
+hiphop/116407.mp3,116407,hiphop,Asthmatic Astronaut,val
+rock/116547.mp3,116547,rock,Andrew Howes,test
 rock/116833.mp3,116833,rock,King Vulture,train
 rock/117450.mp3,117450,rock,Vitamin Pets,train
 pop/117472.mp3,117472,pop,Attic Ted,val
@@ -2123,53 +2119,53 @@ rock/117884.mp3,117884,rock,Connections,train
 rock/117885.mp3,117885,rock,Connections,train
 rock/117886.mp3,117886,rock,Connections,train
 rock/117887.mp3,117887,rock,Connections,train
-rock/118279.mp3,118279,rock,springtide,train
-rock/118327.mp3,118327,rock,Tyranny is Tyranny,train
+rock/118279.mp3,118279,rock,springtide,test
+rock/118327.mp3,118327,rock,Tyranny is Tyranny,test
 rock/118384.mp3,118384,rock,Vitamin Pets,train
-hiphop/118569.mp3,118569,hiphop,Cheese N Pot-C,train
-pop/119187.mp3,119187,pop,Puyo Puyo,val
-pop/119193.mp3,119193,pop,Puyo Puyo,val
+hiphop/118569.mp3,118569,hiphop,Cheese N Pot-C,val
+pop/119187.mp3,119187,pop,Puyo Puyo,test
+pop/119193.mp3,119193,pop,Puyo Puyo,test
 rock/119257.mp3,119257,rock,The Wades,train
 rock/119569.mp3,119569,rock,Iron Metal,train
 rock/119571.mp3,119571,rock,Iron Metal,train
 rock/119574.mp3,119574,rock,Iron Metal,train
 pop/119584.mp3,119584,pop,Pee-Bug,train
 pop/119592.mp3,119592,pop,Pee-Bug,train
-rock/119715.mp3,119715,rock,Kraus,val
-rock/119922.mp3,119922,rock,springtide,train
+rock/119715.mp3,119715,rock,Kraus,train
+rock/119922.mp3,119922,rock,springtide,test
 hiphop/119938.mp3,119938,hiphop,J Mano,train
 hiphop/119939.mp3,119939,hiphop,J Mano,train
 hiphop/119940.mp3,119940,hiphop,J Mano,train
 hiphop/119941.mp3,119941,hiphop,J Mano,train
 hiphop/119942.mp3,119942,hiphop,J Mano,train
-hiphop/119979.mp3,119979,hiphop,Cheese N Pot-C,train
+hiphop/119979.mp3,119979,hiphop,Cheese N Pot-C,val
 hiphop/119985.mp3,119985,hiphop,Cassette Tape Bandits,train
 hiphop/119988.mp3,119988,hiphop,Cassette Tape Bandits,train
 hiphop/119991.mp3,119991,hiphop,Cassette Tape Bandits,train
 hiphop/119992.mp3,119992,hiphop,Cassette Tape Bandits,train
 hiphop/119993.mp3,119993,hiphop,Cassette Tape Bandits,train
 hiphop/119994.mp3,119994,hiphop,Cassette Tape Bandits,train
-pop/120099.mp3,120099,pop,The Nourishment,train
+pop/120099.mp3,120099,pop,The Nourishment,test
 pop/120105.mp3,120105,pop,Lanark,train
-pop/120109.mp3,120109,pop,Coconut Monkeyrocket,train
-pop/120111.mp3,120111,pop,Erick Gallun & Chris Stecker (Brain Science),val
+pop/120109.mp3,120109,pop,Coconut Monkeyrocket,test
+pop/120111.mp3,120111,pop,Erick Gallun & Chris Stecker (Brain Science),train
 pop/120112.mp3,120112,pop,Inzah,val
 pop/120179.mp3,120179,pop,Messer Chups,train
 pop/120183.mp3,120183,pop,Math and Physics Club,train
-pop/120184.mp3,120184,pop,Lee Rosevere,train
+pop/120184.mp3,120184,pop,Lee Rosevere,test
 pop/120188.mp3,120188,pop,Kim & Buran,train
 pop/120189.mp3,120189,pop,Chenard Walcker,train
 pop/120194.mp3,120194,pop,Messer Chups,train
-pop/120196.mp3,120196,pop,FortyOne,train
-pop/120199.mp3,120199,pop,Lee Rosevere,train
+pop/120196.mp3,120196,pop,FortyOne,test
+pop/120199.mp3,120199,pop,Lee Rosevere,test
 pop/120200.mp3,120200,pop,Messer Chups,train
 pop/120201.mp3,120201,pop,R. Stevie Moore (with Irwin Chusid),train
 pop/120203.mp3,120203,pop,Kim & Buran,train
 pop/120206.mp3,120206,pop,Very Proper Dragonflies,train
 pop/120207.mp3,120207,pop,The Apartment,train
-pop/120208.mp3,120208,pop,FortyOne,train
-rock/120518.mp3,120518,rock,Kotúče DM,train
-rock/121251.mp3,121251,rock,Guerra de Cerdos,val
+pop/120208.mp3,120208,pop,FortyOne,test
+rock/120518.mp3,120518,rock,Kotúče DM,val
+rock/121251.mp3,121251,rock,Guerra de Cerdos,train
 rock/121256.mp3,121256,rock,King Capisce,train
 rock/121257.mp3,121257,rock,King Capisce,train
 hiphop/121312.mp3,121312,hiphop,Coin Locker Kid,train
@@ -2186,12 +2182,12 @@ hiphop/121322.mp3,121322,hiphop,Coin Locker Kid,train
 hiphop/121323.mp3,121323,hiphop,Coin Locker Kid,train
 rock/121415.mp3,121415,rock,Dead End Canada,train
 rock/121570.mp3,121570,rock,Spider Bags,train
-pop/121589.mp3,121589,pop,Kurt Baker,val
-pop/121590.mp3,121590,pop,Kurt Baker,val
-pop/121591.mp3,121591,pop,Kurt Baker,val
-pop/121592.mp3,121592,pop,Kurt Baker,val
-pop/121593.mp3,121593,pop,Kurt Baker,val
-pop/121594.mp3,121594,pop,Kurt Baker,val
+pop/121589.mp3,121589,pop,Kurt Baker,train
+pop/121590.mp3,121590,pop,Kurt Baker,train
+pop/121591.mp3,121591,pop,Kurt Baker,train
+pop/121592.mp3,121592,pop,Kurt Baker,train
+pop/121593.mp3,121593,pop,Kurt Baker,train
+pop/121594.mp3,121594,pop,Kurt Baker,train
 pop/121734.mp3,121734,pop,Frozen Houses,train
 pop/121735.mp3,121735,pop,Frozen Houses,train
 pop/121736.mp3,121736,pop,Frozen Houses,train
@@ -2199,7 +2195,7 @@ pop/121737.mp3,121737,pop,Frozen Houses,train
 pop/121738.mp3,121738,pop,Frozen Houses,train
 pop/121739.mp3,121739,pop,Frozen Houses,train
 pop/121740.mp3,121740,pop,Frozen Houses,train
-rock/121813.mp3,121813,rock,Argument Clinic,val
+rock/121813.mp3,121813,rock,Argument Clinic,train
 rock/121866.mp3,121866,rock,The Britemores,train
 rock/121867.mp3,121867,rock,The Britemores,train
 rock/121869.mp3,121869,rock,The Britemores,train
@@ -2216,23 +2212,23 @@ rock/122086.mp3,122086,rock,Jahzzar,test
 rock/122087.mp3,122087,rock,Jahzzar,test
 rock/122088.mp3,122088,rock,Jahzzar,test
 rock/122190.mp3,122190,rock,Vitamin Pets,train
-rock/122395.mp3,122395,rock,Gorilla Chief,test
-rock/122397.mp3,122397,rock,Gorilla Chief,test
-rock/122398.mp3,122398,rock,Gorilla Chief,test
-rock/122399.mp3,122399,rock,Gorilla Chief,test
-rock/122400.mp3,122400,rock,Gorilla Chief,test
+rock/122395.mp3,122395,rock,Gorilla Chief,train
+rock/122397.mp3,122397,rock,Gorilla Chief,train
+rock/122398.mp3,122398,rock,Gorilla Chief,train
+rock/122399.mp3,122399,rock,Gorilla Chief,train
+rock/122400.mp3,122400,rock,Gorilla Chief,train
 rock/122472.mp3,122472,rock,Eric & Magill,test
-pop/122473.mp3,122473,pop,Alessandro Coronas/Laura Mura,val
+pop/122473.mp3,122473,pop,Alessandro Coronas/Laura Mura,train
 pop/122474.mp3,122474,pop,Plusplus,train
 pop/122475.mp3,122475,pop,Summerfugl,train
 pop/122498.mp3,122498,pop,Madoka Ogitani,train
-pop/122499.mp3,122499,pop,N-qia,train
-pop/122500.mp3,122500,pop,Elisa Luu,train
-pop/122503.mp3,122503,pop,Neeva feat Carol,test
+pop/122499.mp3,122499,pop,N-qia,test
+pop/122500.mp3,122500,pop,Elisa Luu,test
+pop/122503.mp3,122503,pop,Neeva feat Carol,train
 pop/122504.mp3,122504,pop,Frank Wilke/Andrè Darius,train
 pop/122533.mp3,122533,pop,Di Bos,train
 pop/122534.mp3,122534,pop,Adriano Orru,train
-pop/122578.mp3,122578,pop,Medo's Little Trap,test
+pop/122578.mp3,122578,pop,Medo's Little Trap,train
 pop/122579.mp3,122579,pop,Menion,train
 rock/122620.mp3,122620,rock,Monk Parker,train
 rock/122683.mp3,122683,rock,Salmo,test
@@ -2259,8 +2255,8 @@ hiphop/123439.mp3,123439,hiphop,The Dread,train
 hiphop/123440.mp3,123440,hiphop,The Dread,train
 hiphop/123441.mp3,123441,hiphop,The Dread,train
 hiphop/123442.mp3,123442,hiphop,The Dread,train
-rock/123474.mp3,123474,rock,Dropout Patrol,test
-pop/123509.mp3,123509,pop,Red Trees,train
+rock/123474.mp3,123474,rock,Dropout Patrol,val
+pop/123509.mp3,123509,pop,Red Trees,test
 hiphop/123614.mp3,123614,hiphop,Cassette Tape Bandits,train
 hiphop/123641.mp3,123641,hiphop,Tha Silent Partner,train
 hiphop/123645.mp3,123645,hiphop,Tha Silent Partner,train
@@ -2291,14 +2287,14 @@ hiphop/123979.mp3,123979,hiphop,BenJamin Banger,train
 hiphop/123980.mp3,123980,hiphop,BenJamin Banger,train
 hiphop/123981.mp3,123981,hiphop,"The Polish Ambassador, Mr. Lif, Ayla Nereo",train
 hiphop/123986.mp3,123986,hiphop,"The Polish Ambassador, Mr. Lif, Ayla Nereo",train
-rock/124184.mp3,124184,rock,Bloodgod,train
-rock/124185.mp3,124185,rock,Bloodgod,train
-rock/124186.mp3,124186,rock,Bloodgod,train
-rock/124201.mp3,124201,rock,Octagrape,train
-rock/124391.mp3,124391,rock,Radius System,train
-rock/124392.mp3,124392,rock,Radius System,train
-rock/124393.mp3,124393,rock,Radius System,train
-rock/124394.mp3,124394,rock,Radius System,train
+rock/124184.mp3,124184,rock,Bloodgod,test
+rock/124185.mp3,124185,rock,Bloodgod,test
+rock/124186.mp3,124186,rock,Bloodgod,test
+rock/124201.mp3,124201,rock,Octagrape,test
+rock/124391.mp3,124391,rock,Radius System,test
+rock/124392.mp3,124392,rock,Radius System,test
+rock/124393.mp3,124393,rock,Radius System,test
+rock/124394.mp3,124394,rock,Radius System,test
 rock/124460.mp3,124460,rock,Clean,train
 rock/124461.mp3,124461,rock,Clean,train
 rock/124470.mp3,124470,rock,Natural Causes,train
@@ -2311,17 +2307,17 @@ pop/124482.mp3,124482,pop,Attic Ted,val
 pop/124483.mp3,124483,pop,Attic Ted,val
 pop/124484.mp3,124484,pop,Attic Ted,val
 pop/124485.mp3,124485,pop,Attic Ted,val
-hiphop/124702.mp3,124702,hiphop,K. Sparks,train
-rock/124992.mp3,124992,rock,Let Me Crazy,train
-rock/124996.mp3,124996,rock,Let Me Crazy,train
-rock/125001.mp3,125001,rock,Let Me Crazy,train
-rock/125002.mp3,125002,rock,Let Me Crazy,train
-rock/125003.mp3,125003,rock,Let Me Crazy,train
-rock/125004.mp3,125004,rock,Let Me Crazy,train
+hiphop/124702.mp3,124702,hiphop,K. Sparks,test
+rock/124992.mp3,124992,rock,Let Me Crazy,val
+rock/124996.mp3,124996,rock,Let Me Crazy,val
+rock/125001.mp3,125001,rock,Let Me Crazy,val
+rock/125002.mp3,125002,rock,Let Me Crazy,val
+rock/125003.mp3,125003,rock,Let Me Crazy,val
+rock/125004.mp3,125004,rock,Let Me Crazy,val
 pop/125375.mp3,125375,pop,Attic Ted,val
 pop/125377.mp3,125377,pop,Attic Ted,val
 rock/125432.mp3,125432,rock,The Pandoras,train
-rock/125551.mp3,125551,rock,Marylin-Rambo,train
+rock/125551.mp3,125551,rock,Marylin-Rambo,test
 pop/125721.mp3,125721,pop,Babe Parade,train
 pop/125722.mp3,125722,pop,Babe Parade,train
 pop/125723.mp3,125723,pop,Babe Parade,train
@@ -2331,26 +2327,26 @@ rock/125777.mp3,125777,rock,Atlantic Thrills,train
 rock/125778.mp3,125778,rock,Atlantic Thrills,train
 rock/125779.mp3,125779,rock,Atlantic Thrills,train
 rock/126047.mp3,126047,rock,Neutral Fixation,train
-pop/126102.mp3,126102,pop,No Lala,train
-pop/126103.mp3,126103,pop,No Lala,train
-pop/126104.mp3,126104,pop,No Lala,train
-pop/126105.mp3,126105,pop,No Lala,train
+pop/126102.mp3,126102,pop,No Lala,test
+pop/126103.mp3,126103,pop,No Lala,test
+pop/126104.mp3,126104,pop,No Lala,test
+pop/126105.mp3,126105,pop,No Lala,test
 rock/126294.mp3,126294,rock,Andy G. Cohen,train
 rock/126295.mp3,126295,rock,Andy G. Cohen,train
 rock/126297.mp3,126297,rock,Andy G. Cohen,train
 rock/126300.mp3,126300,rock,Andy G. Cohen,train
-pop/126354.mp3,126354,pop,Boonesboro,train
-pop/126357.mp3,126357,pop,Boonesboro,train
-pop/126362.mp3,126362,pop,Boonesboro,train
-pop/126398.mp3,126398,pop,Shy Kids,train
-pop/126400.mp3,126400,pop,Shy Kids,train
-pop/126401.mp3,126401,pop,Shy Kids,train
-pop/126402.mp3,126402,pop,Shy Kids,train
-pop/126403.mp3,126403,pop,Shy Kids,train
-pop/126404.mp3,126404,pop,Shy Kids,train
-pop/126405.mp3,126405,pop,Shy Kids,train
-pop/126406.mp3,126406,pop,Shy Kids,train
-pop/126407.mp3,126407,pop,Shy Kids,train
+pop/126354.mp3,126354,pop,Boonesboro,test
+pop/126357.mp3,126357,pop,Boonesboro,test
+pop/126362.mp3,126362,pop,Boonesboro,test
+pop/126398.mp3,126398,pop,Shy Kids,val
+pop/126400.mp3,126400,pop,Shy Kids,val
+pop/126401.mp3,126401,pop,Shy Kids,val
+pop/126402.mp3,126402,pop,Shy Kids,val
+pop/126403.mp3,126403,pop,Shy Kids,val
+pop/126404.mp3,126404,pop,Shy Kids,val
+pop/126405.mp3,126405,pop,Shy Kids,val
+pop/126406.mp3,126406,pop,Shy Kids,val
+pop/126407.mp3,126407,pop,Shy Kids,val
 pop/126425.mp3,126425,pop,Shy and the Fight,val
 pop/126426.mp3,126426,pop,Shy and the Fight,val
 pop/126427.mp3,126427,pop,Shy and the Fight,val
@@ -2381,10 +2377,10 @@ pop/127186.mp3,127186,pop,Wintermitts,train
 pop/127187.mp3,127187,pop,Wintermitts,train
 pop/127188.mp3,127188,pop,Wintermitts,train
 pop/127189.mp3,127189,pop,Wintermitts,train
-pop/127203.mp3,127203,pop,Shwa Losben,test
-pop/127204.mp3,127204,pop,Shwa Losben,test
-pop/127205.mp3,127205,pop,Shwa Losben,test
-pop/127206.mp3,127206,pop,Shwa Losben,test
+pop/127203.mp3,127203,pop,Shwa Losben,train
+pop/127204.mp3,127204,pop,Shwa Losben,train
+pop/127205.mp3,127205,pop,Shwa Losben,train
+pop/127206.mp3,127206,pop,Shwa Losben,train
 pop/127268.mp3,127268,pop,Hissing Fauna,train
 pop/127269.mp3,127269,pop,Hissing Fauna,train
 pop/127271.mp3,127271,pop,Hissing Fauna,train
@@ -2414,11 +2410,11 @@ pop/127301.mp3,127301,pop,"Oh Yeah, the Future",train
 pop/127302.mp3,127302,pop,"Oh Yeah, the Future",train
 pop/127303.mp3,127303,pop,"Oh Yeah, the Future",train
 rock/127330.mp3,127330,rock,Sunshine and the Rain,train
-rock/127339.mp3,127339,rock,Andrew Howes,train
+rock/127339.mp3,127339,rock,Andrew Howes,test
 rock/127559.mp3,127559,rock,Droopies,train
-pop/127620.mp3,127620,pop,Music for Rabbits,val
-pop/127623.mp3,127623,pop,Music for Rabbits,val
-rock/127720.mp3,127720,rock,Mellow Harsher,test
+pop/127620.mp3,127620,pop,Music for Rabbits,test
+pop/127623.mp3,127623,pop,Music for Rabbits,test
+rock/127720.mp3,127720,rock,Mellow Harsher,train
 pop/127908.mp3,127908,pop,Gingerlys,train
 pop/127909.mp3,127909,pop,Gingerlys,train
 pop/127910.mp3,127910,pop,Gingerlys,train
@@ -2428,11 +2424,11 @@ pop/127913.mp3,127913,pop,Gingerlys,train
 pop/127914.mp3,127914,pop,Gingerlys,train
 pop/127915.mp3,127915,pop,Gingerlys,train
 hiphop/128441.mp3,128441,hiphop,The Impossebulls,train
-hiphop/128443.mp3,128443,hiphop,Mitchmatic,val
-rock/128448.mp3,128448,rock,Lorenzo's Music,val
+hiphop/128443.mp3,128443,hiphop,Mitchmatic,train
+rock/128448.mp3,128448,rock,Lorenzo's Music,test
 pop/128476.mp3,128476,pop,cellardoor,test
-pop/128477.mp3,128477,pop,Emerald Park,train
-pop/128482.mp3,128482,pop,Solar Estates,val
+pop/128477.mp3,128477,pop,Emerald Park,val
+pop/128482.mp3,128482,pop,Solar Estates,train
 pop/128484.mp3,128484,pop,Terrible Terrible,train
 hiphop/128494.mp3,128494,hiphop,Ant The Symbol,train
 rock/128504.mp3,128504,rock,Zebra,train
@@ -2443,15 +2439,15 @@ rock/128709.mp3,128709,rock,The Crypts!,val
 rock/128710.mp3,128710,rock,The Crypts!,val
 rock/128711.mp3,128711,rock,The Crypts!,val
 hiphop/128927.mp3,128927,hiphop,Ant The Symbol,train
-rock/129046.mp3,129046,rock,One Watt Of Love,val
-pop/129048.mp3,129048,pop,Total Unicorn,val
-pop/129049.mp3,129049,pop,Total Unicorn,val
-pop/129051.mp3,129051,pop,Total Unicorn,val
-pop/129052.mp3,129052,pop,Total Unicorn,val
-pop/129053.mp3,129053,pop,Total Unicorn,val
-pop/129054.mp3,129054,pop,Total Unicorn,val
-pop/129055.mp3,129055,pop,Total Unicorn,val
-pop/129056.mp3,129056,pop,Total Unicorn,val
+rock/129046.mp3,129046,rock,One Watt Of Love,train
+pop/129048.mp3,129048,pop,Total Unicorn,train
+pop/129049.mp3,129049,pop,Total Unicorn,train
+pop/129051.mp3,129051,pop,Total Unicorn,train
+pop/129052.mp3,129052,pop,Total Unicorn,train
+pop/129053.mp3,129053,pop,Total Unicorn,train
+pop/129054.mp3,129054,pop,Total Unicorn,train
+pop/129055.mp3,129055,pop,Total Unicorn,train
+pop/129056.mp3,129056,pop,Total Unicorn,train
 rock/129088.mp3,129088,rock,The Vivisectors,train
 rock/129089.mp3,129089,rock,The Vivisectors,train
 rock/129090.mp3,129090,rock,The Vivisectors,train
@@ -2468,34 +2464,34 @@ pop/129362.mp3,129362,pop,Lonely Kid Quentin Ensemble,train
 pop/129372.mp3,129372,pop,Lonely Kid Quentin Ensemble,train
 pop/129374.mp3,129374,pop,Lonely Kid Quentin Ensemble,train
 pop/129375.mp3,129375,pop,Lonely Kid Quentin Ensemble,train
-pop/129391.mp3,129391,pop,A la Mode,train
-pop/129392.mp3,129392,pop,A la Mode,train
-pop/129393.mp3,129393,pop,A la Mode,train
+pop/129391.mp3,129391,pop,A la Mode,val
+pop/129392.mp3,129392,pop,A la Mode,val
+pop/129393.mp3,129393,pop,A la Mode,val
 rock/129399.mp3,129399,rock,Andy G. Cohen,train
 hiphop/129674.mp3,129674,hiphop,Ant The Symbol,train
 hiphop/129675.mp3,129675,hiphop,Ant The Symbol,train
-hiphop/129806.mp3,129806,hiphop,Captive Portal,val
-hiphop/129807.mp3,129807,hiphop,Captive Portal,val
-hiphop/129808.mp3,129808,hiphop,Captive Portal,val
-hiphop/129904.mp3,129904,hiphop,Dollar Boyz,train
-hiphop/129910.mp3,129910,hiphop,Dollar Boyz,train
-hiphop/129914.mp3,129914,hiphop,Dollar Boyz,train
-hiphop/129915.mp3,129915,hiphop,Dollar Boyz,train
-hiphop/129918.mp3,129918,hiphop,Dollar Boyz,train
-hiphop/129919.mp3,129919,hiphop,Dollar Boyz,train
-hiphop/129920.mp3,129920,hiphop,Dollar Boyz,train
-rock/129962.mp3,129962,rock,Pipe Choir,val
-rock/129968.mp3,129968,rock,Pipe Choir,val
-rock/129969.mp3,129969,rock,Pipe Choir,val
-rock/129970.mp3,129970,rock,Pipe Choir,val
-rock/129972.mp3,129972,rock,Pipe Choir,val
-rock/129973.mp3,129973,rock,Pipe Choir,val
-rock/129997.mp3,129997,rock,springtide,train
+hiphop/129806.mp3,129806,hiphop,Captive Portal,train
+hiphop/129807.mp3,129807,hiphop,Captive Portal,train
+hiphop/129808.mp3,129808,hiphop,Captive Portal,train
+hiphop/129904.mp3,129904,hiphop,Dollar Boyz,val
+hiphop/129910.mp3,129910,hiphop,Dollar Boyz,val
+hiphop/129914.mp3,129914,hiphop,Dollar Boyz,val
+hiphop/129915.mp3,129915,hiphop,Dollar Boyz,val
+hiphop/129918.mp3,129918,hiphop,Dollar Boyz,val
+hiphop/129919.mp3,129919,hiphop,Dollar Boyz,val
+hiphop/129920.mp3,129920,hiphop,Dollar Boyz,val
+rock/129962.mp3,129962,rock,Pipe Choir,test
+rock/129968.mp3,129968,rock,Pipe Choir,test
+rock/129969.mp3,129969,rock,Pipe Choir,test
+rock/129970.mp3,129970,rock,Pipe Choir,test
+rock/129972.mp3,129972,rock,Pipe Choir,test
+rock/129973.mp3,129973,rock,Pipe Choir,test
+rock/129997.mp3,129997,rock,springtide,test
 rock/130016.mp3,130016,rock,Camden,train
 rock/130084.mp3,130084,rock,Terry & Louie,train
-hiphop/130168.mp3,130168,hiphop,Cheese N Pot-C,train
-hiphop/130170.mp3,130170,hiphop,Cheese N Pot-C,train
-hiphop/130218.mp3,130218,hiphop,OpVious,train
+hiphop/130168.mp3,130168,hiphop,Cheese N Pot-C,val
+hiphop/130170.mp3,130170,hiphop,Cheese N Pot-C,val
+hiphop/130218.mp3,130218,hiphop,OpVious,val
 pop/130265.mp3,130265,pop,Rockit Maxx,train
 pop/130367.mp3,130367,pop,TransFX,train
 pop/130368.mp3,130368,pop,TransFX,train
@@ -2503,10 +2499,10 @@ pop/130369.mp3,130369,pop,TransFX,train
 pop/130370.mp3,130370,pop,TransFX,train
 pop/130371.mp3,130371,pop,TransFX,train
 pop/130372.mp3,130372,pop,TransFX,train
-hiphop/130440.mp3,130440,hiphop,Pot-C,train
-hiphop/130454.mp3,130454,hiphop,Pot-C,train
-hiphop/130456.mp3,130456,hiphop,Pot-C,train
-hiphop/130650.mp3,130650,hiphop,Cheese N Pot-C,train
+hiphop/130440.mp3,130440,hiphop,Pot-C,val
+hiphop/130454.mp3,130454,hiphop,Pot-C,val
+hiphop/130456.mp3,130456,hiphop,Pot-C,val
+hiphop/130650.mp3,130650,hiphop,Cheese N Pot-C,val
 rock/130682.mp3,130682,rock,The Zombie Dandies,test
 rock/130683.mp3,130683,rock,The Zombie Dandies,test
 rock/130689.mp3,130689,rock,Cryosyncopy,train
@@ -2514,32 +2510,32 @@ rock/130691.mp3,130691,rock,Cryosyncopy,train
 rock/130692.mp3,130692,rock,Cryosyncopy,train
 rock/130693.mp3,130693,rock,Cryosyncopy,train
 hiphop/130702.mp3,130702,hiphop,G8,train
-hiphop/130709.mp3,130709,hiphop,Jimmy & The Threats,train
-hiphop/130710.mp3,130710,hiphop,Jimmy & The Threats,train
-hiphop/130711.mp3,130711,hiphop,Jimmy & The Threats,train
-hiphop/131016.mp3,131016,hiphop,Pot-C,train
-hiphop/131019.mp3,131019,hiphop,Pot-C,train
-hiphop/131020.mp3,131020,hiphop,Pot-C,train
-hiphop/131021.mp3,131021,hiphop,Pot-C,train
+hiphop/130709.mp3,130709,hiphop,Jimmy & The Threats,test
+hiphop/130710.mp3,130710,hiphop,Jimmy & The Threats,test
+hiphop/130711.mp3,130711,hiphop,Jimmy & The Threats,test
+hiphop/131016.mp3,131016,hiphop,Pot-C,val
+hiphop/131019.mp3,131019,hiphop,Pot-C,val
+hiphop/131020.mp3,131020,hiphop,Pot-C,val
+hiphop/131021.mp3,131021,hiphop,Pot-C,val
 rock/131166.mp3,131166,rock,The Crypts!,val
-rock/131292.mp3,131292,rock,springtide,train
-hiphop/131422.mp3,131422,hiphop,Cheese N Pot-C,train
-hiphop/131425.mp3,131425,hiphop,Cheese N Pot-C,train
-hiphop/131426.mp3,131426,hiphop,Cheese N Pot-C,train
-pop/131436.mp3,131436,pop,Mom Jeans,train
-pop/131439.mp3,131439,pop,Mom Jeans,train
-pop/131444.mp3,131444,pop,Mom Jeans,train
-pop/131446.mp3,131446,pop,Mom Jeans,train
-pop/131448.mp3,131448,pop,Mom Jeans,train
-pop/131449.mp3,131449,pop,Mom Jeans,train
-pop/131451.mp3,131451,pop,Mom Jeans,train
-pop/131452.mp3,131452,pop,Mom Jeans,train
-pop/131453.mp3,131453,pop,Mom Jeans,train
-pop/131454.mp3,131454,pop,Mom Jeans,train
-rock/131536.mp3,131536,rock,Cheap Talk,test
-rock/131552.mp3,131552,rock,Your Marginally Talented Photographer Girlfriend,train
-rock/131553.mp3,131553,rock,Your Marginally Talented Photographer Girlfriend,train
-rock/131554.mp3,131554,rock,Your Marginally Talented Photographer Girlfriend,train
+rock/131292.mp3,131292,rock,springtide,test
+hiphop/131422.mp3,131422,hiphop,Cheese N Pot-C,val
+hiphop/131425.mp3,131425,hiphop,Cheese N Pot-C,val
+hiphop/131426.mp3,131426,hiphop,Cheese N Pot-C,val
+pop/131436.mp3,131436,pop,Mom Jeans,test
+pop/131439.mp3,131439,pop,Mom Jeans,test
+pop/131444.mp3,131444,pop,Mom Jeans,test
+pop/131446.mp3,131446,pop,Mom Jeans,test
+pop/131448.mp3,131448,pop,Mom Jeans,test
+pop/131449.mp3,131449,pop,Mom Jeans,test
+pop/131451.mp3,131451,pop,Mom Jeans,test
+pop/131452.mp3,131452,pop,Mom Jeans,test
+pop/131453.mp3,131453,pop,Mom Jeans,test
+pop/131454.mp3,131454,pop,Mom Jeans,test
+rock/131536.mp3,131536,rock,Cheap Talk,val
+rock/131552.mp3,131552,rock,Your Marginally Talented Photographer Girlfriend,val
+rock/131553.mp3,131553,rock,Your Marginally Talented Photographer Girlfriend,val
+rock/131554.mp3,131554,rock,Your Marginally Talented Photographer Girlfriend,val
 rock/131656.mp3,131656,rock,The Flamin' Groovies,train
 rock/131657.mp3,131657,rock,The Flamin' Groovies,train
 rock/131658.mp3,131658,rock,The Flamin' Groovies,train
@@ -2552,10 +2548,10 @@ pop/131773.mp3,131773,pop,Microscopes,train
 pop/131774.mp3,131774,pop,Microscopes,train
 rock/131978.mp3,131978,rock,Nafta,train
 rock/131979.mp3,131979,rock,Nafta,train
-hiphop/132117.mp3,132117,hiphop,Timezone LaFontaine,train
+hiphop/132117.mp3,132117,hiphop,Timezone LaFontaine,val
 hiphop/132118.mp3,132118,hiphop,Humble,train
 pop/132122.mp3,132122,pop,Starcardigan,train
-rock/132171.mp3,132171,rock,Ulises Lima,test
+rock/132171.mp3,132171,rock,Ulises Lima,train
 pop/132778.mp3,132778,pop,Gardenella,train
 pop/132779.mp3,132779,pop,Gardenella,train
 pop/132781.mp3,132781,pop,Gardenella,train
@@ -2570,7 +2566,7 @@ pop/132792.mp3,132792,pop,Gardenella,train
 pop/132793.mp3,132793,pop,Gardenella,train
 pop/132794.mp3,132794,pop,Gardenella,train
 pop/132795.mp3,132795,pop,Gardenella,train
-rock/132914.mp3,132914,rock,Release The Long Ships,train
+rock/132914.mp3,132914,rock,Release The Long Ships,test
 hiphop/132954.mp3,132954,hiphop,Cockmasta Flex,train
 hiphop/132961.mp3,132961,hiphop,Cockmasta Flex,train
 hiphop/132962.mp3,132962,hiphop,Cockmasta Flex,train
@@ -2582,8 +2578,8 @@ rock/133273.mp3,133273,rock,Movie Theater,train
 rock/133274.mp3,133274,rock,Movie Theater,train
 rock/133275.mp3,133275,rock,Movie Theater,train
 rock/133276.mp3,133276,rock,Movie Theater,train
-rock/133479.mp3,133479,rock,Fanny Kaplan,train
-rock/133632.mp3,133632,rock,EZTV,test
+rock/133479.mp3,133479,rock,Fanny Kaplan,val
+rock/133632.mp3,133632,rock,EZTV,train
 rock/133729.mp3,133729,rock,the silence industry,train
 rock/133731.mp3,133731,rock,the silence industry,train
 rock/133772.mp3,133772,rock,Hearse Pileup,train
@@ -2594,22 +2590,22 @@ pop/134385.mp3,134385,pop,Scott Holmes,train
 pop/134388.mp3,134388,pop,Scott Holmes,train
 pop/134389.mp3,134389,pop,Scott Holmes,train
 pop/134486.mp3,134486,pop,Squire Tuck,train
-hiphop/134509.mp3,134509,hiphop,Donnie Ozone,train
-hiphop/134510.mp3,134510,hiphop,Donnie Ozone,train
+hiphop/134509.mp3,134509,hiphop,Donnie Ozone,test
+hiphop/134510.mp3,134510,hiphop,Donnie Ozone,test
 rock/134594.mp3,134594,rock,Purling Hiss (Solo),train
-hiphop/134610.mp3,134610,hiphop,Donnie Ozone,train
+hiphop/134610.mp3,134610,hiphop,Donnie Ozone,test
 hiphop/134823.mp3,134823,hiphop,C-Doc,val
 hiphop/134824.mp3,134824,hiphop,C-Doc,val
 hiphop/134825.mp3,134825,hiphop,Tha Silent Partner,train
 hiphop/134826.mp3,134826,hiphop,Tha Silent Partner,train
 hiphop/134827.mp3,134827,hiphop,Tha Silent Partner,train
-pop/135336.mp3,135336,pop,Caleb Lemond,test
-pop/135337.mp3,135337,pop,Caleb Lemond,test
-pop/135338.mp3,135338,pop,Caleb Lemond,test
-pop/135339.mp3,135339,pop,Caleb Lemond,test
-pop/135340.mp3,135340,pop,Caleb Lemond,test
-pop/135341.mp3,135341,pop,Caleb Lemond,test
-pop/135342.mp3,135342,pop,Caleb Lemond,test
+pop/135336.mp3,135336,pop,Caleb Lemond,train
+pop/135337.mp3,135337,pop,Caleb Lemond,train
+pop/135338.mp3,135338,pop,Caleb Lemond,train
+pop/135339.mp3,135339,pop,Caleb Lemond,train
+pop/135340.mp3,135340,pop,Caleb Lemond,train
+pop/135341.mp3,135341,pop,Caleb Lemond,train
+pop/135342.mp3,135342,pop,Caleb Lemond,train
 rock/135363.mp3,135363,rock,Lamprey,train
 rock/135364.mp3,135364,rock,Lamprey,train
 rock/135365.mp3,135365,rock,Lamprey,train
@@ -2622,8 +2618,8 @@ rock/135373.mp3,135373,rock,Lamprey,train
 rock/135374.mp3,135374,rock,Lamprey,train
 rock/135375.mp3,135375,rock,Lamprey,train
 rock/136054.mp3,136054,rock,Sinapsi,train
-rock/136091.mp3,136091,rock,Tacocat,train
-rock/136094.mp3,136094,rock,Tacocat,train
+rock/136091.mp3,136091,rock,Tacocat,val
+rock/136094.mp3,136094,rock,Tacocat,val
 rock/136275.mp3,136275,rock,Holmes,train
 rock/136404.mp3,136404,rock,Castles in the Sky,train
 hiphop/136449.mp3,136449,hiphop,McKinley Dixon,train
@@ -2632,15 +2628,15 @@ hiphop/136466.mp3,136466,hiphop,C-Doc,val
 hiphop/136467.mp3,136467,hiphop,C-Doc,val
 hiphop/136468.mp3,136468,hiphop,C-Doc,val
 hiphop/136469.mp3,136469,hiphop,C-Doc,val
-rock/136705.mp3,136705,rock,Tojamura 7,train
-rock/136706.mp3,136706,rock,Tojamura 7,train
-rock/136707.mp3,136707,rock,Tojamura 7,train
-rock/136708.mp3,136708,rock,Tojamura 7,train
-rock/136709.mp3,136709,rock,Tojamura 7,train
-rock/137211.mp3,137211,rock,Punk Rock Opera,train
-rock/137212.mp3,137212,rock,Punk Rock Opera,train
-rock/137213.mp3,137213,rock,Punk Rock Opera,train
-rock/137214.mp3,137214,rock,Punk Rock Opera,train
+rock/136705.mp3,136705,rock,Tojamura 7,val
+rock/136706.mp3,136706,rock,Tojamura 7,val
+rock/136707.mp3,136707,rock,Tojamura 7,val
+rock/136708.mp3,136708,rock,Tojamura 7,val
+rock/136709.mp3,136709,rock,Tojamura 7,val
+rock/137211.mp3,137211,rock,Punk Rock Opera,test
+rock/137212.mp3,137212,rock,Punk Rock Opera,test
+rock/137213.mp3,137213,rock,Punk Rock Opera,test
+rock/137214.mp3,137214,rock,Punk Rock Opera,test
 rock/137356.mp3,137356,rock,Urban Predator,train
 rock/137417.mp3,137417,rock,Monkey Mind,train
 rock/137418.mp3,137418,rock,Monkey Mind,train
@@ -2650,13 +2646,13 @@ rock/137424.mp3,137424,rock,Monkey Mind,train
 rock/137425.mp3,137425,rock,Monkey Mind,train
 rock/137426.mp3,137426,rock,Monkey Mind,train
 rock/137567.mp3,137567,rock,Nattbussen,train
-rock/137593.mp3,137593,rock,Dyslexic Fudgicle,train
+rock/137593.mp3,137593,rock,Dyslexic Fudgicle,test
 rock/137605.mp3,137605,rock,Sunshine and the Rain,train
-rock/137624.mp3,137624,rock,The Sun Through A Telescope,train
-rock/137627.mp3,137627,rock,The Sun Through A Telescope,train
-rock/137630.mp3,137630,rock,The Sun Through A Telescope,train
-rock/137631.mp3,137631,rock,The Sun Through A Telescope,train
-rock/137632.mp3,137632,rock,The Sun Through A Telescope,train
+rock/137624.mp3,137624,rock,The Sun Through A Telescope,test
+rock/137627.mp3,137627,rock,The Sun Through A Telescope,test
+rock/137630.mp3,137630,rock,The Sun Through A Telescope,test
+rock/137631.mp3,137631,rock,The Sun Through A Telescope,test
+rock/137632.mp3,137632,rock,The Sun Through A Telescope,test
 rock/137715.mp3,137715,rock,The Vivisectors,train
 rock/137716.mp3,137716,rock,The Vivisectors,train
 rock/137717.mp3,137717,rock,The Vivisectors,train
@@ -2674,14 +2670,14 @@ hiphop/137898.mp3,137898,hiphop,C-Doc,val
 hiphop/137899.mp3,137899,hiphop,C-Doc,val
 hiphop/137900.mp3,137900,hiphop,C-Doc,val
 hiphop/137901.mp3,137901,hiphop,C-Doc,val
-rock/137935.mp3,137935,rock,Chafouin,val
+rock/137935.mp3,137935,rock,Chafouin,test
 rock/137998.mp3,137998,rock,The Great Cold,train
 rock/138010.mp3,138010,rock,Jardin de la Croix,train
-pop/138038.mp3,138038,pop,Massage,val
-pop/138039.mp3,138039,pop,Massage,val
-pop/138040.mp3,138040,pop,Massage,val
-pop/138041.mp3,138041,pop,Massage,val
-rock/138053.mp3,138053,rock,Taulard,train
+pop/138038.mp3,138038,pop,Massage,train
+pop/138039.mp3,138039,pop,Massage,train
+pop/138040.mp3,138040,pop,Massage,train
+pop/138041.mp3,138041,pop,Massage,train
+rock/138053.mp3,138053,rock,Taulard,test
 rock/138060.mp3,138060,rock,Every Now and Every Then,val
 rock/138061.mp3,138061,rock,Every Now and Every Then,val
 pop/138062.mp3,138062,pop,Black Flamingo,train
@@ -2703,15 +2699,15 @@ hiphop/138215.mp3,138215,hiphop,C-Doc,val
 hiphop/138216.mp3,138216,hiphop,C-Doc,val
 hiphop/138217.mp3,138217,hiphop,C-Doc,val
 hiphop/138218.mp3,138218,hiphop,C-Doc,val
-rock/138282.mp3,138282,rock,Death By Unga Bunga,test
-rock/138306.mp3,138306,rock,Wahyas,test
-rock/138311.mp3,138311,rock,Big White,train
-rock/138317.mp3,138317,rock,Big White,train
-rock/138318.mp3,138318,rock,Big White,train
-rock/138319.mp3,138319,rock,Big White,train
-rock/138320.mp3,138320,rock,Big White,train
-rock/138351.mp3,138351,rock,Angstbreaker,train
-rock/138355.mp3,138355,rock,Cervo,train
+rock/138282.mp3,138282,rock,Death By Unga Bunga,train
+rock/138306.mp3,138306,rock,Wahyas,train
+rock/138311.mp3,138311,rock,Big White,val
+rock/138317.mp3,138317,rock,Big White,val
+rock/138318.mp3,138318,rock,Big White,val
+rock/138319.mp3,138319,rock,Big White,val
+rock/138320.mp3,138320,rock,Big White,val
+rock/138351.mp3,138351,rock,Angstbreaker,val
+rock/138355.mp3,138355,rock,Cervo,val
 pop/139043.mp3,139043,pop,Rockit Maxx,train
 rock/139117.mp3,139117,rock,Shana Falana,train
 rock/139123.mp3,139123,rock,Shana Falana,train
@@ -2719,7 +2715,7 @@ rock/139461.mp3,139461,rock,Dlina Volny,train
 rock/139769.mp3,139769,rock,Otaké,train
 rock/139770.mp3,139770,rock,Otaké,train
 rock/140043.mp3,140043,rock,The Blessed Cassettes,train
-rock/140421.mp3,140421,rock,Rom-Comm,test
+rock/140421.mp3,140421,rock,Rom-Comm,train
 rock/140576.mp3,140576,rock,Ed Schrader's Music Beat,train
 hiphop/140609.mp3,140609,hiphop,The Impossebulls,train
 hiphop/140620.mp3,140620,hiphop,The Impossebulls,train
@@ -2731,86 +2727,86 @@ hiphop/141164.mp3,141164,hiphop,godmanwho,train
 hiphop/141166.mp3,141166,hiphop,godmanwho,train
 hiphop/141167.mp3,141167,hiphop,godmanwho,train
 hiphop/141168.mp3,141168,hiphop,godmanwho,train
-rock/141173.mp3,141173,rock,Corazones service,val
+rock/141173.mp3,141173,rock,Corazones service,train
 pop/141179.mp3,141179,pop,Simple CUT,train
 pop/141180.mp3,141180,pop,Simple CUT,train
 pop/141181.mp3,141181,pop,Simple CUT,train
 pop/141182.mp3,141182,pop,Simple CUT,train
-hiphop/141304.mp3,141304,hiphop,Jules,test
+hiphop/141304.mp3,141304,hiphop,Jules,val
 hiphop/141375.mp3,141375,hiphop,K.I.R.K,train
-hiphop/141561.mp3,141561,hiphop,Yshwa,test
-hiphop/141562.mp3,141562,hiphop,Yshwa,test
-hiphop/141564.mp3,141564,hiphop,Yshwa,test
-hiphop/141566.mp3,141566,hiphop,Yshwa,test
-hiphop/141567.mp3,141567,hiphop,Yshwa,test
-hiphop/141568.mp3,141568,hiphop,Yshwa,test
-hiphop/141569.mp3,141569,hiphop,Yshwa,test
+hiphop/141561.mp3,141561,hiphop,Yshwa,train
+hiphop/141562.mp3,141562,hiphop,Yshwa,train
+hiphop/141564.mp3,141564,hiphop,Yshwa,train
+hiphop/141566.mp3,141566,hiphop,Yshwa,train
+hiphop/141567.mp3,141567,hiphop,Yshwa,train
+hiphop/141568.mp3,141568,hiphop,Yshwa,train
+hiphop/141569.mp3,141569,hiphop,Yshwa,train
 hiphop/141735.mp3,141735,hiphop,Kellee Maize,train
-rock/141877.mp3,141877,rock,Nocturnal Mayhem,val
-rock/141878.mp3,141878,rock,Nocturnal Mayhem,val
+rock/141877.mp3,141877,rock,Nocturnal Mayhem,train
+rock/141878.mp3,141878,rock,Nocturnal Mayhem,train
 rock/141894.mp3,141894,rock,Gorevenge,train
 pop/141901.mp3,141901,pop,We Is Shore Dedicated,train
 pop/141902.mp3,141902,pop,We Is Shore Dedicated,train
 pop/141903.mp3,141903,pop,We Is Shore Dedicated,train
-hiphop/142082.mp3,142082,hiphop,SK,test
-hiphop/142083.mp3,142083,hiphop,SK,test
-hiphop/142084.mp3,142084,hiphop,SK,test
-hiphop/142085.mp3,142085,hiphop,SK,test
-hiphop/142086.mp3,142086,hiphop,SK,test
-hiphop/142087.mp3,142087,hiphop,SK,test
-hiphop/142088.mp3,142088,hiphop,SK,test
-hiphop/142089.mp3,142089,hiphop,SK,test
-hiphop/142091.mp3,142091,hiphop,SK,test
-hiphop/142092.mp3,142092,hiphop,SK,test
-hiphop/142093.mp3,142093,hiphop,SK,test
+hiphop/142082.mp3,142082,hiphop,SK,train
+hiphop/142083.mp3,142083,hiphop,SK,train
+hiphop/142084.mp3,142084,hiphop,SK,train
+hiphop/142085.mp3,142085,hiphop,SK,train
+hiphop/142086.mp3,142086,hiphop,SK,train
+hiphop/142087.mp3,142087,hiphop,SK,train
+hiphop/142088.mp3,142088,hiphop,SK,train
+hiphop/142089.mp3,142089,hiphop,SK,train
+hiphop/142091.mp3,142091,hiphop,SK,train
+hiphop/142092.mp3,142092,hiphop,SK,train
+hiphop/142093.mp3,142093,hiphop,SK,train
 rock/142128.mp3,142128,rock,1-800-Band,train
 hiphop/142358.mp3,142358,hiphop,The Impossebulls,train
 hiphop/142359.mp3,142359,hiphop,The Impossebulls,train
 hiphop/142360.mp3,142360,hiphop,The Impossebulls,train
 hiphop/142361.mp3,142361,hiphop,The Impossebulls,train
 hiphop/142362.mp3,142362,hiphop,The Impossebulls,train
-rock/142402.mp3,142402,rock,Sioum,train
-rock/142418.mp3,142418,rock,Tomydeepestago,val
+rock/142402.mp3,142402,rock,Sioum,val
+rock/142418.mp3,142418,rock,Tomydeepestago,train
 rock/142511.mp3,142511,rock,Miët,train
 pop/142549.mp3,142549,pop,Rony Friedman,train
 pop/142550.mp3,142550,pop,Rony Friedman,train
 pop/142551.mp3,142551,pop,Rony Friedman,train
 pop/142552.mp3,142552,pop,Rony Friedman,train
 pop/142553.mp3,142553,pop,Rony Friedman,train
-rock/142563.mp3,142563,rock,Malaïse,train
-hiphop/142666.mp3,142666,hiphop,J1*,train
-hiphop/142668.mp3,142668,hiphop,J1*,train
-hiphop/142669.mp3,142669,hiphop,J1*,train
-hiphop/142670.mp3,142670,hiphop,J1*,train
-hiphop/142671.mp3,142671,hiphop,J1*,train
-hiphop/142672.mp3,142672,hiphop,J1*,train
+rock/142563.mp3,142563,rock,Malaïse,val
+hiphop/142666.mp3,142666,hiphop,J1*,val
+hiphop/142668.mp3,142668,hiphop,J1*,val
+hiphop/142669.mp3,142669,hiphop,J1*,val
+hiphop/142670.mp3,142670,hiphop,J1*,val
+hiphop/142671.mp3,142671,hiphop,J1*,val
+hiphop/142672.mp3,142672,hiphop,J1*,val
 rock/142947.mp3,142947,rock,Mrs. Magician,train
 rock/142948.mp3,142948,rock,Mrs. Magician,train
 rock/142949.mp3,142949,rock,Mrs. Magician,train
 rock/142950.mp3,142950,rock,Mrs. Magician,train
-rock/143095.mp3,143095,rock,Twin Guns,test
-rock/143097.mp3,143097,rock,Twin Guns,test
-rock/143098.mp3,143098,rock,Twin Guns,test
-rock/143099.mp3,143099,rock,Twin Guns,test
-rock/143106.mp3,143106,rock,The Nude Party,val
-rock/143214.mp3,143214,rock,The Invasion,test
-rock/143215.mp3,143215,rock,The Invasion,test
-rock/143216.mp3,143216,rock,The Invasion,test
-rock/143217.mp3,143217,rock,The Invasion,test
-rock/143218.mp3,143218,rock,The Invasion,test
-rock/143219.mp3,143219,rock,The Invasion,test
-rock/143220.mp3,143220,rock,The Invasion,test
-rock/143221.mp3,143221,rock,The Invasion,test
+rock/143095.mp3,143095,rock,Twin Guns,train
+rock/143097.mp3,143097,rock,Twin Guns,train
+rock/143098.mp3,143098,rock,Twin Guns,train
+rock/143099.mp3,143099,rock,Twin Guns,train
+rock/143106.mp3,143106,rock,The Nude Party,train
+rock/143214.mp3,143214,rock,The Invasion,train
+rock/143215.mp3,143215,rock,The Invasion,train
+rock/143216.mp3,143216,rock,The Invasion,train
+rock/143217.mp3,143217,rock,The Invasion,train
+rock/143218.mp3,143218,rock,The Invasion,train
+rock/143219.mp3,143219,rock,The Invasion,train
+rock/143220.mp3,143220,rock,The Invasion,train
+rock/143221.mp3,143221,rock,The Invasion,train
 pop/143237.mp3,143237,pop,We Is Shore Dedicated,train
-hiphop/143290.mp3,143290,hiphop,Jules,test
-rock/143318.mp3,143318,rock,Tri-Tachyon,val
-rock/143319.mp3,143319,rock,Tri-Tachyon,val
-rock/143989.mp3,143989,rock,Hurry Up,test
-rock/143995.mp3,143995,rock,Hurry Up,test
-hiphop/144170.mp3,144170,hiphop,J-K,val
-hiphop/144171.mp3,144171,hiphop,J-K,val
-hiphop/144172.mp3,144172,hiphop,J-K,val
-hiphop/144173.mp3,144173,hiphop,J-K,val
+hiphop/143290.mp3,143290,hiphop,Jules,val
+rock/143318.mp3,143318,rock,Tri-Tachyon,train
+rock/143319.mp3,143319,rock,Tri-Tachyon,train
+rock/143989.mp3,143989,rock,Hurry Up,train
+rock/143995.mp3,143995,rock,Hurry Up,train
+hiphop/144170.mp3,144170,hiphop,J-K,train
+hiphop/144171.mp3,144171,hiphop,J-K,train
+hiphop/144172.mp3,144172,hiphop,J-K,train
+hiphop/144173.mp3,144173,hiphop,J-K,train
 hiphop/144179.mp3,144179,hiphop,Pulso,train
 hiphop/144180.mp3,144180,hiphop,Pulso,train
 hiphop/144181.mp3,144181,hiphop,Pulso,train
@@ -2821,8 +2817,8 @@ hiphop/144214.mp3,144214,hiphop,The Impossebulls,train
 hiphop/144215.mp3,144215,hiphop,The Impossebulls,train
 hiphop/144216.mp3,144216,hiphop,The Impossebulls,train
 pop/144587.mp3,144587,pop,We Is Shore Dedicated,train
-hiphop/144740.mp3,144740,hiphop,Donnie Ozone,train
-hiphop/144741.mp3,144741,hiphop,Donnie Ozone,train
+hiphop/144740.mp3,144740,hiphop,Donnie Ozone,test
+hiphop/144741.mp3,144741,hiphop,Donnie Ozone,test
 pop/144933.mp3,144933,pop,Maxwell Powers,train
 pop/144934.mp3,144934,pop,Maxwell Powers,train
 pop/144935.mp3,144935,pop,Maxwell Powers,train
@@ -2839,14 +2835,14 @@ pop/144945.mp3,144945,pop,Maxwell Powers,train
 pop/144946.mp3,144946,pop,Maxwell Powers,train
 rock/145020.mp3,145020,rock,Little Ozzy & J. E. Frey,train
 rock/145027.mp3,145027,rock,Little Ozzy & J. E. Frey,train
-rock/145067.mp3,145067,rock,TxSxBx,val
-rock/145068.mp3,145068,rock,TxSxBx,val
-rock/145199.mp3,145199,rock,Conduit,train
+rock/145067.mp3,145067,rock,TxSxBx,test
+rock/145068.mp3,145068,rock,TxSxBx,test
+rock/145199.mp3,145199,rock,Conduit,val
 rock/145241.mp3,145241,rock,Vukovar,train
-rock/145257.mp3,145257,rock,Lonely Punk,val
-rock/145258.mp3,145258,rock,Lonely Punk,val
-rock/145259.mp3,145259,rock,Lonely Punk,val
-rock/145260.mp3,145260,rock,Lonely Punk,val
+rock/145257.mp3,145257,rock,Lonely Punk,test
+rock/145258.mp3,145258,rock,Lonely Punk,test
+rock/145259.mp3,145259,rock,Lonely Punk,test
+rock/145260.mp3,145260,rock,Lonely Punk,test
 rock/145606.mp3,145606,rock,North Cape Lights,train
 rock/145607.mp3,145607,rock,The One They Fear,train
 rock/145608.mp3,145608,rock,The One They Fear,train
@@ -2868,37 +2864,37 @@ hiphop/145727.mp3,145727,hiphop,LOWdown,train
 hiphop/145728.mp3,145728,hiphop,LOWdown,train
 hiphop/145729.mp3,145729,hiphop,LOWdown,train
 hiphop/145730.mp3,145730,hiphop,LOWdown,train
-hiphop/145741.mp3,145741,hiphop,Cheese N Pot-C,train
-hiphop/145742.mp3,145742,hiphop,Cheese N Pot-C,train
-hiphop/145743.mp3,145743,hiphop,Cheese N Pot-C,train
-hiphop/145744.mp3,145744,hiphop,Cheese N Pot-C,train
-hiphop/145745.mp3,145745,hiphop,Cheese N Pot-C,train
-hiphop/145746.mp3,145746,hiphop,Cheese N Pot-C,train
+hiphop/145741.mp3,145741,hiphop,Cheese N Pot-C,val
+hiphop/145742.mp3,145742,hiphop,Cheese N Pot-C,val
+hiphop/145743.mp3,145743,hiphop,Cheese N Pot-C,val
+hiphop/145744.mp3,145744,hiphop,Cheese N Pot-C,val
+hiphop/145745.mp3,145745,hiphop,Cheese N Pot-C,val
+hiphop/145746.mp3,145746,hiphop,Cheese N Pot-C,val
 hiphop/145747.mp3,145747,hiphop,The Impossebulls,train
 hiphop/145748.mp3,145748,hiphop,The Impossebulls,train
 hiphop/145749.mp3,145749,hiphop,The Impossebulls,train
 hiphop/145750.mp3,145750,hiphop,The Impossebulls,train
 hiphop/145751.mp3,145751,hiphop,The Impossebulls,train
-rock/145780.mp3,145780,rock,The Jeanies,test
-rock/145783.mp3,145783,rock,The Jeanies,test
-hiphop/146147.mp3,146147,hiphop,A-Grav Lab,val
-hiphop/146148.mp3,146148,hiphop,A-Grav Lab,val
-hiphop/146149.mp3,146149,hiphop,A-Grav Lab,val
-hiphop/146150.mp3,146150,hiphop,A-Grav Lab,val
-hiphop/146151.mp3,146151,hiphop,A-Grav Lab,val
-hiphop/146152.mp3,146152,hiphop,A-Grav Lab,val
-hiphop/146153.mp3,146153,hiphop,A-Grav Lab,val
-rock/146478.mp3,146478,rock,Norwegian Blue Records,val
-rock/146481.mp3,146481,rock,Norwegian Blue Records,val
-rock/146482.mp3,146482,rock,Norwegian Blue Records,val
-rock/146483.mp3,146483,rock,Norwegian Blue Records,val
+rock/145780.mp3,145780,rock,The Jeanies,train
+rock/145783.mp3,145783,rock,The Jeanies,train
+hiphop/146147.mp3,146147,hiphop,A-Grav Lab,train
+hiphop/146148.mp3,146148,hiphop,A-Grav Lab,train
+hiphop/146149.mp3,146149,hiphop,A-Grav Lab,train
+hiphop/146150.mp3,146150,hiphop,A-Grav Lab,train
+hiphop/146151.mp3,146151,hiphop,A-Grav Lab,train
+hiphop/146152.mp3,146152,hiphop,A-Grav Lab,train
+hiphop/146153.mp3,146153,hiphop,A-Grav Lab,train
+rock/146478.mp3,146478,rock,Norwegian Blue Records,train
+rock/146481.mp3,146481,rock,Norwegian Blue Records,train
+rock/146482.mp3,146482,rock,Norwegian Blue Records,train
+rock/146483.mp3,146483,rock,Norwegian Blue Records,train
 hiphop/146681.mp3,146681,hiphop,Tha Silent Partner,train
 hiphop/146683.mp3,146683,hiphop,Tha Silent Partner,train
 hiphop/146685.mp3,146685,hiphop,Tha Silent Partner,train
 hiphop/146687.mp3,146687,hiphop,Regenerated Headpiece,train
 hiphop/146689.mp3,146689,hiphop,Regenerated Headpiece,train
 hiphop/146713.mp3,146713,hiphop,Regenerated Headpiece,train
-hiphop/146716.mp3,146716,hiphop,ILLUS & ICBM,test
+hiphop/146716.mp3,146716,hiphop,ILLUS & ICBM,train
 hiphop/146724.mp3,146724,hiphop,Regenerated Headpiece,train
 hiphop/146725.mp3,146725,hiphop,Regenerated Headpiece,train
 hiphop/146726.mp3,146726,hiphop,Regenerated Headpiece,train
@@ -2908,7 +2904,7 @@ hiphop/147021.mp3,147021,hiphop,The Impossebulls,train
 hiphop/147022.mp3,147022,hiphop,The Impossebulls,train
 hiphop/147023.mp3,147023,hiphop,The Impossebulls,train
 hiphop/147024.mp3,147024,hiphop,The Impossebulls,train
-hiphop/147261.mp3,147261,hiphop,Lozo Musico,test
+hiphop/147261.mp3,147261,hiphop,Lozo Musico,train
 hiphop/147265.mp3,147265,hiphop,K.I.R.K,train
 hiphop/147267.mp3,147267,hiphop,K.I.R.K,train
 hiphop/147268.mp3,147268,hiphop,K.I.R.K,train
@@ -2917,30 +2913,30 @@ rock/147409.mp3,147409,rock,The Zombie Dandies,test
 rock/147412.mp3,147412,rock,The Zombie Dandies,test
 rock/147413.mp3,147413,rock,The Zombie Dandies,test
 hiphop/147886.mp3,147886,hiphop,Deadly Combo,train
-rock/147956.mp3,147956,rock,Portrayal,test
+rock/147956.mp3,147956,rock,Portrayal,train
 hiphop/148028.mp3,148028,hiphop,BoyHoodBuchi,train
 hiphop/148031.mp3,148031,hiphop,BoyHoodBuchi,train
 hiphop/148032.mp3,148032,hiphop,BoyHoodBuchi,train
-rock/148246.mp3,148246,rock,Silver Apples,test
+rock/148246.mp3,148246,rock,Silver Apples,val
 pop/148285.mp3,148285,pop,LoveyDove,train
 pop/148286.mp3,148286,pop,LoveyDove,train
 pop/148287.mp3,148287,pop,LoveyDove,train
 pop/148288.mp3,148288,pop,LoveyDove,train
 pop/148289.mp3,148289,pop,LoveyDove,train
 pop/148290.mp3,148290,pop,LoveyDove,train
-pop/148510.mp3,148510,pop,Carroll,test
-pop/148513.mp3,148513,pop,Carroll,test
-pop/148514.mp3,148514,pop,Carroll,test
-pop/148516.mp3,148516,pop,Carroll,test
-pop/148517.mp3,148517,pop,Carroll,test
-pop/148518.mp3,148518,pop,Carroll,test
-pop/148519.mp3,148519,pop,Carroll,test
+pop/148510.mp3,148510,pop,Carroll,train
+pop/148513.mp3,148513,pop,Carroll,train
+pop/148514.mp3,148514,pop,Carroll,train
+pop/148516.mp3,148516,pop,Carroll,train
+pop/148517.mp3,148517,pop,Carroll,train
+pop/148518.mp3,148518,pop,Carroll,train
+pop/148519.mp3,148519,pop,Carroll,train
 rock/148536.mp3,148536,rock,E A Terra Nunca Me Pareceu Tão Distante,train
 rock/148537.mp3,148537,rock,E A Terra Nunca Me Pareceu Tão Distante,train
-pop/148584.mp3,148584,pop,Le Manque,train
-pop/148585.mp3,148585,pop,Le Manque,train
-pop/148586.mp3,148586,pop,Le Manque,train
-pop/148587.mp3,148587,pop,Le Manque,train
+pop/148584.mp3,148584,pop,Le Manque,val
+pop/148585.mp3,148585,pop,Le Manque,val
+pop/148586.mp3,148586,pop,Le Manque,val
+pop/148587.mp3,148587,pop,Le Manque,val
 pop/148606.mp3,148606,pop,Red Crickets,train
 pop/148607.mp3,148607,pop,Red Crickets,train
 pop/148608.mp3,148608,pop,Red Crickets,train
@@ -2949,53 +2945,53 @@ pop/148610.mp3,148610,pop,Red Crickets,train
 pop/148611.mp3,148611,pop,Red Crickets,train
 pop/148612.mp3,148612,pop,Red Crickets,train
 pop/148613.mp3,148613,pop,Red Crickets,train
-pop/149075.mp3,149075,pop,Sam Coomes,val
-pop/149078.mp3,149078,pop,Sam Coomes,val
-pop/149082.mp3,149082,pop,Sam Coomes,val
-pop/149083.mp3,149083,pop,Sam Coomes,val
-pop/149099.mp3,149099,pop,Coco Morier,train
-pop/149100.mp3,149100,pop,Coco Morier,train
-pop/149101.mp3,149101,pop,Coco Morier,train
-pop/149102.mp3,149102,pop,Coco Morier,train
-pop/149103.mp3,149103,pop,Coco Morier,train
-hiphop/149118.mp3,149118,hiphop,K. Sparks,train
-hiphop/149124.mp3,149124,hiphop,K. Sparks,train
-hiphop/149138.mp3,149138,hiphop,K. Sparks,train
+pop/149075.mp3,149075,pop,Sam Coomes,train
+pop/149078.mp3,149078,pop,Sam Coomes,train
+pop/149082.mp3,149082,pop,Sam Coomes,train
+pop/149083.mp3,149083,pop,Sam Coomes,train
+pop/149099.mp3,149099,pop,Coco Morier,val
+pop/149100.mp3,149100,pop,Coco Morier,val
+pop/149101.mp3,149101,pop,Coco Morier,val
+pop/149102.mp3,149102,pop,Coco Morier,val
+pop/149103.mp3,149103,pop,Coco Morier,val
+hiphop/149118.mp3,149118,hiphop,K. Sparks,test
+hiphop/149124.mp3,149124,hiphop,K. Sparks,test
+hiphop/149138.mp3,149138,hiphop,K. Sparks,test
 hiphop/149369.mp3,149369,hiphop,K.I.R.K,train
 hiphop/149370.mp3,149370,hiphop,K.I.R.K,train
-rock/149416.mp3,149416,rock,Punk Rock Opera,train
-rock/149417.mp3,149417,rock,Punk Rock Opera,train
-rock/149452.mp3,149452,rock,Unit-29A,test
+rock/149416.mp3,149416,rock,Punk Rock Opera,test
+rock/149417.mp3,149417,rock,Punk Rock Opera,test
+rock/149452.mp3,149452,rock,Unit-29A,val
 rock/149488.mp3,149488,rock,Autumn Interlude,val
-rock/149523.mp3,149523,rock,Dee Zee,train
-hiphop/149623.mp3,149623,hiphop,Abdu Ali,val
-hiphop/149625.mp3,149625,hiphop,Abdu Ali,val
-hiphop/149626.mp3,149626,hiphop,Abdu Ali,val
-hiphop/149687.mp3,149687,hiphop,K. Sparks,train
-hiphop/149689.mp3,149689,hiphop,K. Sparks,train
-hiphop/149690.mp3,149690,hiphop,K. Sparks,train
+rock/149523.mp3,149523,rock,Dee Zee,val
+hiphop/149623.mp3,149623,hiphop,Abdu Ali,train
+hiphop/149625.mp3,149625,hiphop,Abdu Ali,train
+hiphop/149626.mp3,149626,hiphop,Abdu Ali,train
+hiphop/149687.mp3,149687,hiphop,K. Sparks,test
+hiphop/149689.mp3,149689,hiphop,K. Sparks,test
+hiphop/149690.mp3,149690,hiphop,K. Sparks,test
 pop/149750.mp3,149750,pop,Manuel Duval,train
-hiphop/149951.mp3,149951,hiphop,K. Sparks,train
-hiphop/149953.mp3,149953,hiphop,K. Sparks,train
+hiphop/149951.mp3,149951,hiphop,K. Sparks,test
+hiphop/149953.mp3,149953,hiphop,K. Sparks,test
 pop/150015.mp3,150015,pop,Urs Graf Consort,train
 pop/150017.mp3,150017,pop,Urs Graf Consort,train
 pop/150018.mp3,150018,pop,Urs Graf Consort,train
 hiphop/150287.mp3,150287,hiphop,The Impossebulls,train
 hiphop/150288.mp3,150288,hiphop,The Impossebulls,train
 pop/152324.mp3,152324,pop,Frozen Houses,train
-hiphop/152543.mp3,152543,hiphop,Yshwa,test
-hiphop/152545.mp3,152545,hiphop,Yshwa,test
-hiphop/153337.mp3,153337,hiphop,DRVN,val
+hiphop/152543.mp3,152543,hiphop,Yshwa,train
+hiphop/152545.mp3,152545,hiphop,Yshwa,train
+hiphop/153337.mp3,153337,hiphop,DRVN,train
 pop/153383.mp3,153383,pop,Trotski Nautique,train
 pop/153452.mp3,153452,pop,Trotski Nautique,train
 pop/153955.mp3,153955,pop,We Is Shore Dedicated,train
 pop/153956.mp3,153956,pop,We Is Shore Dedicated,train
-hiphop/154303.mp3,154303,hiphop,Fleslit,train
-hiphop/154305.mp3,154305,hiphop,Fleslit,train
-hiphop/154306.mp3,154306,hiphop,Fleslit,train
-hiphop/154307.mp3,154307,hiphop,Fleslit,train
-hiphop/154308.mp3,154308,hiphop,Fleslit,train
-hiphop/154309.mp3,154309,hiphop,Fleslit,train
+hiphop/154303.mp3,154303,hiphop,Fleslit,test
+hiphop/154305.mp3,154305,hiphop,Fleslit,test
+hiphop/154306.mp3,154306,hiphop,Fleslit,test
+hiphop/154307.mp3,154307,hiphop,Fleslit,test
+hiphop/154308.mp3,154308,hiphop,Fleslit,test
+hiphop/154309.mp3,154309,hiphop,Fleslit,test
 pop/154413.mp3,154413,pop,Tasseomancy,train
 pop/154414.mp3,154414,pop,Tasseomancy,train
 hiphop/155066.mp3,155066,hiphop,JBlanked,train

@@ -1,0 +1,6 @@
+genere,"MFCC (20)
+Random Forest","Log-mel (40)
+Random Forest"
+hiphop,0.772,0.765
+pop,0.562,0.559
+rock,0.681,0.669

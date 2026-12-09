@@ -1,0 +1,2 @@
+feature,n_fft,overlap,k,n_oof,top1,top1_std_folds,top2,top3,conf_quan_encerta,conf_quan_falla,segona_opcio_correcta_quan_falla,prob_classe_correcta_quan_falla,ece
+img,0,0.0,500,849,0.5724,0.0459,0.7385,0.8257,0.4846,0.3114,0.3884,0.1529,0.1623

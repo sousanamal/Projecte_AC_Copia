@@ -1,0 +1,31 @@
+model,genere,precision,recall,f1,suport
+Random Forest (ajustat),blues,0.6786,0.6706,0.6746,85
+Random Forest (ajustat),classical,0.8144,0.9294,0.8681,85
+Random Forest (ajustat),country,0.7125,0.6706,0.6909,85
+Random Forest (ajustat),disco,0.5417,0.4588,0.4968,85
+Random Forest (ajustat),hiphop,0.6265,0.6118,0.619,85
+Random Forest (ajustat),jazz,0.8382,0.6786,0.75,84
+Random Forest (ajustat),metal,0.75,0.8471,0.7956,85
+Random Forest (ajustat),pop,0.6017,0.8353,0.6995,85
+Random Forest (ajustat),reggae,0.7162,0.6235,0.6667,85
+Random Forest (ajustat),rock,0.4545,0.4118,0.4321,85
+Regressió logística (ajustat),blues,0.7895,0.7059,0.7453,85
+Regressió logística (ajustat),classical,0.8966,0.9176,0.907,85
+Regressió logística (ajustat),country,0.6818,0.7059,0.6936,85
+Regressió logística (ajustat),disco,0.4889,0.5176,0.5029,85
+Regressió logística (ajustat),hiphop,0.6974,0.6235,0.6584,85
+Regressió logística (ajustat),jazz,0.9265,0.75,0.8289,84
+Regressió logística (ajustat),metal,0.7976,0.7882,0.7929,85
+Regressió logística (ajustat),pop,0.6538,0.8,0.7196,85
+Regressió logística (ajustat),reggae,0.5761,0.6235,0.5989,85
+Regressió logística (ajustat),rock,0.4524,0.4471,0.4497,85
+SVM-RBF (ajustat),blues,0.7375,0.6941,0.7152,85
+SVM-RBF (ajustat),classical,0.8696,0.9412,0.904,85
+SVM-RBF (ajustat),country,0.6585,0.6353,0.6467,85
+SVM-RBF (ajustat),disco,0.4796,0.5529,0.5137,85
+SVM-RBF (ajustat),hiphop,0.6711,0.6,0.6335,85
+SVM-RBF (ajustat),jazz,0.9194,0.6786,0.7808,84
+SVM-RBF (ajustat),metal,0.8354,0.7765,0.8049,85
+SVM-RBF (ajustat),pop,0.6667,0.8,0.7273,85
+SVM-RBF (ajustat),reggae,0.6047,0.6118,0.6082,85
+SVM-RBF (ajustat),rock,0.4457,0.4824,0.4633,85

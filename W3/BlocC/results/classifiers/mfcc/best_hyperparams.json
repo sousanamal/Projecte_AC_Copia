@@ -1,0 +1,32 @@
+{
+  "config": {
+    "n_fft": 512,
+    "overlap": 0.75,
+    "k": 2000
+  },
+  "origen_configuracio": "millor de l'escombrat K-fold",
+  "d": 2000,
+  "models": {
+    "random_forest": {
+      "params": {
+        "max_depth": null,
+        "max_features": 0.3,
+        "min_samples_leaf": 1
+      },
+      "cv_acc_optimista": 0.7063068685234409
+    },
+    "logreg": {
+      "params": {
+        "logisticregression__C": 0.001
+      },
+      "cv_acc_optimista": 0.6953180014638468
+    },
+    "svm": {
+      "params": {
+        "svc__C": 1,
+        "svc__gamma": 0.00015
+      },
+      "cv_acc_optimista": 0.6764698177895914
+    }
+  }
+}

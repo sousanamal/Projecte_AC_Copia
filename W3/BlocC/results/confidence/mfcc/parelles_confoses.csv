@@ -1,0 +1,7 @@
+real,predit,errors,percent_errors
+rock,pop,215,0.2619
+pop,rock,204,0.2485
+pop,hiphop,176,0.2144
+hiphop,pop,130,0.1583
+rock,hiphop,57,0.0694
+hiphop,rock,39,0.0475

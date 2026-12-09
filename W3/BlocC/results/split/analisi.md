@@ -2,35 +2,35 @@
 
 _Xifres calculades automàticament; la interpretació va al README (D12)._
 
-- Pistes: 3000 · artistes: 932 · pistes/artista: mediana 1, màxim 68 (The Impossebulls) · artistes amb 1 sola pista: 491
+- Pistes: 2996 · artistes: 931 · pistes/artista: mediana 1, màxim 68 (The Impossebulls) · artistes amb 1 sola pista: 490
 - Artistes amb pistes a més d'un gènere: 7 (es mantenen junts; cada pista conserva el seu gènere)
-- Llavor: 42 · fonts: només metadades (--no-audio-check)
+- Llavor: 42 · fonts: àudio validat
 
 ## Conjunts (objectiu 70 / 15 / 15)
 
 | Conjunt | Pistes | % pistes | Objectiu | Artistes | hiphop | pop | rock |
 |---|---|---|---|---|---|---|---|
-| train | 2100 | 70.0% | 70% | 652 | 700 | 700 | 700 |
-| val | 450 | 15.0% | 15% | 139 | 150 | 150 | 150 |
-| test | 450 | 15.0% | 15% | 141 | 150 | 150 | 150 |
+| train | 2097 | 70.0% | 70% | 652 | 698 | 700 | 699 |
+| val | 450 | 15.0% | 15% | 140 | 150 | 150 | 150 |
+| test | 449 | 15.0% | 15% | 139 | 149 | 150 | 150 |
 
-- Desviació màxima respecte a l'objectiu: 0.00 punts percentuals.
+- Desviació màxima respecte a l'objectiu: 0.02 punts percentuals.
 - **Fuga per artista (train/val/test): 0 artistes compartits** (comprovat amb una asserció).
 
 ## K-fold (5) sobre train+validation, agrupat per artista
 
 | Fold | Train | Val | Artistes val | val hiphop | val pop | val rock |
 |---|---|---|---|---|---|---|
-| 0 | 2040 | 510 | 158 | 170 | 170 | 170 |
-| 1 | 2040 | 510 | 159 | 170 | 170 | 170 |
-| 2 | 2040 | 510 | 158 | 170 | 170 | 170 |
-| 3 | 2040 | 510 | 158 | 170 | 170 | 170 |
-| 4 | 2040 | 510 | 158 | 170 | 170 | 170 |
+| 0 | 2038 | 509 | 157 | 170 | 170 | 169 |
+| 1 | 2037 | 510 | 158 | 170 | 170 | 170 |
+| 2 | 2038 | 509 | 159 | 169 | 170 | 170 |
+| 3 | 2037 | 510 | 159 | 170 | 170 | 170 |
+| 4 | 2038 | 509 | 159 | 169 | 170 | 170 |
 - Cap artista és alhora al train i a la validació de cap fold (comprovat); el test no hi entra.
 
 ## Per què cal: split aleatori per pistes (mateixes fraccions)
 
-- Amb un split aleatori estratificat per gènere, **80.9%** de les pistes de validation i **78.9%** de les de test tenen un artista que també és a train. Amb el split per artista: **0%**.
+- Amb un split aleatori estratificat per gènere, **82.4%** de les pistes de validation i **78.0%** de les de test tenen un artista que també és a train. Amb el split per artista: **0%**.
 
 ## Limitacions
 
