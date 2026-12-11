@@ -134,9 +134,10 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 ##### W3 · Bloc A
 
 * **El test és el mateix que a W2** (`W2/results/split.json`) i continua sense tocar-se.
-* Sobre train+validation (≈ 85% de les pistes) es fa **K-fold estratificat (K=5)**, amb els **mateixos folds** per a totes les configuracions (comparacions aparellades).
+* **Calibració dels paràmetres de MFCC, log-mel i SIFT (escombrat, D8): SENSE K-fold.** Una sola partició train (70%) → validation (15%) de `split.json`: el diccionari i el Random Forest s'entrenen amb el train i l'accuracy es mesura a validation. El soroll és l'error estàndard binomial (≈ ±3.7 punts amb 150 pistes).
+* **Classificadors (D10) i confiança: K-fold estratificat (K=5)** sobre train+validation (≈ 85% de les pistes), amb els **mateixos folds** per a tots els valors d'hiperparàmetres (comparacions aparellades).
 * El diccionari acústic (escalat + K-Means) es **reajusta dins de cada fold**, només amb frames del train del fold.
-* L'escombrat de la representació és en **dues etapes**: (1) k fixa (1000) i es busca la finestra (àudio) o els paràmetres del SIFT dens (imatge); (2) amb les 5 millors configuracions es busca k (D8).
+* L'escombrat de la representació és en **dues etapes**, sense K-fold: (1) k fixa (1000) i es busca la finestra (àudio) o els paràmetres del SIFT dens (imatge); (2) amb les 5 millors configuracions es busca k (D8).
 * L'ajust de classificadors usa **validació creuada simple per hiperparàmetre** (no imbricada): cada valor de la graella s'avalua amb els mateixos 5 folds i es comparen la mitjana i la desviació entre folds (D10). La mitjana del valor triat és lleugerament optimista; la xifra honesta és la del test (W4).
 
 ##### W3 · Bloc C (FMA, split per artista)
@@ -349,7 +350,7 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 
 **Problem.** A W2 l'espectrograma-imatge rendia ≈ 12 punts pitjor que l'àudio (0.591 vs 0.711). Cada **columna** de la imatge (≈ 69 ms) es tractava com un frame, però una columna és un tall vertical sense context: els patrons (línies d'harmònics, atacs, textures) es perden.  
 **Hypothesis.** Si en lloc de columnes es busquen **patrons 2D** (descriptors SIFT en una graella de punts) i el vocabulari s'entrena amb K-Means sobre aquests descriptors del train, l'histograma captarà estructura 2D i reduirà la diferència amb l'àudio.  
-**Experiment.** Característica `img` canviada a SIFT, amb un interruptor `SIFT_MODE` (`"dens"`: punts fixos en graella, `SIFT_STEP=12`, `SIFT_SIZE=16`; `"detectat"`: punts d'interès detectats per SIFT) que es poden comparar executant l'escombrat un cop per mode; mateix BoAW, mateix Random Forest, mateix K-fold (5) que a la resta de característiques. Amb el protocol nou (D8), l'etapa 1 escombra els paràmetres del SIFT dens (`step` ∈ {8, 12, 16} px × `size` ∈ {8, 16, 24, 32} px, amb k=1000) i l'etapa 2 busca k sobre les 5 millors combinacions. Comparació amb MFCC i log-mel (`04_compare_features.py`). Es comprova a `inspect_image.py` si les imatges tenen marges. Link: [W3/BlocA/experiments/01_sweep.py](W3/BlocA/experiments/01_sweep.py), [W3/BlocA/src/features.py](W3/BlocA/src/features.py)  
+**Experiment.** Característica `img` canviada a SIFT, amb un interruptor `SIFT_MODE` (`"dens"`: punts fixos en graella, `SIFT_STEP=12`, `SIFT_SIZE=16`; `"detectat"`: punts d'interès detectats per SIFT) que es poden comparar executant l'escombrat un cop per mode; mateix BoAW i mateix Random Forest que a la resta de característiques. Amb el protocol nou (D8), l'etapa 1 escombra els paràmetres del SIFT dens (`step` ∈ {8, 12, 16} px × `size` ∈ {8, 16, 24, 32} px, amb k=1000) i l'etapa 2 busca k sobre les 5 millors combinacions. Comparació amb MFCC i log-mel (`04_compare_features.py`). Es comprova a `inspect_image.py` si les imatges tenen marges. Link: [W3/BlocA/experiments/01_sweep.py](W3/BlocA/experiments/01_sweep.py), [W3/BlocA/src/features.py](W3/BlocA/src/features.py)  
 **Result.** ⏳ *Pendent d'executar.* Dades a `W3/BlocA/results/sweep/img/` i `W3/BlocA/results/comparison/`.
 
 | Característica | Millor configuració | Accuracy K-fold (± std) | Macro F1 | Notes |
@@ -369,9 +370,9 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 
 **Problem.** L'escombrat amb la graella completa (k × n_fft × solapament, 5 folds, un K-Means per fold) era massa lent: 24-28 configuracions per característica, amb les k grans (1000-2000) com a part més cara. A més, l'òptim de MFCC tornava a ser a la vora (n_fft=256, el mínim) i els paràmetres del SIFT dens (`step=12`, `size=16`) no s'havien provat mai.  
 **Hypothesis.** La interacció k × finestra és prou petita perquè, amb **k fixa** a un valor proper a l'òptim, el rànquing de finestres es mantingui i la millor finestra real quedi entre les **5 primeres**. Llavors n'hi ha prou de buscar la finestra (o els paràmetres del SIFT) amb k fixa i, després, buscar k només sobre aquestes 5.  
-**Experiment.**
+**Experiment.** **Sense K-fold**: tota la calibració es fa amb una sola partició train → validation (`split.json`; el test no es toca). El diccionari i el Random Forest s'entrenen amb el train i es mesura l'accuracy a validation; el K-fold es reserva per als classificadors (D10).
 1. *Quina k fixar (`justifica_k_fixa.py`).* Amb la graella completa anterior (dades reals, 5 folds) es mesura, per a cada k candidata, la pèrdua respecte a la millor k de cada finestra, la correlació de Spearman del rànquing de finestres i si la millor finestra real queda al top 5. Criteri: la k més petita (més barata) que la deixa al top 5 a totes les característiques amb pèrdua mitjana < 1 punt.
-2. *Etapa 1 (k = 1000 fixa).* Àudio: n_fft ∈ {128, 256, 512, 1024} × solapament ∈ {25, 50, 75}% (12 finestres; s'hi afegeix 128 perquè l'òptim era a la vora i 25% per veure la tendència). Imatge: SIFT dens `step` ∈ {8, 12, 16} × `size` ∈ {8, 16, 24, 32} (12 combinacions). Rànquing per accuracy mitjana, std/mín/màx entre folds, comparació aparellada amb la millor, frames per pista i temps per fold.
+2. *Etapa 1 (k = 1000 fixa).* Àudio: n_fft ∈ {128, 256, 512, 1024} × solapament ∈ {25, 50, 75}% (12 finestres; s'hi afegeix 128 perquè l'òptim era a la vora i 25% per veure la tendència). Imatge: SIFT dens `step` ∈ {8, 12, 16} × `size` ∈ {8, 16, 24, 32} (12 combinacions). Rànquing per accuracy a validation (± error estàndard binomial), diferència amb la millor i veredicte (|Δ| < 2·EE), frames per pista i temps.
 3. *Etapa 2 (k).* Les 5 millors de l'etapa 1 × k ∈ {200, 500, 1000, 2000, 3000} (les de k=1000 es reutilitzen). La mateixa graella de k per a les tres característiques, de manera que les corbes es comparen directament (`results/sweep/k_tres_caracteristiques.png`).
 Cost: 12 + 5×4 = 32 avaluacions per característica, davant de 12×5 = 60 si es fes la graella completa amb els mateixos rangs; i l'etapa 1 sola (12 avaluacions) ja dona la finestra. Link: [W3/BlocA/experiments/01_sweep.py](W3/BlocA/experiments/01_sweep.py), [justifica_k_fixa.py](W3/BlocA/experiments/justifica_k_fixa.py)  
 **Result.** Justificació de la k fixa (graella completa anterior; [W3/BlocA/results/sweep/justificacio_k_fixa.md](W3/BlocA/results/sweep/justificacio_k_fixa.md) per a GTZAN i [W3/BlocC/results/sweep/justificacio_k_fixa.md](W3/BlocC/results/sweep/justificacio_k_fixa.md) per a FMA):
@@ -391,7 +392,7 @@ Cost: 12 + 5×4 = 32 avaluacions per característica, davant de 12×5 = 60 si es
 
 Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/sweep/<feature>/etapa1_analisi.md`, `etapa2_analisi.md`, gràfiques `e1_*` i `e2_*`).
 
-| | Accuracy K-fold (± std) | Notes |
+| | Accuracy a validation (± EE) | Notes |
 | ------ | ------ | ------ |
 | Millor finestra, etapa 1 (k=1000) · MFCC / mel | | |
 | Millors paràmetres SIFT, etapa 1 (k=1000) | | |
@@ -407,8 +408,8 @@ Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/s
 
 **Problem.** Amb 150 pistes de validació l'error estàndard era ≈ ±3.7 punts: moltes diferències de W2 eren indistingibles del soroll, i només una part de les dades servia per avaluar.  
 **Hypothesis.** K-fold (5) sobre train+validation avalua cada pista un cop (≈ 850 pistes), redueix el soroll de l'estimació i permet comparar configuracions de forma aparellada. El diccionari K-Means s'ha de reajustar dins de cada fold perquè no hi hagi fuga.  
-**Experiment.** Tots els experiments de W3 (escombrat, confiança, classificadors) usen els mateixos 5 folds estratificats sobre train+validation; el **test és el de W2 i no es toca**. La configuració `k=500, n_fft=512, 50%` era a la graella completa anterior (`results/anterior_graella_completa/`), així que es pot comparar directament amb el 0.718 de W2. Link: [W3/BlocA/src/data.py](W3/BlocA/src/data.py), [W3/BlocA/src/cv.py](W3/BlocA/src/cv.py)  
-**Result.** ⏳ *Pendent d'executar.* Es veu a `sweep/mfcc/analisi.md` (error estàndard binomial amb ≈ 850 pistes i std entre folds).
+**Experiment.** La confiança i els classificadors de W3 usen els mateixos 5 folds estratificats sobre train+validation (l'escombrat de paràmetres, en canvi, fa servir una sola validació: D8); el **test és el de W2 i no es toca**. La configuració `k=500, n_fft=512, 50%` era a la graella completa anterior (`results/anterior_graella_completa/`), així que es pot comparar directament amb el 0.718 de W2. Link: [W3/BlocA/src/data.py](W3/BlocA/src/data.py), [W3/BlocA/src/cv.py](W3/BlocA/src/cv.py)  
+**Result.** ⏳ *Pendent d'executar.* Es veu a `classifiers/<feature>/analisi.md` (std entre folds).
 
 | | W2 (una validació) | W3 (K-fold) |
 | ------ | ------ | ------ |

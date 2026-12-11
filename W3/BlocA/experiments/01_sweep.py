@@ -6,19 +6,23 @@ cadascuna amb un K-Means per fold. Ara:
   ETAPA 1 · k FIXA (K_FIX = 1000 a src/config.py; justificació amb dades reals a justifica_k_fixa.py)
       àudio (mfcc, mel): es proven totes les combinacions de MIDA DE FINESTRA (n_fft) × SOLAPAMENT
       imatge (img)     : es proven totes les combinacions de paràmetres del SIFT DENS (step × size)
-      -> rànquing per accuracy mitjana K-fold; les TOP_N millors passen a l'etapa 2
+      -> rànquing per accuracy de validation; les TOP_N millors passen a l'etapa 2
   ETAPA 2 · k
       per a cadascuna de les TOP_N configuracions de l'etapa 1 es prova k ∈ STAGE2_KS (les files amb k = K_FIX
       es reutilitzen de l'etapa 1, no es recalculen). Es fa per a les tres característiques amb la mateixa graella
       de k, de manera que les corbes es poden comparar directament (gràfica conjunta results/sweep/k_tres_caracteristiques.png).
 
 Per què TOP_N i no només la millor: a l'etapa 1 les diferències entre finestres solen ser d'1-2 punts (dins del soroll
-del K-fold) i a la graella completa anterior la millor finestra canviava segons k (interacció k × finestra). Passar-ne
+de la validació) i a la graella completa anterior la millor finestra canviava segons k (interacció k × finestra). Passar-ne
 unes quantes a l'etapa 2 evita triar una finestra «per sort» amb la k fixa (a GTZAN-MFCC, amb k=500 la millor finestra real quedava última).
 
-Tots els passos fan servir els MATEIXOS 5 folds (comparacions aparellades) i el diccionari K-Means es reajusta dins de
-cada fold. El classificador de l'escombrat és fix (Random Forest de 200 arbres) perquè aquí es compara la
-REPRESENTACIÓ; l'ajust dels classificadors es fa després (03_classifiers.py).
+SENSE K-FOLD: la calibració de paràmetres (finestra, SIFT, k) es fa amb UNA sola partició train -> validation (la de
+results/split.json: train 70% / validation 15%; el test no es toca). El diccionari K-Means s'ajusta només amb els frames
+del train i l'accuracy es mesura a validation. Totes les configuracions fan servir la mateixa partició. El soroll
+d'aquesta mesura és l'error estàndard binomial, sqrt(p(1-p)/n_val) (≈ 3.7 punts amb 150 pistes de validation a GTZAN):
+les diferències més petites que ~2 EE no es poden distingir. El K-fold només es fa servir després, per als
+classificadors (03_classifiers.py) i la confiança (02_confidence.py).
+El classificador de l'escombrat és fix (Random Forest de 200 arbres) perquè aquí es compara la REPRESENTACIÓ.
 
 Ús (des de l'arrel del repositori):
     python W3/BlocA/experiments/01_sweep.py --feature mfcc --etapa 1          # només finestres (k = K_FIX)
@@ -49,9 +53,9 @@ from sklearn.ensemble import RandomForestClassifier
 import sweep_plots
 from src.config import SEED
 from src.cv import fold_histograms, score_folds
-from src.data import get_data
+from src.data import get_data_holdout
 
-KEEP = ["feature", *CFG_COLS, "k", "fold", "val_acc", "val_f1", "train_acc", "frames_per_pista", "temps_fold_s"]
+KEEP = ["feature", *CFG_COLS, "k", "fold", "val_acc", "val_f1", "train_acc", "n_val", "frames_per_pista", "temps_s"]
 
 
 def parse():
@@ -65,7 +69,6 @@ def parse():
     p.add_argument("--steps", type=int, nargs="+", default=SIFT_STEPS, help="SIFT dens: distància entre punts (px)")
     p.add_argument("--sizes", type=int, nargs="+", default=SIFT_SIZES, help="SIFT dens: mida del tros (px)")
     p.add_argument("--ks", type=int, nargs="+", default=STAGE2_KS, help="valors de k de l'etapa 2")
-    p.add_argument("--folds", type=int, default=5)
     p.add_argument("--plots-only", action="store_true", help="no calcula res; refà gràfiques i anàlisi dels CSV")
     return p.parse_args()
 
@@ -90,27 +93,27 @@ def save(rows, csv):
     df[[c for c in KEEP if c in df]].to_csv(csv, index=False)
 
 
-def evaluate(feature, cfg, ks, folds_n, rows, done, csv):
-    """Extreu (o llegeix de la memòria cau) les característiques d'una configuració i avalua cada k amb K-fold.
+def evaluate(feature, cfg, ks, rows, done, csv):
+    """Extreu (o llegeix de la memòria cau) les característiques d'una configuració i avalua cada k amb UNA
+    partició train -> validation (sense K-fold).
     cfg = dict(n_fft, overlap, sift_step, sift_size)."""
     todo = [k for k in ks if key({**cfg, "k": k}) not in done]
     if not todo:
         return
-    tracks, y, _, folds = get_data(feature, cfg["n_fft"], cfg["overlap"], folds_n,
-                                   sift_step=cfg["sift_step"] or None, sift_size=cfg["sift_size"] or None)
+    tracks, y, _, folds = get_data_holdout(feature, cfg["n_fft"], cfg["overlap"],
+                                           sift_step=cfg["sift_step"] or None, sift_size=cfg["sift_size"] or None)
     fpp = float(np.mean([len(t) for t in tracks]))                 # frames (o descriptors SIFT) per pista
     for k in todo:
         t0 = time.time()
-        fd = fold_histograms(tracks, y, folds, k)                    # diccionari per fold
-        res = score_folds(fd, lambda: RandomForestClassifier(200, random_state=SEED, n_jobs=-1))
-        dt = (time.time() - t0) / len(res)
-        for r in res:
-            rows.append(dict(feature=feature, **cfg, k=k, **r, frames_per_pista=fpp, temps_fold_s=dt))
+        fd = fold_histograms(tracks, y, folds, k)                    # diccionari amb el train, histogrames de train i val
+        r = score_folds(fd, lambda: RandomForestClassifier(200, random_state=SEED, n_jobs=-1))[0]
+        dt = time.time() - t0
+        rows.append(dict(feature=feature, **cfg, k=k, **r, n_val=len(folds[0][1]), frames_per_pista=fpp, temps_s=dt))
         done.add(key({**cfg, "k": k}))
         save(rows, csv)
-        acc = [r["val_acc"] for r in res]
-        print(f"{feature} {cfg} k={k:5d} acc={np.mean(acc):.3f}±{np.std(acc, ddof=1):.3f} "
-              f"frames/pista={fpp:.0f} {dt:.1f}s/fold", flush=True)
+        se = np.sqrt(r["val_acc"] * (1 - r["val_acc"]) / len(folds[0][1]))
+        print(f"{feature} {cfg} k={k:5d} acc(val)={r['val_acc']:.3f} (EE {se:.3f}) "
+              f"frames/pista={fpp:.0f} {dt:.1f}s", flush=True)
 
 
 def stage1_configs(a, feature):
@@ -126,7 +129,7 @@ def run_stage1(a, feature):
     done = {key(r) for r in rows}
     print(f"\n=== {feature} · ETAPA 1: k fixa = {a.k_fix} · {len(stage1_configs(a, feature))} configuracions ===")
     for cfg in stage1_configs(a, feature):
-        evaluate(feature, cfg, [a.k_fix], a.folds, rows, done, csv)
+        evaluate(feature, cfg, [a.k_fix], rows, done, csv)
     return pd.DataFrame(rows)
 
 
@@ -145,7 +148,7 @@ def run_stage2(a, feature):
     csv = sweep_stage_csv(feature, 2)
     rows = load_rows(csv)
     done = {key(r) for r in rows}
-    # les files amb k = k_fix ja són a l'etapa 1: es copien (mateixos folds, mateixa llavor => mateix resultat)
+    # les files amb k = k_fix ja són a l'etapa 1: es copien (mateixa partició, mateixa llavor => mateix resultat)
     for cfg in tops:
         for r in df1[df1.k == a.k_fix].to_dict("records"):
             if key(r) == key({**cfg, "k": a.k_fix}) and key(r) not in done:
@@ -154,7 +157,7 @@ def run_stage2(a, feature):
     save(rows, csv)
     print(f"\n=== {feature} · ETAPA 2: k ∈ {a.ks} sobre les {len(tops)} millors configuracions de l'etapa 1 ===")
     for cfg in tops:
-        evaluate(feature, cfg, a.ks, a.folds, rows, done, csv)
+        evaluate(feature, cfg, a.ks, rows, done, csv)
     df2 = pd.DataFrame(rows)
     # només les TOP actuals (si s'ha canviat --top o la graella, les antigues queden al CSV però no es mostren)
     keep = {key({**c, "k": 0})[:4] for c in tops}

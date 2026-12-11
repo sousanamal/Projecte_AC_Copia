@@ -1,4 +1,6 @@
-"""D7 — Comparació directa MFCC vs Log-mel vs Imatge (ara amb SIFT) amb K-fold.
+"""D7 — Comparació directa MFCC vs Log-mel vs Imatge (ara amb SIFT).
+La representació es compara amb l'accuracy a VALIDATION de l'escombrat (una sola partició, sense K-fold); els
+classificadors, amb el K-fold de 03_classifiers.py.
 
 Cada característica es compara amb la seva millor configuració de l'escombrat en dues etapes (etapa 2 si existeix;
 si no, la millor de l'etapa 1 amb k fixa).
@@ -45,7 +47,6 @@ def grouped_bars(ax, groups, series, values, colors=None, fmt="{:.2f}"):
 
 
 def main():
-    nv = n_val()
     ch = chance()
     sw, st1 = {}, {}
     for f in FEATURES:
@@ -67,11 +68,10 @@ def main():
     rows = []
     for f, (df, g) in sw.items():
         b = g.iloc[0]
-        se = math.sqrt(b.acc * (1 - b.acc) / nv)
+        se = float(b.acc_se)
         row = dict(feature=f, dim_frame=DIM[f], configuracio=sp.label(f, b), n_fft=int(b.n_fft), overlap=b.overlap,
                    sift_step=int(b.sift_step), sift_size=int(b.sift_size), k=int(b.k),
-                   val_acc=b.acc, std_folds=b.acc_std, min_fold=b.acc_min, max_fold=b.acc_max, val_macro_f1=b.f1,
-                   se_binomial=se, n_folds=df.fold.nunique())
+                   val_acc=b.acc, val_macro_f1=b.f1, se_binomial=se, n_val=int(b.n_val) if b.n_val == b.n_val else None)
         met = read("classifiers", f, "metriques.csv")
         if met is not None and "params" in met:
             top = met.sort_values("val_acc", ascending=False).iloc[0]
@@ -83,7 +83,7 @@ def main():
         rows.append(row)
     summ = pd.DataFrame(rows).sort_values("val_acc", ascending=False)
     summ.round(4).to_csv(out / "comparacio.csv", index=False)
-    print("\n=== COMPARACIÓ DE CARACTERÍSTIQUES (millor configuració de cadascuna, K-fold) ===")
+    print("\n=== COMPARACIÓ DE CARACTERÍSTIQUES (millor configuració de cadascuna, accuracy a validation) ===")
     print(summ.round(3).to_string(index=False))
 
     # ------------------------------------------------- 01 millor per característica
@@ -97,7 +97,7 @@ def main():
     ax.set_xticks(x)
     ax.set_xticklabels([f"{FEATURE_LABEL[r.feature]}\n{r.configuracio}\nk={r.k}" for r in summ.itertuples()], fontsize=8)
     ax.axhline(ch, color="gray", ls=":", label="Atzar")
-    ax.set(ylabel="K-fold", title="Millor configuració de cada característica (RF)", ylim=(0, 1))
+    ax.set(ylabel="Accuracy a validation", title="Millor configuració de cada característica (RF)", ylim=(0, 1))
     ax.legend(fontsize=8); ax.grid(axis="y", alpha=.3)
     fig.tight_layout(); fig.savefig(out / "01_millor_per_caracteristica.png", dpi=150); plt.close(fig)
 
@@ -109,7 +109,7 @@ def main():
         ax.errorbar(d.k, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2, color=COL[f], label=f"{FEATURE_LABEL[f]} · {sp.label(f, b)}")
     sp._logk(ax, sorted(set().union(*[set(g.k) for _, g in sw.values()])))
     ax.axhline(ch, color="gray", ls=":")
-    ax.set(xlabel="k (mida del vocabulari)", ylabel="Accuracy (K-fold)",
+    ax.set(xlabel="k (mida del vocabulari)", ylabel="Accuracy validation (± EE)",
            title="Efecte de k segons la característica (etapa 2)\n(cadascuna amb la seva millor finestra / paràmetres SIFT)")
     ax.grid(alpha=.3); ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(out / "02_corbes_k.png", dpi=150); plt.close(fig)
@@ -128,7 +128,7 @@ def main():
                              label=f"{FEATURE_LABEL[f]} (fft={int(b.n_fft)})")
         ffts = sorted(set().union(*[set(st1[f].n_fft) for f in wf]))
         axes[0].set_xticks(np.log2(ffts)); axes[0].set_xticklabels([int(x) for x in ffts])
-        axes[0].set(xlabel="n_fft", ylabel=f"Accuracy (K-fold, k={K_FIX})", title="Mida de finestra (etapa 1)")
+        axes[0].set(xlabel="n_fft", ylabel=f"Accuracy validation (k={K_FIX})", title="Mida de finestra (etapa 1)")
         axes[1].set(xlabel="Solapament (%)", title="Solapament (etapa 1)")
         for a_ in axes:
             a_.grid(alpha=.3); a_.legend(fontsize=8)
@@ -180,12 +180,12 @@ def main():
 
     # ------------------------------------------------------------------ anàlisi md
     L = ["# Comparació automàtica de característiques", "",
-         "_Cada característica es compara amb la seva millor configuració de l'escombrat en dues etapes (K-fold, RF). "
+         "_Cada característica es compara amb la seva millor configuració de l'escombrat en dues etapes (accuracy a validation, sense K-fold, RF). "
          "Xifres calculades automàticament; la interpretació va al README (D7)._", "",
-         "| Característica | Dim./frame | Millor config | Accuracy | Macro F1 | Std folds |", "|---|---|---|---|---|---|"]
+         "| Característica | Dim./frame | Millor config | Accuracy | Macro F1 | EE binomial |", "|---|---|---|---|---|---|"]
     for r in summ.itertuples():
         cfg = f"{r.configuracio}, k={r.k}"
-        L.append(f"| {FEATURE_LABEL[r.feature]} | {r.dim_frame} | {cfg} | {r.val_acc:.3f} | {r.val_macro_f1:.3f} | {r.std_folds:.3f} |")
+        L.append(f"| {FEATURE_LABEL[r.feature]} | {r.dim_frame} | {cfg} | {r.val_acc:.3f} | {r.val_macro_f1:.3f} | {r.se_binomial:.3f} |")
     L.append("\n## Diferències entre característiques vs. soroll\n")
     rr = list(summ.itertuples())
     for a_, b_ in zip(rr, rr[1:]):
@@ -194,7 +194,7 @@ def main():
         verdict = "dins del soroll (no es pot afirmar que n'hi hagi una de millor)" if abs(d) < 1.96 * sed else "supera el soroll"
         L.append(f"- {FEATURE_LABEL[a_.feature]} − {FEATURE_LABEL[b_.feature]}: {d*100:+.1f} punts; marge ≈ ±{1.96*sed*100:.1f} punts → **{verdict}**.")
     L += ["", "## Precaucions", "",
-          "- La millor configuració de cada característica s'ha triat amb els mateixos folds on es compara: optimisme igual per a totes, però real.",
+          "- La millor configuració de cada característica s'ha triat amb la mateixa validation on es compara (150 pistes a GTZAN, EE ≈ 3.7 punts): optimisme igual per a totes, però real.",
           "- L'escombrat és en dues etapes (k fixa i després k sobre les millors): no s'han provat totes les combinacions; una configuració descartada a l'etapa 1 podria haver anat millor amb una altra k.",
           "- Les dimensions per frame difereixen (20, 40, 128): no és una comparació «a igual nombre de dimensions».",
           "- A la imatge, un «frame» és un descriptor SIFT 2D (no una columna com a W2): compareu amb els resultats de W2 (0.591) abans d'atribuir la millora al canvi.",

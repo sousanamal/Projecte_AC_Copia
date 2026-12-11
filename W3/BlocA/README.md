@@ -9,8 +9,8 @@ Tots els scripts s'executen **des de l'arrel del repositori**. L'estructura és 
 | Punt de la guia | Canvi | On |
 |---|---|---|
 | **1. Imatge** | `img` ja no llegeix l'espectrograma per **columnes**: es busquen **patrons 2D** amb descriptors **SIFT** i el mateix BoAW (K-Means entrenat amb els descriptors del train → histograma). Només varia `k` | `src/features.py` (`sift_descriptors`), `config.py` (`SIFT_MODE` i paràmetres) |
-| **2. Finestra / k** | **Escombrat en dues etapes** (més ràpid que la graella completa k × finestra): (1) **k fixa = 1000** i es proven totes les finestres n_fft ∈ {128, 256, 512, 1024} × solapament ∈ {25, 50, 75}% — o, per a la imatge, els paràmetres del **SIFT dens** step ∈ {8, 12, 16} × size ∈ {8, 16, 24, 32}; (2) amb les **5 millors** es busca k ∈ {200, 500, 1000, 2000, 3000}, igual per a les tres característiques. La k fixa es justifica amb dades (`justifica_k_fixa.py`) | `experiments/01_sweep.py`, `justifica_k_fixa.py`, `sweep_plots.py` |
-| **3. K-fold** | K-fold estratificat (5) sobre train+validation; **el test és el mateix de W2** i no es toca. El diccionari K-Means es reajusta **dins de cada fold** (sense fuga) | `src/data.py`, `src/cv.py` |
+| **2. Finestra / k** | **Escombrat en dues etapes i sense K-fold** (una sola partició train → validation; més ràpid que la graella completa k × finestra amb K-fold): (1) **k fixa = 1000** i es proven totes les finestres n_fft ∈ {128, 256, 512, 1024} × solapament ∈ {25, 50, 75}% — o, per a la imatge, els paràmetres del **SIFT dens** step ∈ {8, 12, 16} × size ∈ {8, 16, 24, 32}; (2) amb les **5 millors** es busca k ∈ {200, 500, 1000, 2000, 3000}, igual per a les tres característiques. La k fixa es justifica amb dades (`justifica_k_fixa.py`) | `experiments/01_sweep.py`, `justifica_k_fixa.py`, `sweep_plots.py` |
+| **3. K-fold** | K-fold estratificat (5) sobre train+validation **només per als classificadors i la confiança** (l'escombrat de paràmetres no en fa); **el test és el mateix de W2** i no es toca. El diccionari K-Means es reajusta **dins de cada fold** (sense fuga) | `src/data.py`, `src/cv.py` |
 | **4. Classificadors** | Regressió logística, Random Forest i SVM-RBF amb **validació creuada simple per hiperparàmetre** (sense imbricat): cada valor de la graella s'entrena als mateixos 5 folds, se'n fa la mitjana i es comparen mitjanes i estabilitat entre folds. kNN i Naive Bayes descartats | `experiments/03_classifiers.py` |
 
 ## Estructura
@@ -18,7 +18,7 @@ Tots els scripts s'executen **des de l'arrel del repositori**. L'estructura és 
 ```text
 W3/BlocA/
 ├── src/                      <- codi reutilitzable (també per al Bloc B)
-│   ├── config.py             <- rutes i constants (SIFT, K-fold...)
+│   ├── config.py             <- rutes i constants (SIFT, K-fold, K_FIX, TOP_N...)
 │   ├── cleaning.py           <- neteja automàtica (igual que W2)
 │   ├── features.py           <- MFCC, log-mel i imatge (SIFT)
 │   ├── data.py               <- test fix + K-fold sobre train+val
@@ -64,7 +64,7 @@ python W3/BlocA/experiments/01_sweep.py --feature mfcc mel img --plots-only   # 
 python W3/BlocA/experiments/inspect_image.py                          # comprova marges i punts SIFT
 ```
 
-* Opcions de l'escombrat: `--k-fix` (k de l'etapa 1), `--top` (quantes passen a l'etapa 2), `--n_ffts`, `--overlaps`, `--steps`, `--sizes`, `--ks`, `--folds`. Per defecte surten de `src/config.py` (`K_FIX`, `TOP_N`) i `experiments/_common.py` (graelles).
+* Opcions de l'escombrat: `--k-fix` (k de l'etapa 1), `--top` (quantes passen a l'etapa 2), `--n_ffts`, `--overlaps`, `--steps`, `--sizes`, `--ks`. Per defecte surten de `src/config.py` (`K_FIX`, `TOP_N`) i `experiments/_common.py` (graelles).
 * Els CSV es desen progressivament i **es reprenen** si s'interromp. Les files de l'etapa 1 amb k = K_FIX es reutilitzen a l'etapa 2 (no es recalculen).
 * n_fft=128 amb solapament 75% dona ≈ 20.000 frames per pista: és la configuració que més triga i més memòria usa (es pot treure amb `--n_ffts 256 512 1024`). Amb SIFT, step=8 dona ≈ 1.900 descriptors per imatge. Les característiques es desen a `W3/BlocA/cache/` (no es puja).
 
@@ -79,9 +79,10 @@ ETAPA 1 · k = 1000 fixa                                  ETAPA 2 · k
 
 * **Per què k fixa = 1000 i no 50 o 500.** `justifica_k_fixa.py` ho calcula amb la graella completa anterior (dades reals): k ≤ 200 perd 2-5 punts; k=500 deixava la millor finestra MFCC en **última** posició (l'etapa 2 no l'hauria recuperada); k=1000 és la més barata que la deixa al top 5 a GTZAN i a FMA, amb ≈ 0.5 punts de pèrdua mitjana; k=2000 no millora i costa el doble. Detall: `results/sweep/justificacio_k_fixa.md`.
 * **Per què 5 i no només la millor.** Les diferències entre finestres amb k fixa són d'1-2 punts (dins del soroll) i el rànquing canvia una mica amb k (Spearman ≈ 0.8): passar-ne 5 evita triar una finestra «per sort».
-* **Què es mesura.** Per a cada configuració: accuracy mitjana, std, mínim i màxim entre folds (estabilitat), macro F1, accuracy de train, frames (o descriptors) per pista, segons per fold i diferència **aparellada** amb la millor (veredicte «indistingible» si |Δ| < 2·EE). L'`etapa1_analisi.md` resumeix l'efecte de cada paràmetre i el control de hop; l'`etapa2_analisi.md`, quant aporta k i quin és el k més petit indistingible del millor.
-* **Gràfiques.** Etapa 1: `e1_01_heatmap` (finestra × solapament o step × size), `e1_02_linies` (efecte de cada paràmetre), `e1_03_frames_temps` (accuracy i cost vs. frames), `e1_04_ranking` (top 5 i veredicte), `e1_05_folds` (accuracy de cada fold). Etapa 2: `e2_01_k_per_config`, `e2_02_heatmap_config_k`, `e2_03_temps_k`, `e2_04_folds`. Conjunta: `results/sweep/k_tres_caracteristiques.png`.
-* **Limitació.** No es proven totes les combinacions: una finestra descartada a l'etapa 1 podria haver anat millor amb una altra k. La justificació de la k fixa mesura aquest risc amb les dades anteriors.
+* **Sense K-fold.** La calibració de paràmetres (finestra, SIFT, k) es fa amb **una sola partició train → validation** (`split.json`: la de W2, 150 pistes de validation; el test no es toca). El diccionari i el Random Forest s'entrenen amb el train i es mesura l'accuracy a validation. El K-fold queda per als classificadors (03) i la confiança (02).
+* **Què es mesura.** Per a cada configuració: accuracy a validation amb el seu **error estàndard binomial** (≈ ±3.7 punts amb 150 pistes), macro F1, accuracy de train, frames (o descriptors) per pista, segons, i diferència amb la millor (veredicte «indistingible» si |Δ| < 2·EE(Δ)). L'`etapa1_analisi.md` resumeix l'efecte de cada paràmetre i el control de hop; l'`etapa2_analisi.md`, quant aporta k i quin és el k més petit indistingible del millor.
+* **Gràfiques.** Etapa 1: `e1_01_heatmap` (finestra × solapament o step × size), `e1_02_linies` (efecte de cada paràmetre), `e1_03_frames_temps` (accuracy i cost vs. frames), `e1_04_ranking` (top 5 i veredicte). Etapa 2: `e2_01_k_per_config`, `e2_02_heatmap_config_k`, `e2_03_temps_k`. Les barres d'error són l'EE binomial. Conjunta: `results/sweep/k_tres_caracteristiques.png`.
+* **Limitació.** Amb 150 pistes de validation, diferències de menys de ~7 punts són dins del soroll: per això passen 5 configuracions a l'etapa 2 i no només una. No es proven totes les combinacions: una finestra descartada a l'etapa 1 podria haver anat millor amb una altra k. La justificació de la k fixa mesura aquest risc amb les dades anteriors.
 
 ## Classificadors: validació creuada per hiperparàmetre (D10)
 

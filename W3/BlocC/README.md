@@ -99,11 +99,11 @@ Els scripts `00`-`04`, `sweep_plots.py` i `justifica_k_fixa.py` són **els matei
 les rutes dels comentaris); `src/` de C té la mateixa API que el d'A (`get_data`, `get_data_cfg`, `best_config`...).
 Per tant, el Bloc C fa exactament el mateix protocol, però amb la partició per artista:
 
-* **Escombrat en dues etapes** (D8): etapa 1 amb **k = 1000 fixa** (`K_FIX` a `src/config.py`) provant n_fft ∈ {128, 256, 512, 1024}
+* **Escombrat en dues etapes, sense K-fold** (D8): una sola partició train → validation per artista (450 pistes de validation); etapa 1 amb **k = 1000 fixa** (`K_FIX` a `src/config.py`) provant n_fft ∈ {128, 256, 512, 1024}
   × solapament ∈ {25, 50, 75}%; etapa 2 amb les **5 millors** finestres × k ∈ {200, 500, 1000, 2000, 3000}.
   Justificació de la k fixa amb les dades de FMA: `results/sweep/justificacio_k_fixa.md` (aquí ja n'hi hauria prou amb k=500,
   però es manté 1000 perquè A i C facin servir el mateix protocol i perquè a GTZAN-MFCC k=500 deixava la millor finestra fora del top).
-* **Classificadors** (D10): validació creuada simple per hiperparàmetre (sense imbricat), amb les mateixes graelles i els
+* **Classificadors** (D10): aquí sí que hi ha K-fold. Validació creuada simple per hiperparàmetre (sense imbricat), amb les mateixes graelles i els
   mateixos folds per a cada valor; els folds són `StratifiedGroupKFold` **agrupats per artista**.
 
 ```bash

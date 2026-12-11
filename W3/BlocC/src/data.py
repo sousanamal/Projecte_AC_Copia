@@ -84,6 +84,21 @@ def get_data(feature="mfcc", n_fft=2048, overlap=0.5, n_folds=N_FOLDS, sift_step
     return tracks, y, genres, make_folds(files, y, n_folds)
 
 
+def holdout_split(files, y):
+    """UNA sola partició train -> validation (la de split.json; el test no es toca). La fa servir l'escombrat
+    (calibració de paràmetres de MFCC, log-mel i SIFT), que NO fa K-fold. Retorna [(idx_train, idx_val)] amb el
+    mateix format que make_folds, de manera que src/cv.py funciona igual."""
+    s = make_split(files, y)
+    return [(np.asarray(s["train"]), np.asarray(s["val"]))]
+
+
+def get_data_holdout(feature="mfcc", n_fft=2048, overlap=0.5, sift_step=None, sift_size=None):
+    """Com get_data però amb una sola partició train/validation en lloc dels K folds."""
+    files, y, genres = get_valid_files()
+    tracks = extract_tracks(files, feature, n_fft, overlap)            # (FMA no té imatges: sift_* s'ignoren)
+    return tracks, y, genres, holdout_split(files, y)
+
+
 def get_data_cfg(feature, cfg, n_folds=N_FOLDS):
     """Com get_data però a partir d'un diccionari de configuració (el que retorna l'escombrat):
     {n_fft, overlap, k[, sift_step, sift_size]}."""
