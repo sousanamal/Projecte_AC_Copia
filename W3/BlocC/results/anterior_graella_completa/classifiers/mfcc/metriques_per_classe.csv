@@ -1,10 +1,10 @@
 model,genere,precision,recall,f1,suport
-Random Forest (ajustat),hiphop,0.7459,0.7995,0.7718,848
-Random Forest (ajustat),pop,0.5742,0.5506,0.5622,850
-Random Forest (ajustat),rock,0.6914,0.6702,0.6806,849
-Regressió logística (ajustat),hiphop,0.7357,0.7583,0.7468,848
-Regressió logística (ajustat),pop,0.5483,0.5471,0.5477,850
-Regressió logística (ajustat),rock,0.6848,0.6655,0.675,849
-SVM-RBF (ajustat),hiphop,0.7509,0.7606,0.7557,848
-SVM-RBF (ajustat),pop,0.5676,0.5529,0.5602,850
-SVM-RBF (ajustat),rock,0.6709,0.6796,0.6752,849
+Random Forest (ajustat),hiphop,0.6566,0.7647,0.7065,85
+Random Forest (ajustat),pop,0.5571,0.4588,0.5032,85
+Random Forest (ajustat),rock,0.6512,0.6588,0.655,85
+Regressió logística (ajustat),hiphop,0.6237,0.6824,0.6517,85
+Regressió logística (ajustat),pop,0.52,0.4588,0.4875,85
+Regressió logística (ajustat),rock,0.6552,0.6706,0.6628,85
+SVM-RBF (ajustat),hiphop,0.5909,0.6118,0.6012,85
+SVM-RBF (ajustat),pop,0.4884,0.4941,0.4912,85
+SVM-RBF (ajustat),rock,0.6667,0.6353,0.6506,85

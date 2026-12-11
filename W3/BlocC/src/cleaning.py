@@ -1,44 +1,28 @@
-"""Neteja automàtica del subconjunt FMA, amb la MATEIXA interfície que W3/BlocA/src/cleaning.py:
-
-    files, labels, genres = get_valid_files()
-
-  files  : rutes relatives 'genere/000002.mp3' (les de la columna `path` del CSV de metadades)
-  labels : array d'enters (índex del gènere dins de `genres`)
-  genres : llista de gèneres ordenada (['hiphop', 'pop', 'rock'])
-
-Diferències respecte a GTZAN: els fitxers són MP3 (no WAV) i no s'exigeix mono ni 22050 Hz (vegeu config.py);
-la llista de pistes la dona el CSV de metadades i no el contingut de la carpeta, perquè d'allà surt també l'artista.
-
-La validació de l'àudio es fa amb librosa, el mateix lector que utilitza el pipeline per extreure característiques.
-Així es descarten també els MP3 que soundfile podria no detectar correctament però que després fallarien amb librosa.
-"""
-import json
-
+"""Neteja i selecció exclusivament de la mostra reduïda de 300 pistes vàlides."""
 import librosa
 import numpy as np
-from joblib import Parallel, delayed
+import pandas as pd
 
-from .config import CACHE_DIR, DATA_DIR, MAX_DURATION, MIN_DURATION, RMS_THRESHOLD, VAR_THRESHOLD
-from .metadata import load_metadata, metadata_path
-
-
-# Incrementa aquesta versió quan canviï el criteri o el descodificador de validació.
-# Això força a reconstruir automàticament una memòria cau creada amb la validació antiga (soundfile).
-VALIDATION_VERSION = 2
+from .config import (
+    DATA_DIR,
+    GENRES,
+    MAX_DURATION,
+    MIN_DURATION,
+    N_PER_GENRE,
+    RMS_THRESHOLD,
+    SAMPLE_CSV,
+    SEED,
+    VAR_THRESHOLD,
+)
+from .metadata import artist_key, load_metadata
 
 
 def inspect_audio(path):
-    """Retorna la llista de motius de descart (buida => fitxer vàlid).
-
-    Es prova de descodificar l'MP3 amb librosa, igual que es farà més endavant
-    en l'extracció de característiques. Si la lectura falla, la pista es descarta.
-    """
+    """Retorna la llista de motius de descart (buida => fitxer vàlid)."""
     if not path.exists():
         return ["Fitxer no trobat"]
 
     try:
-        # sr=None conserva la freqüència original durant la comprovació.
-        # mono=True aplica la conversió a mono que també farà servir el pipeline.
         audio, sr = librosa.load(path, sr=None, mono=True)
     except Exception as e:
         return [f"Error de lectura/decodificació: {type(e).__name__}: {e}"]
@@ -64,67 +48,51 @@ def inspect_audio(path):
     return reasons
 
 
-def get_valid_files(data_dir=DATA_DIR, cache_file=CACHE_DIR / "valid_files.json", force=False, check_audio=True):
-    """Retorna (files, labels, genres). `files` són rutes relatives 'genere/nom.mp3'.
+def get_balanced_sample(out_path=SAMPLE_CSV, n_per_genre=N_PER_GENRE, seed=SEED, force=False, check_audio=True):
+    """Construeix o reutilitza el DataFrame reduït de 300 pistes vàlides (100 per gènere)."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists() and not force:
+        old = pd.read_csv(out_path)
+        valid = (
+            len(old) == n_per_genre * len(GENRES)
+            and set(old.genre) == set(GENRES)
+            and (old.groupby("genre").size() == n_per_genre).all()
+        )
+        if valid and (not check_audio or all(not inspect_audio(DATA_DIR / p) for p in old.path)):
+            if "artist_key" not in old.columns:
+                old["artist_key"] = old["artist"].map(artist_key)
+            return old
+        print("La mostra existent no és vàlida; es crearà de nou.")
 
-    check_audio=False salta la lectura de l'àudio i retorna TOTES les pistes del CSV (només per provar el split
-    sense tenir l'àudio descarregat); en aquest mode no es llegeix ni s'escriu la memòria cau.
-    """
     meta = load_metadata()
+    chosen = []
+    for genre in GENRES:
+        candidates = meta[meta.genre.astype(str).str.casefold() == genre]
+        candidates = candidates.sample(frac=1, random_state=seed).reset_index(drop=True)
+        accepted = []
+        for row in candidates.itertuples(index=False):
+            errors = inspect_audio(DATA_DIR / row.path) if check_audio else []
+            if not errors:
+                accepted.append(row._asdict())
+            else:
+                print(f"[DESCARTAT] {row.path}: {'; '.join(errors)}")
+            if len(accepted) == n_per_genre:
+                break
+        if len(accepted) < n_per_genre:
+            raise RuntimeError(f"Només hi ha {len(accepted)} àudios vàlids per a {genre}; en calen {n_per_genre}.")
+        chosen.extend(accepted)
 
-    if check_audio and cache_file.exists() and not force:
-        d = json.loads(cache_file.read_text())
-        # La versió evita reutilitzar resultats generats amb el validador antic.
-        if (d.get("n_metadata") == len(meta)
-                and d.get("validation_version") == VALIDATION_VERSION):
-            return d["files"], np.array(d["labels"]), d["genres"]
+    sample = pd.DataFrame(chosen).sample(frac=1, random_state=seed).reset_index(drop=True)
+    sample.to_csv(out_path, index=False)
+    print(f"Mostra reduïda desada ({len(sample)} pistes): {out_path}")
+    return sample
 
-    genres = sorted(meta["genre"].unique())
+
+def get_valid_files(force=False, check_audio=True):
+    """Retorna (files, labels, genres) EXCLUSIVAMENT de les 300 pistes del dataset reduït."""
+    sample = get_balanced_sample(SAMPLE_CSV, force=force, check_audio=check_audio)
+    genres = sorted(GENRES)
     gidx = {g: i for i, g in enumerate(genres)}
-
-    if check_audio:
-        results = Parallel(n_jobs=-1)(
-            delayed(inspect_audio)(data_dir / p) for p in meta["path"]
-        )
-    else:
-        results = [[] for _ in range(len(meta))]
-
-    files, labels, discarded = [], [], []
-
-    for p, g, reasons in zip(meta["path"], meta["genre"], results):
-        if reasons:
-            discarded.append({"file": p, "reasons": reasons})
-        else:
-            files.append(p)
-            labels.append(gidx[g])
-
-    for d in discarded:
-        print(f"[DESCARTAT] {d['file']}: {'; '.join(d['reasons'])}")
-
-    if discarded and all("Fitxer no trobat" in d["reasons"] for d in discarded) and len(discarded) == len(meta):
-        raise FileNotFoundError(
-            f"No s'ha trobat cap fitxer d'àudio a {data_dir}. "
-            "Executa descarregar_dades/download_fma_subset.py"
-        )
-
-    if check_audio:
-        cache_file.parent.mkdir(parents=True, exist_ok=True)
-        cache_file.write_text(json.dumps(
-            {
-                "validation_version": VALIDATION_VERSION,
-                "n_metadata": len(meta),
-                "metadata_csv": str(metadata_path()),
-                "files": files,
-                "labels": labels,
-                "genres": genres,
-                "discarded": discarded,
-            },
-            indent=1,
-        ))
-
-    print(
-        f"Validació completada: {len(files)} àudios vàlids, "
-        f"{len(discarded)} descartats."
-    )
-
-    return files, np.array(labels), genres
+    files = sample["path"].tolist()
+    labels = np.array([gidx[g] for g in sample["genre"]], dtype=int)
+    return files, labels, genres

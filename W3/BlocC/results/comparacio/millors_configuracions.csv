@@ -1,0 +1,3 @@
+strategy,feature,classifier,n_fft,overlap,k,validation_accuracy_selection
+random,mfcc,logreg,512,0.75,2000,0.7777777777777778
+artist,mel,logreg,1024,0.75,2000,0.6444444444444445

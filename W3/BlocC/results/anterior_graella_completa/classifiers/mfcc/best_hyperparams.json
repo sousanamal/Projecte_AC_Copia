@@ -10,23 +10,23 @@
     "random_forest": {
       "params": {
         "max_depth": null,
-        "max_features": 0.3,
+        "max_features": 0.1,
         "min_samples_leaf": 1
       },
-      "cv_acc_optimista": 0.7063068685234409
+      "cv_acc_optimista": 0.6196078431372548
     },
     "logreg": {
       "params": {
-        "logisticregression__C": 0.001
+        "logisticregression__C": 10
       },
-      "cv_acc_optimista": 0.6953180014638468
+      "cv_acc_optimista": 0.592156862745098
     },
     "svm": {
       "params": {
         "svc__C": 1,
-        "svc__gamma": 0.00015
+        "svc__gamma": 5e-05
       },
-      "cv_acc_optimista": 0.6764698177895914
+      "cv_acc_optimista": 0.5058823529411764
     }
   }
 }

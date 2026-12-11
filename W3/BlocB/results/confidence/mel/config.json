@@ -1,0 +1,12 @@
+{
+  "feature": "mel",
+  "boaw_cfg": {
+    "n_fft": 1024,
+    "overlap": 0.75,
+    "k": 1000
+  },
+  "n_clusters": 11,
+  "pca_dim": 30,
+  "prob_max_mitjana": 0.9997,
+  "entropia_normalitzada_mitjana": 0.0007
+}

@@ -1,0 +1,10 @@
+{
+  "feature": "mfcc",
+  "boaw_cfg": {
+    "n_fft": 256,
+    "overlap": 0.5,
+    "k": 1000
+  },
+  "n_clusters": 10,
+  "pca_dim": 30
+}

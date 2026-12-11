@@ -1,0 +1,19 @@
+feature,feature_label,mode,mode_label,algorithm,silhouette,ari,nmi,purity
+mfcc,MFCC (20),direct,Histograma directe (L2),K-Means,0.0501,0.2303,0.3627,0.4464
+mfcc,MFCC (20),direct,Histograma directe (L2),Ward,0.0413,0.2095,0.3582,0.4087
+mfcc,MFCC (20),hellinger,Arrel quadrada (Hellinger),K-Means,0.0783,0.2558,0.3719,0.4594
+mfcc,MFCC (20),hellinger,Arrel quadrada (Hellinger),Ward,0.0752,0.1777,0.3489,0.4099
+mfcc,MFCC (20),hellinger_pca,Hellinger + PCA (30D),K-Means,0.1442,0.2361,0.3599,0.4358
+mfcc,MFCC (20),hellinger_pca,Hellinger + PCA (30D),Ward,0.1308,0.2081,0.3695,0.4311
+mel,Log-mel (40),direct,Histograma directe (L2),K-Means,0.04,0.2004,0.3203,0.4087
+mel,Log-mel (40),direct,Histograma directe (L2),Ward,0.0288,0.1659,0.3239,0.3804
+mel,Log-mel (40),hellinger,Arrel quadrada (Hellinger),K-Means,0.0745,0.2393,0.37,0.4464
+mel,Log-mel (40),hellinger,Arrel quadrada (Hellinger),Ward,0.0542,0.2127,0.3603,0.4134
+mel,Log-mel (40),hellinger_pca,Hellinger + PCA (30D),K-Means,0.1565,0.2324,0.3598,0.4393
+mel,Log-mel (40),hellinger_pca,Hellinger + PCA (30D),Ward,0.1257,0.1988,0.3543,0.4028
+img,Imatge · SIFT dens (128),direct,Histograma directe (L2),K-Means,0.0789,0.174,0.2937,0.4111
+img,Imatge · SIFT dens (128),direct,Histograma directe (L2),Ward,0.0669,0.1828,0.2947,0.3828
+img,Imatge · SIFT dens (128),hellinger,Arrel quadrada (Hellinger),K-Means,0.0823,0.1846,0.3087,0.3981
+img,Imatge · SIFT dens (128),hellinger,Arrel quadrada (Hellinger),Ward,0.0646,0.1774,0.305,0.3946
+img,Imatge · SIFT dens (128),hellinger_pca,Hellinger + PCA (30D),K-Means,0.1298,0.193,0.3224,0.4146
+img,Imatge · SIFT dens (128),hellinger_pca,Hellinger + PCA (30D),Ward,0.1036,0.1602,0.281,0.3816

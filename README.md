@@ -56,15 +56,17 @@ El que es valora no és el valor d'accuracy sinó **cada decisió de disseny i l
 │   │   │   └── anterior_graella_completa/ <- resultats GTZAN del protocol anterior (graella completa + K-fold imbricat)
 │   │   └── README.md
 │   ├── BlocB/                   <- (pendent) entrenament no supervisat; reutilitza BlocA/src
-│   └── BlocC/                   <- ✅ Split per artista sobre FMA (hiphop, pop, rock), mateix format que el Bloc A
-│       ├── src/                 <- config, metadata, cleaning (MP3), split (per artista), data (K-fold agrupat), features, boaw, cv, pipeline
+│   └── BlocC/                   <- ✅ Split per artista vs split aleatori sobre FMA (300 pistes: hiphop, pop, rock)
+│       ├── main.py              <- punt d'entrada: 01 -> 02 -> 03 -> 04
+│       ├── src/                 <- config, metadata, cleaning, split, data (artist/random), features, boaw, cv,
+│       │                           sweep + sweep_plots (escombrat sense K-fold), models (graelles CV), pipeline, plots
 │       ├── experiments/
-│       │   ├── 01_split_per_artista.py <- crea results/split.json (70/15/15 per artista) + informe
-│       │   ├── 00_run_all.py, 01_sweep.py, 02_confidence.py, 03_classifiers.py, 04_compare_features.py,
-│       │   │   justifica_k_fixa.py, sweep_plots.py  <- els MATEIXOS scripts que el Bloc A (sense imatge)
-│       │   └── _common.py
-│       ├── results/             <- split.json i split/ (informe, taules, gràfiques); sweep/ confidence/ classifiers/ comparison/
-│       │   └── anterior_graella_completa/ <- resultats FMA del protocol anterior
+│       │   ├── 01_split_per_artista.py <- results/split.json (70/15/15 per artista) + informe
+│       │   ├── 02_sweep_i_models.py    <- per a split artist I random: escombrat sense K-fold + classificadors (CV simple)
+│       │   ├── 03_comparacio_splits.py <- millor combinació de cada partició avaluada a train/val/test
+│       │   └── 04_informe_i_checks.py  <- comprovacions de fuga + informe
+│       ├── results/             <- split.json, split/, sweep/<partició>/, classifiers/<partició>/, comparacio/
+│       │   └── anterior_graella_completa/ <- resultats del protocol anterior
 │       └── README.md
 └── W4/                          <- Setmana 4 (pendent): test fora de distribució + producte final
 ```
@@ -112,8 +114,8 @@ python W3/BlocA/experiments/justifica_k_fixa.py     # justificació de la k fixa
 
 # Setmana 3 · Bloc C (des de l'arrel del repositori)
 python descarregar_dades/download_fma_subset.py     # àudio FMA -> data/fma_subset (si no el teniu)
-python W3/BlocC/experiments/01_split_per_artista.py # split per artista (70/15/15) + informe -> W3/BlocC/results/
-python W3/BlocC/experiments/00_run_all.py           # mateix pipeline que el Bloc A (mfcc, mel) sobre el split per artista
+python W3/BlocC/main.py                             # split per artista + escombrat i classificadors (artist i random) + comparació + informe
+python W3/BlocC/main.py --quick                     # prova ràpida
 ```
 
 `02_confidence.py` i `03_classifiers.py` agafen **automàticament la millor configuració** del sweep de la característica
@@ -142,11 +144,11 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 
 ##### W3 · Bloc C (FMA, split per artista)
 
-* Subconjunt FMA (3000 clips: hiphop, pop, rock) amb metadades d'artista (`fma_subset_metadata.csv`).
+* Mostra reduïda de **300 pistes** de FMA (100 de hiphop, pop i rock; `W3/BlocC/results/comparacio/sample_300.csv`) amb metadades d'artista.
 * **Es reparteixen artistes, no pistes**: 70 / 15 / 15 de pistes i mateixa proporció de gèneres a cada conjunt (`W3/BlocC/results/split.json`, mateix format que el de W2). Cap artista és a dos conjunts.
-* K-fold (5) sobre train+validation amb `StratifiedGroupKFold` (agrupat per artista); el diccionari es reajusta dins de cada fold, com al Bloc A.
-* Escombrat en dues etapes i validació creuada simple dels classificadors: **mateix codi que el Bloc A** (`W3/BlocC/experiments/`).
-* Les dades surten en el mateix format que les d'entrada del Bloc A (`get_valid_files`, `get_data`, `get_bovw_dataset`), de manera que es reutilitzen els mateixos experiments.
+* Tot l'entrenament es fa **dues vegades**: amb el split per artista i amb un split aleatori estratificat (70/15/15), i es comparen les millors combinacions al test.
+* Escombrat de paràmetres **sense K-fold** (train → validation de la partició), en dues etapes com al Bloc A (k fixa = 1000 → finestra; després k sobre les 5 millors).
+* Classificadors amb **validació creuada simple** (5 folds sobre train+validation; agrupats per artista al split per artista, estratificats al random), sense imbricat.
 
 ##### Limitacions conegudes
 
@@ -189,8 +191,9 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 | ------ | ------ |
 | Split per artista (FMA, 3000 pistes, 932 artistes) | train 2100 / val 450 / test 450 (70.0 / 15.0 / 15.0%), 700/150/150 pistes per gènere a cada conjunt; **0 artistes compartits** |
 | Fuga amb un split aleatori per pistes | 80.9% de val i 78.9% de test tindrien l'artista a train |
-| Accuracy amb split per artista (protocol anterior) | MFCC 0.682 ± 0.034 (k=2000, n_fft=512, 75%, RF) · `W3/BlocC/results/anterior_graella_completa/` |
-| Accuracy amb split per artista (protocol nou: 2 etapes + CV simple) | _pendent_ (`python W3/BlocC/experiments/00_run_all.py`) |
+| Mostra reduïda actual (300 pistes, 224 artistes) | train 210 / val 45 / test 45; 0 artistes compartits; amb split aleatori, 42.2% de val i 24.4% de test tenen l'artista a train |
+| Comparació random vs artist (protocol anterior) | test: random 0.689 vs artist 0.489 (`W3/BlocC/results/comparacio/`, 45 pistes de test) |
+| Comparació random vs artist (protocol nou: escombrat sense K-fold + CV simple, per a cada partició) | _pendent_ (`python W3/BlocC/main.py`) |
 
 --------------------------------------------------------------------------------
 
@@ -477,7 +480,9 @@ Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/s
 * La proporció de gèneres és exacta (700/150/150) gràcies als molts artistes petits; amb una altra llavor o menys artistes petits podria desviar-se uns quants clips.
 * **Limitacions:** l'agrupament és pel nom d'artista (col·laboracions i àlies poden deixar fuga residual); només 3 gèneres (atzar 33%, no 10%), de manera que no es pot comparar numèricament amb GTZAN; no es controlen altres fonts de fuga (àlbum, sessió).
 
-**Decision.** S'usa aquest split (`W3/BlocC/results/split.json`, llavor 42) com a partició fixa de FMA; el test no es toca fins a l'avaluació final i no es refà amb `--force`. El Bloc C fa servir **els mateixos scripts** que el Bloc A (escombrat en dues etapes i validació creuada simple, D8 i D10) sobre aquest split: `python W3/BlocC/experiments/00_run_all.py`. Pendent: executar-lo amb l'àudio FMA i comparar l'accuracy amb un split aleatori per quantificar quant la inflava la fuga per artista.  
+* **Versió actual (mostra de 300 pistes):** 224 artistes; train 210 / val 45 / test 45 (70/15/15 per gènere); 0 artistes compartits. Amb un split aleatori, el 42.2% de val i el 24.4% de test tenen l'artista a train. L'escombrat i els classificadors es fan per a les dues particions i es comparen al test (`W3/BlocC/main.py`).
+
+**Decision.** S'usa aquest split (`W3/BlocC/results/split.json`, llavor 42) com a partició fixa de FMA; el test no es toca fins a l'avaluació final i no es refà amb `--force`. El Bloc C aplica el mateix protocol que el Bloc A (escombrat en dues etapes sense K-fold i validació creuada simple, D8 i D10), per al split per artista i per a l'aleatori: `python W3/BlocC/main.py`. Pendent: executar-lo amb l'àudio FMA i comparar l'accuracy amb un split aleatori per quantificar quant la inflava la fuga per artista.  
 **Owner.** *(assignar)*
 
 --------------------------------------------------------------------------------
