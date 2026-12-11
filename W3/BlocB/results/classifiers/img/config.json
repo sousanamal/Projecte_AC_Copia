@@ -1,0 +1,10 @@
+{
+  "feature": "img",
+  "boaw_cfg": {
+    "n_fft": 0,
+    "overlap": 0.0,
+    "k": 500
+  },
+  "n_clusters": 10,
+  "pca_dim": 30
+}

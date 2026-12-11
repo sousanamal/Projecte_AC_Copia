@@ -1,0 +1,12 @@
+{
+  "feature": "img",
+  "boaw_cfg": {
+    "n_fft": 0,
+    "overlap": 0.0,
+    "k": 500
+  },
+  "n_clusters": 13,
+  "pca_dim": 30,
+  "prob_max_mitjana": 0.9998,
+  "entropia_normalitzada_mitjana": 0.0003
+}

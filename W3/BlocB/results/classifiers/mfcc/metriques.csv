@@ -1,0 +1,4 @@
+algorithm,nom,n_clusters,silhouette,ari,nmi,purity
+ward,Aglomeratiu (Ward),10,0.1308,0.2081,0.3695,0.4311
+kmeans,K-Means,10,0.1442,0.2361,0.3599,0.4358
+gmm,GMM,10,0.1494,0.1852,0.338,0.4064

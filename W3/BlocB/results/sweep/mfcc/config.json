@@ -1,0 +1,11 @@
+{
+  "feature": "mfcc",
+  "boaw_cfg": {
+    "n_fft": 256,
+    "overlap": 0.5,
+    "k": 1000
+  },
+  "origen": "millor de l'escombrat K-fold",
+  "preprocessament": "Hellinger (arrel quadrada + L2) + PCA(30)",
+  "dades": "849 pistes (train+validation); etiquetes NO usades per entrenar"
+}

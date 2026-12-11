@@ -1,0 +1,12 @@
+grup,mida,genere_dominant,puresa,prob_mitjana_assignacio
+0,109,pop,0.2936,0.9991
+1,97,rock,0.2887,0.9998
+2,75,classical,0.8667,1.0
+3,74,hiphop,0.3514,1.0
+4,74,country,0.3919,1.0
+5,85,hiphop,0.2588,0.9998
+6,65,reggae,0.5077,0.9997
+7,65,country,0.2615,0.9994
+8,70,pop,0.5143,0.9989
+9,88,blues,0.3977,0.9998
+10,47,metal,0.9362,1.0
