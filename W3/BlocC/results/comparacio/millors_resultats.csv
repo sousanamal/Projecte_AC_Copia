@@ -1,0 +1,7 @@
+strategy,subset,accuracy,n_tracks
+random,train,1.0,210
+random,val,0.7777777777777778,45
+random,test,0.6888888888888889,45
+artist,train,1.0,210
+artist,val,0.6444444444444445,45
+artist,test,0.4888888888888889,45
