@@ -69,10 +69,14 @@ W3/BlocC/
 │   └── pipeline.py           <- get_bovw_dataset(): igual que A, + artists
 ├── experiments/
 │   ├── 01_split_per_artista.py   <- crea results/split.json i l'informe (aquest bloc)
+│   ├── 00_run_all.py, 01_sweep.py, 02_confidence.py, 03_classifiers.py, 04_compare_features.py,
+│   │   justifica_k_fixa.py, sweep_plots.py   <- els MATEIXOS scripts que el Bloc A (escombrat en 2 etapes + CV simple)
 │   └── _common.py                <- igual que A (FEATURES = mfcc, mel)
 └── results/
     ├── split.json            <- partició train/val/test per artista (format W2/A)
-    └── split/                <- informe, taules i gràfiques del split
+    ├── split/                <- informe, taules i gràfiques del split
+    ├── sweep/ confidence/ classifiers/ comparison/   <- es generen amb 00_run_all.py (protocol nou)
+    └── anterior_graella_completa/   <- resultats FMA del protocol anterior (graella completa + K-fold imbricat)
 ```
 
 ## Com s'executa
@@ -89,22 +93,33 @@ python W3/BlocC/experiments/01_split_per_artista.py --revalidate   # torna a val
 **No refeu el split (`--force`) un cop hàgiu mirat el test**: `results/split.json` és el que fixa el test per sempre
 (igual que `W2/results/split.json` al Bloc A).
 
-## Reutilitzar els experiments del Bloc A sobre FMA
+## Experiments sobre FMA (mateix codi que el Bloc A)
 
-`src/` de C té la mateixa API que el d'A i `experiments/_common.py` és el d'A, així que els scripts d'A funcionen
-copiats a `W3/BlocC/experiments/` sense tocar-los (s'ha comprovat amb dades sintètiques):
+Els scripts `00`-`04`, `sweep_plots.py` i `justifica_k_fixa.py` són **els mateixos que els del Bloc A** (només canvien
+les rutes dels comentaris); `src/` de C té la mateixa API que el d'A (`get_data`, `get_data_cfg`, `best_config`...).
+Per tant, el Bloc C fa exactament el mateix protocol, però amb la partició per artista:
+
+* **Escombrat en dues etapes** (D8): etapa 1 amb **k = 1000 fixa** (`K_FIX` a `src/config.py`) provant n_fft ∈ {128, 256, 512, 1024}
+  × solapament ∈ {25, 50, 75}%; etapa 2 amb les **5 millors** finestres × k ∈ {200, 500, 1000, 2000, 3000}.
+  Justificació de la k fixa amb les dades de FMA: `results/sweep/justificacio_k_fixa.md` (aquí ja n'hi hauria prou amb k=500,
+  però es manté 1000 perquè A i C facin servir el mateix protocol i perquè a GTZAN-MFCC k=500 deixava la millor finestra fora del top).
+* **Classificadors** (D10): validació creuada simple per hiperparàmetre (sense imbricat), amb les mateixes graelles i els
+  mateixos folds per a cada valor; els folds són `StratifiedGroupKFold` **agrupats per artista**.
 
 ```bash
-cp W3/BlocA/experiments/0[0-4]_*.py W3/BlocA/experiments/sweep_plots.py W3/BlocC/experiments/   # no sobreescriu 01_split_per_artista.py
-python W3/BlocC/experiments/01_sweep.py --feature mfcc
-python W3/BlocC/experiments/02_confidence.py --feature mfcc
+python W3/BlocC/experiments/00_run_all.py                   # tot: etapa 1 i 2 + confiança + classificadors + comparació (mfcc, mel)
+python W3/BlocC/experiments/00_run_all.py --quick           # prova ràpida
+python W3/BlocC/experiments/01_sweep.py --feature mfcc --etapa 1
+python W3/BlocC/experiments/01_sweep.py --feature mfcc mel --etapa 2
 python W3/BlocC/experiments/03_classifiers.py --feature mfcc
-python W3/BlocC/experiments/00_run_all.py --features mfcc mel      # tot (sense imatge: FMA no en té)
+python W3/BlocC/experiments/justifica_k_fixa.py             # llegeix results/anterior_graella_completa/
 ```
 
-Cal tenir en compte (cosmètic, no afecta els càlculs): només hi ha 3 classes, així que l'atzar és 33%, no 10%; les
-línies d'atzar de les gràfiques i el «top-3» (= 100%) d'`02_confidence.py` s'han de llegir amb això present.
-La característica `img` no existeix a C.
+Si es canvia un script al Bloc A, cal copiar-lo també aquí (`cp W3/BlocA/experiments/<script>.py W3/BlocC/experiments/`),
+excepte `_common.py`, que té `FEATURES = ["mfcc", "mel"]`.
+
+Cal tenir en compte: només hi ha 3 classes, així que l'atzar és 33% (les gràfiques ja el calculen com 1/nombre de gèneres) i el
+«top-3» d'`02_confidence.py` és sempre 100%. La característica `img` no existeix a C.
 
 ## Limitacions
 
@@ -115,5 +130,7 @@ La característica `img` no existeix a C.
 
 ## Estat
 
-Split, neteja i adaptació de les dades: **fets i provats** (split amb les metadades reals; pipeline complet amb àudio sintètic).
-Pendent: executar amb l'àudio real de FMA i córrer el pipeline d'A per mesurar quant baixa l'accuracy respecte a un split aleatori.
+Split, neteja i adaptació de les dades: **fets i provats** (split amb les metadades reals). Escombrat en dues etapes i
+validació creuada simple: **provats de punta a punta amb àudio sintètic** (MP3 amb els noms reals de FMA i el `split.json` real).
+Pendent: executar `00_run_all.py` amb l'àudio real de FMA (els resultats del protocol anterior són a
+`results/anterior_graella_completa/`) i comparar amb un split aleatori per mesurar quant baixa l'accuracy.

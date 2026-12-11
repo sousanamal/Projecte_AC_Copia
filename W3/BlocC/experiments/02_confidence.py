@@ -5,10 +5,10 @@ Canvi respecte a W2: amb K-fold cada pista de train+validation és predita UNA v
 NO l'ha vist (prediccions «out-of-fold»). L'anàlisi es fa sobre totes aquestes prediccions (≈ 850 pistes en lloc de 150).
 
 Ús:
-    python W3/BlocA/experiments/02_confidence.py --feature mfcc     # usa la millor configuració de l'escombrat
-    python W3/BlocA/experiments/02_confidence.py --feature mel --n_fft 512 --overlap 0.5 --k 500   # manual
+    python W3/BlocC/experiments/02_confidence.py --feature mfcc     # usa la millor configuració de l'escombrat
+    python W3/BlocC/experiments/02_confidence.py --feature mel --n_fft 512 --overlap 0.5 --k 500   # manual
 
-Sortida a W3/BlocA/results/confidence/<feature>/:
+Sortida a W3/BlocC/results/confidence/<feature>/:
   01_histograma_confianca.png, 02_fiabilitat.png, 03_accuracy_cobertura.png, 04_top_k.png,
   05_matriu_confusio.png, resum.csv, parelles_confoses.csv, config.json
 """
@@ -16,7 +16,7 @@ import argparse
 from collections import Counter
 
 import _common
-from _common import out_dir, resolve_config, save_json
+from _common import cfg_label, out_dir, resolve_config, save_json
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,13 +25,13 @@ from sklearn.ensemble import RandomForestClassifier
 
 from src.config import SEED
 from src.cv import fold_histograms
-from src.data import get_data
+from src.data import get_data_cfg
 from src.evaluation import plot_confusion, top_k_accuracy
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--feature", default="mfcc", choices=["mfcc", "mel", "img"])
+    p.add_argument("--feature", default="mfcc", choices=_common.FEATURES)
     p.add_argument("--n_fft", type=int, default=None)
     p.add_argument("--overlap", type=float, default=None)
     p.add_argument("--k", type=int, default=None)
@@ -40,7 +40,7 @@ def main():
     out = out_dir("confidence", a.feature)
 
     # --- prediccions out-of-fold: probabilitats de cada pista quan és fold de validació ---
-    tracks, y, genres, folds = get_data(a.feature, cfg["n_fft"], cfg["overlap"])
+    tracks, y, genres, folds = get_data_cfg(a.feature, cfg)
     fd = fold_histograms(tracks, y, folds, cfg["k"])
     proba, yva, acc_folds = [], [], []
     for f in fd:
@@ -85,7 +85,7 @@ def main():
     pd.DataFrame([dict(real=t, predit=q, errors=n, percent_errors=n / max(1, err.sum()))
                   for (t, q), n in pairs.most_common()]).round(4).to_csv(out / "parelles_confoses.csv", index=False)
 
-    ttl = f"{a.feature} · k={cfg['k']}" + ("" if a.feature == "img" else f", n_fft={cfg['n_fft']}, ov={cfg['overlap']:.0%}")
+    ttl = f"{a.feature} · {cfg_label(a.feature, cfg)}"
 
     fig, ax = plt.subplots(figsize=(6.5, 4.5))
     ax.hist([conf[ok], conf[err]], bins=bins, label=["encerta", "falla"], stacked=True, color=["tab:green", "tab:red"])

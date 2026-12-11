@@ -23,30 +23,50 @@ import pandas as pd
 from .boaw import fit_dictionary, histograms
 from .cleaning import get_valid_files
 from .config import RESULTS_DIR, SEED
-from .data import get_artists, get_data, make_split, take
+from .data import get_artists, get_data_cfg, make_split, take
 
 DEFAULTS = dict(n_fft=512, overlap=0.5, k=500)       # valors de partida (millor de W2/GTZAN), si encara no hi ha escombrat al Bloc C
 
 
+CFG_COLS = ["n_fft", "overlap", "sift_step", "sift_size"]   # el que defineix una «configuració» (sense k)
+
+
+def sweep_stage_csv(feature, stage):
+    """CSV d'una etapa de l'escombrat: stage=1 (k fixa: finestra o SIFT) o stage=2 (k sobre les millors de l'etapa 1)."""
+    return RESULTS_DIR / "sweep" / feature / f"etapa{stage}_{feature}.csv"
+
+
 def sweep_csv(feature):
-    return RESULTS_DIR / "sweep" / feature / f"sweep_{feature}.csv"
+    """CSV de referència de l'escombrat: el de l'etapa 2 (conté també les files de l'etapa 1 de les TOP_N amb k=K_FIX)."""
+    return sweep_stage_csv(feature, 2)
+
+
+def _cfg_from_row(r):
+    cfg = dict(n_fft=int(r.n_fft), overlap=float(r.overlap), k=int(r.k))
+    if int(r.get("sift_step", 0) or 0):
+        cfg.update(sift_step=int(r.sift_step), sift_size=int(r.sift_size))
+    return cfg
 
 
 def best_config(feature):
-    """Millor configuració (n_fft, overlap, k) de l'escombrat K-fold de la característica, o None."""
-    p = sweep_csv(feature)
-    if not p.exists():
-        return None
-    df = pd.read_csv(p)
-    g = df.groupby(["n_fft", "overlap", "k"]).val_acc.mean().reset_index()
-    r = g.loc[g.val_acc.idxmax()]
-    return dict(n_fft=int(r.n_fft), overlap=float(r.overlap), k=int(r.k))
+    """Millor configuració (n_fft, overlap, k [, sift_step, sift_size]) segons l'escombrat K-fold.
+    Es busca a l'etapa 2; si encara no s'ha fet, la millor de l'etapa 1 (amb k=K_FIX). Si no hi ha res, None."""
+    for stage in (2, 1):
+        p = sweep_stage_csv(feature, stage)
+        if p.exists():
+            df = pd.read_csv(p)
+            for c in CFG_COLS:
+                if c not in df:
+                    df[c] = 0
+            g = df.groupby(CFG_COLS + ["k"]).val_acc.mean().reset_index()
+            return _cfg_from_row(g.loc[g.val_acc.idxmax()])
+    return None
 
 
 def get_bovw_dataset(feature="mfcc", cfg=None):
     """Histogrames BoAW de TOTES les pistes amb la configuració indicada (o la millor de l'escombrat)."""
     cfg = cfg or best_config(feature) or DEFAULTS
-    tracks, y, genres, folds = get_data(feature, cfg["n_fft"], cfg["overlap"])
+    tracks, y, genres, folds = get_data_cfg(feature, cfg)
     files, _, _ = get_valid_files()
     split = make_split(files, y)
     tv = np.concatenate([split["train"], split["val"]])

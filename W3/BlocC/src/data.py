@@ -76,11 +76,19 @@ def make_folds(files, y, n_splits=N_FOLDS, seed=SEED):
     return [(tv[a], tv[b]) for a, b in sgkf.split(tv, y[tv], groups=art[tv])]
 
 
-def get_data(feature="mfcc", n_fft=2048, overlap=0.5, n_folds=N_FOLDS):
-    """Retorna (tracks, y, genres, folds). `tracks[i]` = matriu de frames de la pista i."""
+def get_data(feature="mfcc", n_fft=2048, overlap=0.5, n_folds=N_FOLDS, sift_step=None, sift_size=None):
+    """Retorna (tracks, y, genres, folds). `tracks[i]` = matriu de frames de la pista i.
+    `sift_step`/`sift_size` només s'usen amb feature="img" (SIFT dens); si són None s'usen els de config.py."""
     files, y, genres = get_valid_files()
-    tracks = extract_tracks(files, feature, n_fft, overlap)
+    tracks = extract_tracks(files, feature, n_fft, overlap)            # (FMA no té imatges: sift_* s'ignoren)
     return tracks, y, genres, make_folds(files, y, n_folds)
+
+
+def get_data_cfg(feature, cfg, n_folds=N_FOLDS):
+    """Com get_data però a partir d'un diccionari de configuració (el que retorna l'escombrat):
+    {n_fft, overlap, k[, sift_step, sift_size]}."""
+    return get_data(feature, int(cfg.get("n_fft", 0)), float(cfg.get("overlap", 0.0)), n_folds,
+                    sift_step=cfg.get("sift_step") or None, sift_size=cfg.get("sift_size") or None)
 
 
 def take(seq, idx):

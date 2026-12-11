@@ -1,5 +1,8 @@
 """D7 — Comparació directa MFCC vs Log-mel vs Imatge (ara amb SIFT) amb K-fold.
 
+Cada característica es compara amb la seva millor configuració de l'escombrat en dues etapes (etapa 2 si existeix;
+si no, la millor de l'etapa 1 amb k fixa).
+
 Ús (des de l'arrel, DESPRÉS d'haver executat 01_sweep.py [i opcionalment 02 i 03] per a cada característica):
     python W3/BlocA/experiments/04_compare_features.py
 
@@ -10,7 +13,7 @@ Llegeix W3/BlocA/results/{sweep,confidence,classifiers}/<feature>/ i escriu a W3
 import math
 
 import _common
-from _common import FEATURES, FEATURE_LABEL, load_sweep, n_val, out_dir
+from _common import CFG_COLS, FEATURES, FEATURE_LABEL, K_FIX, cfg_label, chance, n_val, out_dir, sweep_stage_csv
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -43,13 +46,18 @@ def grouped_bars(ax, groups, series, values, colors=None, fmt="{:.2f}"):
 
 def main():
     nv = n_val()
-    sw = {}
+    ch = chance()
+    sw, st1 = {}, {}
     for f in FEATURES:
-        df = load_sweep(f)
-        if df is None:
+        p1, p2 = sweep_stage_csv(f, 1), sweep_stage_csv(f, 2)
+        if p1.exists():
+            d1 = pd.read_csv(p1); st1[f] = sp.aggregate(d1[d1.k == K_FIX])
+        p = p2 if p2.exists() else (p1 if p1.exists() else None)
+        if p is None:
             print(f"[AVÍS] No hi ha sweep per a '{f}'. Executa: python W3/BlocA/experiments/01_sweep.py --feature {f}")
         else:
-            sw[f] = (df, sp.aggregate(df))
+            df = sp._fill(pd.read_csv(p))
+            sw[f] = (df, sp.aggregate(df).sort_values("acc", ascending=False).reset_index(drop=True))
     if not sw:
         raise SystemExit("No hi ha cap sweep. Executa primer 01_sweep.py.")
     out = out_dir("comparison")
@@ -58,15 +66,17 @@ def main():
     # ---------------------------------------------------------------- taula resum
     rows = []
     for f, (df, g) in sw.items():
-        b = g.loc[g.acc.idxmax()]
+        b = g.iloc[0]
         se = math.sqrt(b.acc * (1 - b.acc) / nv)
-        row = dict(feature=f, dim_frame=DIM[f], n_fft=int(b.n_fft) if f != "img" else "-",
-                   overlap=b.overlap if f != "img" else "-", k=int(b.k),
-                   val_acc=b.acc, std_folds=b.acc_std, val_macro_f1=b.f1, se_binomial=se, n_folds=df.fold.nunique())
+        row = dict(feature=f, dim_frame=DIM[f], configuracio=sp.label(f, b), n_fft=int(b.n_fft), overlap=b.overlap,
+                   sift_step=int(b.sift_step), sift_size=int(b.sift_size), k=int(b.k),
+                   val_acc=b.acc, std_folds=b.acc_std, min_fold=b.acc_min, max_fold=b.acc_max, val_macro_f1=b.f1,
+                   se_binomial=se, n_folds=df.fold.nunique())
         met = read("classifiers", f, "metriques.csv")
-        if met is not None:
-            top = met[met.variant == "ajustat"].sort_values("val_acc", ascending=False).iloc[0]
-            row.update(millor_classificador=NAMES_OF(top.model), clf_val_acc=top.val_acc, clf_val_macro_f1=top.val_macro_f1)
+        if met is not None and "params" in met:
+            top = met.sort_values("val_acc", ascending=False).iloc[0]
+            row.update(millor_classificador=NAMES_OF(top.model), clf_params=top.params, clf_val_acc=top.val_acc,
+                       clf_val_acc_std=top.val_acc_std, clf_val_macro_f1=top.val_macro_f1)
         conf = read("confidence", f, "resum.csv")
         if conf is not None:
             row.update(top2=conf.top2.iloc[0], top3=conf.top3.iloc[0])
@@ -85,9 +95,8 @@ def main():
     for i, r in enumerate(summ.itertuples()):
         ax.text(i - w / 2, r.val_acc + ci[i] + .01, f"{r.val_acc:.3f}", ha="center", fontsize=8)
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{FEATURE_LABEL[r.feature]}\nk={r.k}" + ("" if r.feature == "img" else f"\nfft={r.n_fft}, ov={r.overlap:.0%}")
-                        for r in summ.itertuples()], fontsize=8)
-    ax.axhline(0.10, color="gray", ls=":", label="Atzar")
+    ax.set_xticklabels([f"{FEATURE_LABEL[r.feature]}\n{r.configuracio}\nk={r.k}" for r in summ.itertuples()], fontsize=8)
+    ax.axhline(ch, color="gray", ls=":", label="Atzar")
     ax.set(ylabel="K-fold", title="Millor configuració de cada característica (RF)", ylim=(0, 1))
     ax.legend(fontsize=8); ax.grid(axis="y", alpha=.3)
     fig.tight_layout(); fig.savefig(out / "01_millor_per_caracteristica.png", dpi=150); plt.close(fig)
@@ -95,47 +104,46 @@ def main():
     # ------------------------------------------------------------------ 02 corbes k
     fig, ax = plt.subplots(figsize=(7.5, 4.8))
     for f, (df, g) in sw.items():
-        b = g.loc[g.acc.idxmax()]
-        d = sp.sel(g, int(b.n_fft), b.overlap).sort_values("k")
-        lbl = FEATURE_LABEL[f] + ("" if f == "img" else f" · fft={int(b.n_fft)}, ov={b.overlap:.0%}")
-        ax.errorbar(d.k, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2, color=COL[f], label=lbl)
+        b = g.iloc[0]
+        d = g[(g[CFG_COLS] == b[CFG_COLS]).all(axis=1)].sort_values("k")
+        ax.errorbar(d.k, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2, color=COL[f], label=f"{FEATURE_LABEL[f]} · {sp.label(f, b)}")
     sp._logk(ax, sorted(set().union(*[set(g.k) for _, g in sw.values()])))
-    ax.axhline(0.10, color="gray", ls=":")
+    ax.axhline(ch, color="gray", ls=":")
     ax.set(xlabel="k (mida del vocabulari)", ylabel="Accuracy (K-fold)",
-           title="Efecte de k segons la característica\n(cadascuna amb la seva millor finestra)")
+           title="Efecte de k segons la característica (etapa 2)\n(cadascuna amb la seva millor finestra / paràmetres SIFT)")
     ax.grid(alpha=.3); ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(out / "02_corbes_k.png", dpi=150); plt.close(fig)
 
-    # ------------------------------------------------------------- 03 efecte finestra
-    wf = [f for f in feats if f != "img" and sw[f][1].n_fft.nunique() + sw[f][1].overlap.nunique() > 2]
+    # ------------------------------------------------------------- 03 efecte finestra (etapa 1, k fixa)
+    wf = [f for f in feats if f != "img" and f in st1 and st1[f].n_fft.nunique() + st1[f].overlap.nunique() > 2]
     if wf:
         fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), sharey=True)
         for f in wf:
-            g = sw[f][1]; b = g.loc[g.acc.idxmax()]
-            d1 = sp.sel(g, overlap=b.overlap, k=int(b.k)).sort_values("n_fft")
-            d2 = sp.sel(g, n_fft=int(b.n_fft), k=int(b.k)).sort_values("overlap")
+            g = st1[f]; b = g.loc[g.acc.idxmax()]
+            d1 = g[np.isclose(g.overlap, b.overlap)].sort_values("n_fft")
+            d2 = g[g.n_fft == b.n_fft].sort_values("overlap")
             axes[0].errorbar(np.log2(d1.n_fft), d1.acc, yerr=d1.acc_std, marker="o", capsize=3, color=COL[f],
-                             label=f"{FEATURE_LABEL[f]} (k={int(b.k)}, ov={b.overlap:.0%})")
+                             label=f"{FEATURE_LABEL[f]} (ov={b.overlap:.0%})")
             axes[1].errorbar(d2.overlap * 100, d2.acc, yerr=d2.acc_std, marker="o", capsize=3, color=COL[f],
-                             label=f"{FEATURE_LABEL[f]} (k={int(b.k)}, fft={int(b.n_fft)})")
-        ffts = sorted(set().union(*[set(sw[f][1].n_fft) for f in wf]))
-        axes[0].set_xticks(np.log2(ffts)); axes[0].set_xticklabels(ffts)
-        axes[0].set(xlabel="n_fft", ylabel="Accuracy (K-fold)", title="Mida de finestra")
-        axes[1].set(xlabel="Solapament (%)", title="Solapament")
+                             label=f"{FEATURE_LABEL[f]} (fft={int(b.n_fft)})")
+        ffts = sorted(set().union(*[set(st1[f].n_fft) for f in wf]))
+        axes[0].set_xticks(np.log2(ffts)); axes[0].set_xticklabels([int(x) for x in ffts])
+        axes[0].set(xlabel="n_fft", ylabel=f"Accuracy (K-fold, k={K_FIX})", title="Mida de finestra (etapa 1)")
+        axes[1].set(xlabel="Solapament (%)", title="Solapament (etapa 1)")
         for a_ in axes:
             a_.grid(alpha=.3); a_.legend(fontsize=8)
         fig.tight_layout(); fig.savefig(out / "03_efecte_finestra.png", dpi=150); plt.close(fig)
 
     # ------------------------------------------- 04 classificadors per característica
     mets = {f: read("classifiers", f, "metriques.csv") for f in feats}
-    mets = {f: m[m.variant == "ajustat"] for f, m in mets.items() if m is not None}
+    mets = {f: m for f, m in mets.items() if m is not None and "params" in m}
     if mets:
         keys = list(MODEL_NAME)
         vals = {FEATURE_LABEL[f]: {MODEL_NAME[k]: m.set_index("model").val_acc.get(k, np.nan) for k in keys} for f, m in mets.items()}
         fig, ax = plt.subplots(figsize=(9, 4.8))
         grouped_bars(ax, [MODEL_NAME[k] for k in keys], [FEATURE_LABEL[f] for f in mets], vals, {FEATURE_LABEL[f]: COL[f] for f in mets})
-        ax.axhline(0.10, color="gray", ls=":")
-        ax.set(ylabel="Accuracy (K-fold, classificadors ajustats)", ylim=(0, 1), title="Classificadors × característica (histogrames BoAW)")
+        ax.axhline(ch, color="gray", ls=":")
+        ax.set(ylabel="Accuracy (K-fold, millor valor de cada model)", ylim=(0, 1), title="Classificadors × característica (histogrames BoAW)")
         ax.legend(fontsize=8); ax.grid(axis="y", alpha=.3)
         fig.tight_layout(); fig.savefig(out / "04_classificadors_per_caracteristica.png", dpi=150); plt.close(fig)
 
@@ -155,8 +163,7 @@ def main():
     for f, m in mets.items():
         pc = read("classifiers", f, "metriques_per_classe.csv")
         best = m.sort_values("val_acc", ascending=False).iloc[0].model
-        name = MODEL_NAME[best] + " (ajustat)"
-        full = {"random_forest": "Random Forest", "logreg": "Regressió logística", "svm": "SVM-RBF"}[best] + " (ajustat)"
+        full = {"random_forest": "Random Forest", "logreg": "Regressió logística", "svm": "SVM-RBF"}[best] + " (millor)"
         cols[f"{FEATURE_LABEL[f]}\n{MODEL_NAME[best]}"] = pc[pc.model == full].set_index("genere").f1
     if cols:
         M = pd.DataFrame(cols)
@@ -167,17 +174,17 @@ def main():
         for i in range(M.shape[0]):
             for j in range(M.shape[1]):
                 ax.text(j, i, f"{M.values[i, j]:.2f}", ha="center", va="center", fontsize=8, color="w" if M.values[i, j] < .6 else "k")
-        ax.set_title("F1 per gènere (millor classificador ajustat de cada característica)")
+        ax.set_title("F1 per gènere (millor classificador de cada característica)")
         fig.colorbar(im); fig.tight_layout(); fig.savefig(out / "06_f1_per_genere.png", dpi=150); plt.close(fig)
         M.round(3).to_csv(out / "f1_per_genere.csv")
 
     # ------------------------------------------------------------------ anàlisi md
     L = ["# Comparació automàtica de característiques", "",
-         "_Cada característica es compara amb la seva millor configuració triada amb K-fold (RF). "
+         "_Cada característica es compara amb la seva millor configuració de l'escombrat en dues etapes (K-fold, RF). "
          "Xifres calculades automàticament; la interpretació va al README (D7)._", "",
          "| Característica | Dim./frame | Millor config | Accuracy | Macro F1 | Std folds |", "|---|---|---|---|---|---|"]
     for r in summ.itertuples():
-        cfg = f"k={r.k}" + ("" if r.feature == "img" else f", fft={r.n_fft}, ov={r.overlap:.0%}")
+        cfg = f"{r.configuracio}, k={r.k}"
         L.append(f"| {FEATURE_LABEL[r.feature]} | {r.dim_frame} | {cfg} | {r.val_acc:.3f} | {r.val_macro_f1:.3f} | {r.std_folds:.3f} |")
     L.append("\n## Diferències entre característiques vs. soroll\n")
     rr = list(summ.itertuples())
@@ -188,6 +195,7 @@ def main():
         L.append(f"- {FEATURE_LABEL[a_.feature]} − {FEATURE_LABEL[b_.feature]}: {d*100:+.1f} punts; marge ≈ ±{1.96*sed*100:.1f} punts → **{verdict}**.")
     L += ["", "## Precaucions", "",
           "- La millor configuració de cada característica s'ha triat amb els mateixos folds on es compara: optimisme igual per a totes, però real.",
+          "- L'escombrat és en dues etapes (k fixa i després k sobre les millors): no s'han provat totes les combinacions; una configuració descartada a l'etapa 1 podria haver anat millor amb una altra k.",
           "- Les dimensions per frame difereixen (20, 40, 128): no és una comparació «a igual nombre de dimensions».",
           "- A la imatge, un «frame» és un descriptor SIFT 2D (no una columna com a W2): compareu amb els resultats de W2 (0.591) abans d'atribuir la millora al canvi.",
           "- Tot sobre GTZAN: la fuga per artista afecta per igual totes les característiques; el Bloc C (FMA per artista) i W4 ho aclariran."]

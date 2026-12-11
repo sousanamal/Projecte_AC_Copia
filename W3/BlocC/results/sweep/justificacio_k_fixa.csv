@@ -1,0 +1,9 @@
+feature,k,finestres,perdua_mitjana_pts,perdua_max_pts,spearman_vs_real,millor_finestra_real,posicio_millor_real,millor_real_al_top,acc_millor_finestra,perdua_aparellada_millor_real_pts,ee_pts,veredicte,cost_relatiu_vs_kfix
+mfcc,200,6,1.1055,1.8454,0.4857,512/75%,4,True,0.6765,1.8058,0.7976,supera el soroll,0.2
+mfcc,500,6,0.8438,1.3735,0.7714,512/75%,1,True,0.6734,0.8634,0.4277,supera el soroll,0.5
+mfcc,1000,6,0.4841,0.9425,0.8286,512/75%,2,True,0.6781,0.5499,0.5358,dins del soroll,1.0
+mfcc,2000,6,0.0786,0.3925,0.9429,512/75%,1,True,0.682,-0.0,0.0,dins del soroll,2.0
+mel,200,6,0.7461,1.4134,-0.0286,1024/75%,6,False,0.649,1.4134,0.331,supera el soroll,0.2
+mel,500,6,0.301,1.0998,0.7714,1024/75%,3,True,0.6549,0.3524,0.5802,dins del soroll,0.5
+mel,1000,6,0.2356,0.5888,0.8286,1024/75%,3,True,0.6549,0.5499,0.2663,supera el soroll,1.0
+mel,2000,6,0.2164,0.4335,0.7143,1024/75%,1,True,0.6565,-0.0,0.0,dins del soroll,2.0

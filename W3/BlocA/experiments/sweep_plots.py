@@ -1,47 +1,81 @@
-"""Gràfiques separades i anàlisi automàtica de l'escombrat (les usa 01_sweep.py).
-Igual que a W2, però cada punt és ara la MITJANA DE K FOLDS i la barra d'error és la desviació entre folds."""
+"""Gràfiques i anàlisi automàtica de l'escombrat en dues etapes (les fa servir 01_sweep.py).
+
+Cada punt és la MITJANA DELS K FOLDS; les barres d'error són la desviació estàndard entre folds (estabilitat).
+Les comparacions amb la millor configuració són APARELLADES (mateixos folds): Δ mitjà i error estàndard de Δ.
+
+Etapa 1 (k fixa)   -> e1_01_heatmap.png, e1_02_linies.png, e1_03_frames_temps.png, e1_04_ranking.png,
+                      e1_05_folds.png, etapa1_ranking.csv, etapa1_analisi.md
+Etapa 2 (k)        -> e2_01_k_per_config.png, e2_02_heatmap_config_k.png, e2_03_temps_k.png, e2_04_folds.png,
+                      etapa2_ranking.csv, etapa2_analisi.md
+Conjunta (3 caract.)-> results/sweep/k_tres_caracteristiques.png i .md
+"""
 import math
+
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from _common import FEATURE_LABEL, n_val, out_dir
+from _common import (CFG_COLS, FEATURE_LABEL, FEATURES, chance, n_val, out_dir, paired, sweep_stage_csv)
 
-CHANCE = 0.10
+COL = {"mfcc": "tab:blue", "mel": "tab:orange", "img": "tab:green"}
+
+
+# ------------------------------------------------------------------ utilitats
+def _fill(df):
+    df = df.copy()
+    for c in CFG_COLS:
+        if c not in df:
+            df[c] = 0
+    for c in ["train_acc", "frames_per_pista", "temps_fold_s"]:
+        if c not in df:
+            df[c] = np.nan
+    return df
 
 
 def aggregate(df):
-    """Una fila per configuració (n_fft, overlap, k): mitjana i std de l'accuracy entre folds."""
-    g = (df.groupby(["n_fft", "overlap", "k"])
-           .agg(acc=("val_acc", "mean"), acc_std=("val_acc", "std"),
-                f1=("val_f1", "mean"), n=("val_acc", "size")).reset_index())
+    """Una fila per configuració + k: mitjana, std, mínim i màxim de l'accuracy entre folds."""
+    df = _fill(df)
+    g = (df.groupby(CFG_COLS + ["k"])
+           .agg(acc=("val_acc", "mean"), acc_std=("val_acc", "std"), acc_min=("val_acc", "min"),
+                acc_max=("val_acc", "max"), f1=("val_f1", "mean"), train=("train_acc", "mean"),
+                frames=("frames_per_pista", "mean"), temps=("temps_fold_s", "mean"), n=("val_acc", "size"))
+           .reset_index())
     g["acc_std"] = g.acc_std.fillna(0.0)
+    g["hop"] = [max(1, int(round(n * (1 - o)))) if n else 0 for n, o in zip(g.n_fft, g.overlap)]
     return g
 
 
-def sel(g, n_fft=None, overlap=None, k=None):
-    d = g
-    if n_fft is not None:
-        d = d[d.n_fft == n_fft]
-    if overlap is not None:
-        d = d[np.isclose(d.overlap, overlap)]
-    if k is not None:
-        d = d[d.k == k]
-    return d
+def label(feature, r, with_k=False):
+    """Nom curt d'una configuració (fila amb n_fft/overlap o sift_step/sift_size)."""
+    s = (f"step={int(r.sift_step)}, size={int(r.sift_size)}" if feature == "img"
+         else f"fft={int(r.n_fft)}, ov={float(r.overlap):.0%}")
+    return s + (f", k={int(r.k)}" if with_k else "")
 
 
-def refs(g):
-    """Finestra de referència per a les gràfiques «només varia k»: 512/50% (la millor de W2) o la més propera."""
-    ffts, ovs = sorted(g.n_fft.unique()), sorted(g.overlap.unique())
-    f0 = 512 if 512 in ffts else ffts[len(ffts) // 2]
-    o0 = 0.5 if any(np.isclose(ovs, 0.5)) else ovs[len(ovs) // 2]
-    return int(f0), float(o0)
+def fold_series(df, r):
+    """Accuracy per fold (ordenada per fold) d'una configuració + k."""
+    df = _fill(df)
+    m = np.ones(len(df), bool)
+    for c in CFG_COLS + ["k"]:
+        m &= np.isclose(df[c].astype(float), float(getattr(r, c)))
+    return df[m].sort_values("fold").val_acc.values
 
 
-def _hop(n_fft, ov):
-    return max(1, int(round(n_fft * (1 - ov))))
+def with_paired(df, g):
+    """Afegeix a g la diferència aparellada (per folds) respecte a la millor fila i el veredicte."""
+    g = g.sort_values("acc", ascending=False).reset_index(drop=True)
+    best = fold_series(df, g.iloc[0])
+    d, se, ver = [], [], []
+    for r in g.itertuples():
+        q = paired(fold_series(df, r), best) if len(fold_series(df, r)) == len(best) else dict(mean=np.nan, se=np.nan, verdict="")
+        d.append(q["mean"]); se.append(q["se"])
+        ver.append("millor" if r.Index == 0 else ("indistingible del millor" if q["verdict"] == "dins del soroll" else "pitjor (supera el soroll)"))
+    g["delta_vs_millor"] = d
+    g["se_delta"] = se
+    g["veredicte"] = ver
+    return g
 
 
 def _save(fig, out, name):
@@ -57,204 +91,317 @@ def _logk(ax, ks):
     ax.minorticks_off()
 
 
-# ---------------------------------------------------------------- 1. només k
-def plot_k_only(g, feature, out):
-    f0, o0 = refs(g)
-    d = sel(g, f0, o0).sort_values("k")
-    fig, ax = plt.subplots(figsize=(7.5, 4.8))
-    ax.errorbar(d.k, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2, label="Accuracy (K-fold)")
-    ax.plot(d.k, d.f1, marker="s", ls="--", alpha=.7, label="Macro F1")
-    ax.axhline(CHANCE, color="gray", ls=":", label="Atzar (10%)")
-    b = d.loc[d.acc.idxmax()]
-    ax.annotate(f"millor: k={int(b.k)}\nacc={b.acc:.3f}", (b.k, b.acc), textcoords="offset points",
-                xytext=(15, -40), arrowprops=dict(arrowstyle="->"))
-    _logk(ax, d.k)
-    win = "sense finestra (imatge ja calculada)" if feature == "img" else f"finestra fixa: n_fft={f0}, solapament={o0:.0%}"
-    ax.set(xlabel="k (mida del vocabulari)", ylabel="Accuracy (mitjana ± std entre folds)", ylim=(0, None),
-           title=f"{FEATURE_LABEL[feature]} · efecte de k\n({win})")
-    ax.grid(alpha=.3); ax.legend()
-    _save(fig, out, "01_k.png")
-    return int(b.k)
-
-
-# ------------------------------------------------------- 2. només la finestra
-def plot_window(g, feature, out, k_ref):
-    f0, o0 = refs(g)
-    d = sel(g, overlap=o0, k=k_ref).sort_values("n_fft")
-    if len(d) > 1:
-        fig, ax = plt.subplots(figsize=(7, 4.6))
-        x = np.arange(len(d))
-        ax.errorbar(x, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2)
-        ax.set_xticks(x)
-        ax.set_xticklabels([f"{int(f)}\n(hop={_hop(f, o0)})" for f in d.n_fft])
-        ax.set(xlabel="Mida de la finestra n_fft (mostres)", ylabel="Accuracy (K-fold)",
-               title=f"{FEATURE_LABEL[feature]} · efecte de la mida de finestra\n(k={k_ref}, solapament={o0:.0%})")
-        ax.grid(alpha=.3)
-        _save(fig, out, "02a_finestra_mida.png")
-    d = sel(g, n_fft=f0, k=k_ref).sort_values("overlap")
-    if len(d) > 1:
-        fig, ax = plt.subplots(figsize=(7, 4.6))
-        x = np.arange(len(d))
-        ax.errorbar(x, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2, color="tab:orange")
-        ax.set_xticks(x)
-        ax.set_xticklabels([f"{o:.0%}\n(hop={_hop(f0, o)})" for o in d.overlap])
-        ax.set(xlabel="Solapament entre finestres", ylabel="Accuracy (K-fold)",
-               title=f"{FEATURE_LABEL[feature]} · efecte del solapament\n(k={k_ref}, n_fft={f0})")
-        ax.grid(alpha=.3)
-        _save(fig, out, "02b_finestra_solapament.png")
-
-
-# ------------------------------------------------------------- 3. combinacions
-def plot_combinations(g, feature, out):
-    ovs, ffts = sorted(g.overlap.unique()), sorted(g.n_fft.unique())
-    if len(ovs) * len(ffts) > 1:
-        fig, axes = plt.subplots(1, len(ovs), figsize=(4.3 * len(ovs), 4.4), sharey=True, squeeze=False)
-        for ax, o in zip(axes[0], ovs):
-            for f in ffts:
-                d = sel(g, f, o).sort_values("k")
-                ax.errorbar(d.k, d.acc, yerr=d.acc_std, marker="o", capsize=2, label=f"n_fft={int(f)}")
-            _logk(ax, g.k.unique())
-            ax.set(title=f"solapament {o:.0%}", xlabel="k"); ax.grid(alpha=.3)
-        axes[0][0].set_ylabel("Accuracy (K-fold)"); axes[0][-1].legend(fontsize=8)
-        fig.suptitle(f"{FEATURE_LABEL[feature]} · k × finestra")
-        _save(fig, out, "03a_combinacions_k_finestra.png")
-
-    t = g.sort_values("acc", ascending=False).head(10).iloc[::-1]
+def _params(feature):
+    """(paràmetre de les files, paràmetre de les columnes, etiquetes) segons la característica."""
     if feature == "img":
-        labels = [f"k={int(r.k)}" for r in t.itertuples()]
-    else:
-        labels = [f"k={int(r.k)} · fft={int(r.n_fft)} · ov={r.overlap:.0%}" for r in t.itertuples()]
-    fig, ax = plt.subplots(figsize=(8, 5))
-    ax.barh(labels, t.acc, xerr=t.acc_std, color="tab:blue", capsize=3)
-    ax.set(xlabel="Accuracy (K-fold)", title=f"{FEATURE_LABEL[feature]} · 10 millors configuracions")
-    ax.set_xlim(max(0, t.acc.min() - 0.08), None); ax.grid(axis="x", alpha=.3)
-    _save(fig, out, "03b_top10_configuracions.png")
+        return "sift_step", "sift_size", "step (px entre punts)", "size (px del tros)"
+    return "n_fft", "overlap", "n_fft (mida de finestra)", "solapament"
 
 
-# -------------------------------------------------------------- 4. matrius
-def _heat(piv, xlabel, ylabel, title, path_out, out):
-    fig, ax = plt.subplots(figsize=(6.5, 4.4))
-    im = ax.imshow(piv.values, cmap="viridis", aspect="auto", origin="lower")
-    ax.set_xticks(range(len(piv.columns))); ax.set_xticklabels(piv.columns)
-    ax.set_yticks(range(len(piv.index))); ax.set_yticklabels(piv.index)
-    vmid = (np.nanmax(piv.values) + np.nanmin(piv.values)) / 2
+def _fmt(p, v):
+    if isinstance(v, str):
+        return v
+    return f"{v:.0%}" if p == "overlap" else str(int(v))
+
+
+def _heat(ax, piv, rowp, colp, std=None, cmap="viridis"):
+    im = ax.imshow(piv.values, cmap=cmap, aspect="auto")
+    ax.set_xticks(range(piv.shape[1])); ax.set_xticklabels([_fmt(colp, c) for c in piv.columns])
+    ax.set_yticks(range(piv.shape[0])); ax.set_yticklabels([_fmt(rowp, r) for r in piv.index])
+    vmax, vmin = np.nanmax(piv.values), np.nanmin(piv.values)
     for i in range(piv.shape[0]):
         for j in range(piv.shape[1]):
             v = piv.values[i, j]
-            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8, color="k" if v > vmid else "w")
-    ax.set(xlabel=xlabel, ylabel=ylabel, title=title)
-    fig.colorbar(im, label="Accuracy (K-fold)")
-    _save(fig, out, path_out)
+            if np.isnan(v):
+                continue
+            t = f"{v:.3f}" + (f"\n±{std.values[i, j]:.3f}" if std is not None else "")
+            ax.text(j, i, t, ha="center", va="center", fontsize=8,
+                    color="w" if v < vmin + .6 * (vmax - vmin + 1e-12) else "k",
+                    fontweight="bold" if v == vmax else "normal")
+    return im
 
 
-def plot_heatmaps(g, feature, out, best):
-    if g.n_fft.nunique() > 1 and g.k.nunique() > 1:
-        piv = sel(g, overlap=best.overlap).pivot(index="n_fft", columns="k", values="acc")
-        _heat(piv, "k", "n_fft", f"{FEATURE_LABEL[feature]} · n_fft × k (solapament={best.overlap:.0%})",
-              "04a_matriu_nfft_k.png", out)
-    if g.n_fft.nunique() > 1 and g.overlap.nunique() > 1:
-        piv = sel(g, k=int(best.k)).pivot(index="n_fft", columns="overlap", values="acc")
-        piv.columns = [f"{c:.0%}" for c in piv.columns]
-        _heat(piv, "Solapament", "n_fft", f"{FEATURE_LABEL[feature]} · n_fft × solapament (k={int(best.k)})",
-              "04b_matriu_nfft_solapament.png", out)
-
-
-# ----------------------------------------------------------------------- 5. 3D
-def _surf(X, Y, Z, bx, by, bz, xlabel, ylabel, xt, xtl, yt, ytl, title, out, name):
-    fig = plt.figure(figsize=(7.5, 6)); ax = fig.add_subplot(projection="3d")
-    try:
-        ax.plot_trisurf(X, Y, Z, cmap="viridis", alpha=.8)
-    except Exception:       # amb pocs punts (graella petita) no es pot triangular: només dibuixem punts
-        pass
-    ax.scatter(X, Y, Z, c=Z, cmap="viridis", s=25)
-    ax.scatter([bx], [by], [bz], color="red", marker="*", s=180, label=f"màxim: {bz:.3f}")
-    ax.set_xticks(xt); ax.set_xticklabels(xtl); ax.set_yticks(yt); ax.set_yticklabels(ytl)
-    ax.set(xlabel=xlabel, ylabel=ylabel, zlabel="Accuracy (K-fold)", title=title)
-    ax.view_init(elev=25, azim=-60); ax.legend(loc="upper left")
-    _save(fig, out, name)
-
-
-def plot_3d(g, feature, out, best):
-    if g.n_fft.nunique() > 1 and g.k.nunique() > 1:
-        d = sel(g, overlap=best.overlap)
-        ks, ffts = sorted(d.k.unique()), sorted(d.n_fft.unique())
-        _surf(np.log2(d.k), np.log2(d.n_fft), d.acc, math.log2(best.k), math.log2(best.n_fft), best.acc,
-              "k", "n_fft", np.log2(ks), ks, np.log2(ffts), [int(f) for f in ffts],
-              f"{FEATURE_LABEL[feature]} · k × n_fft (solapament={best.overlap:.0%})", out, "05a_3d_k_nfft.png")
-    if g.n_fft.nunique() > 1 and g.overlap.nunique() > 1:
-        d = sel(g, k=int(best.k))
-        ovs, ffts = sorted(d.overlap.unique()), sorted(d.n_fft.unique())
-        _surf(d.overlap * 100, np.log2(d.n_fft), d.acc, best.overlap * 100, math.log2(best.n_fft), best.acc,
-              "Solapament (%)", "n_fft", [o * 100 for o in ovs], [f"{o:.0%}" for o in ovs],
-              np.log2(ffts), [int(f) for f in ffts],
-              f"{FEATURE_LABEL[feature]} · solapament × n_fft (k={int(best.k)})", out, "05b_3d_solapament_nfft.png")
-
-
-# ------------------------------------------------------------ anàlisi automàtica
-def write_analysis(df, g, feature, out, k_ref):
-    nv = n_val()
-    best = g.loc[g.acc.idxmax()]
-    f0, o0 = refs(g)
-    # Error estàndard binomial amb TOTES les pistes avaluades (cada pista és validació un cop)
-    se = math.sqrt(best.acc * (1 - best.acc) / nv) if nv else None
-    tol = se if se else 0.01
-    L = [f"# Anàlisi automàtica de l'escombrat · {FEATURE_LABEL[feature]}", "",
-         "_Xifres calculades automàticament a partir del CSV. La interpretació va al README (decisions D7-D10)._", "",
-         "## Dades de l'escombrat",
-         f"- Configuracions: {len(g)} · folds per configuració: {df.fold.nunique()} · pistes avaluades en total: {nv}",
-         f"- **Millor configuració:** k={int(best.k)}"
-         + ("" if feature == "img" else f", n_fft={int(best.n_fft)}, solapament={best.overlap:.0%}")
-         + f" → accuracy {best.acc:.3f} ± {best.acc_std:.3f} (std entre folds), macro F1 {best.f1:.3f}"]
-    if se:
-        L.append(f"- **Soroll de l'estimació:** error estàndard binomial ≈ {se:.3f} (≈{se*100:.1f} punts) amb {nv} pistes. "
-                 f"Diferències menors que ~{2*se*100:.1f} punts no es poden distingir.")
-    ks, ffts = sorted(g.k.unique()), sorted(g.n_fft.unique())
-    edge = []
-    if int(best.k) == max(ks): edge.append("k és el màxim de la graella")
-    if feature != "img" and int(best.n_fft) == min(ffts): edge.append("n_fft és el mínim de la graella")
-    L.append("- **Vora de la graella:** " + ("; ".join(edge) + " → l'òptim pot ser fora del rang provat." if edge else "no (òptim a l'interior)."))
-
-    dk = sel(g, f0, o0).sort_values("k")
-    L += ["", "## Efecte de k (només varia k)" + ("" if feature == "img" else f" · finestra fixa n_fft={f0}, solapament={o0:.0%}"),
-          "", "| k | Accuracy | Macro F1 |", "|---|---|---|"]
-    L += [f"| {int(r.k)} | {r.acc:.3f} ± {r.acc_std:.3f} | {r.f1:.3f} |" for r in dk.itertuples()]
-    ok = dk[dk.acc >= dk.acc.max() - tol]
-    L.append(f"\n- Millor k: **{int(dk.loc[dk.acc.idxmax()].k)}**. A partir de **k={int(ok.k.min())}** l'accuracy ja és "
-             f"indistingible del màxim (marge = {tol*100:.1f} punts).")
-
-    if feature != "img":
-        dw = sel(g, overlap=o0, k=k_ref); do = sel(g, n_fft=f0, k=k_ref)
-        rf, ro = dw.acc.max() - dw.acc.min(), do.acc.max() - do.acc.min()
-        def verdict(r): return "" if not se else (" → dins del soroll" if r < 2 * se else " → supera el soroll")
-        L += ["", f"## Efecte de la finestra (k={k_ref} fix)", "",
-              f"- Mida de finestra (solapament {o0:.0%}): rang de {rf*100:.1f} punts{verdict(rf)}. Millor n_fft = {int(dw.loc[dw.acc.idxmax()].n_fft)}.",
-              f"- Solapament (n_fft={f0}): rang de {ro*100:.1f} punts{verdict(ro)}. Millor solapament = {do.loc[do.acc.idxmax()].overlap:.0%}."]
-        bk = g.loc[g.groupby(["n_fft", "overlap"]).acc.idxmax()]
-        L += ["", "## Interacció k × finestra: millor k per finestra", "", "| n_fft | Solapament | hop | Millor k | Accuracy |", "|---|---|---|---|---|"]
-        L += [f"| {int(r.n_fft)} | {r.overlap:.0%} | {_hop(int(r.n_fft), r.overlap)} | {int(r.k)} | {r.acc:.3f} |" for r in bk.itertuples()]
-        # Control de hop: dues finestres amb el mateix hop tenen el mateix nombre de frames per pista
-        L += ["", f"## Control de hop (k={int(best.k)}): mateix hop = mateix nombre de frames", "",
-              "| hop | n_fft | Solapament | Accuracy |", "|---|---|---|---|"]
-        s = g[g.k == best.k].copy(); s["hop"] = [_hop(int(a), b) for a, b in zip(s.n_fft, s.overlap)]
-        for hop, grp in s.groupby("hop"):
-            if len(grp) > 1:
-                L += [f"| {hop} | {int(r.n_fft)} | {r.overlap:.0%} | {r.acc:.3f} |" for r in grp.itertuples()]
-        L.append("\n- Si finestres diferents amb el MATEIX hop rendeixen igual, l'efecte de W2 era el nombre de frames, no la mida de finestra.")
-    (out / "analisi.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-
-
-def make_all(df, feature):
+# ======================================================================= ETAPA 1
+def make_stage1(df, feature, k_fix, top_n):
     out = out_dir("sweep", feature)
-    g = aggregate(df)
-    g.sort_values("acc", ascending=False).round(4).to_csv(out / "ranking.csv", index=False)
-    best = g.loc[g.acc.idxmax()]
-    k_ref = plot_k_only(g, feature, out)
+    if not (df.k == k_fix).any():                      # p. ex. --plots-only d'un escombrat fet amb una altra k fixa
+        k_fix = int(df.k.mode().iloc[0])
+    df = _fill(df[df.k == k_fix])
+    g = with_paired(df, aggregate(df))
+    g["passa_a_etapa2"] = g.index < top_n
+    g.round(4).to_csv(out / "etapa1_ranking.csv", index=False)
+    rowp, colp, rowl, coll = _params(feature)
+    ch = chance()
+    ttl = f"{FEATURE_LABEL[feature]} · etapa 1 (k = {k_fix} fixa)"
+
+    # 01 heatmap (mitjana ± std)
+    piv = g.pivot_table(index=rowp, columns=colp, values="acc")
+    pstd = g.pivot_table(index=rowp, columns=colp, values="acc_std")
+    fig, ax = plt.subplots(figsize=(1.6 * piv.shape[1] + 3, 0.8 * piv.shape[0] + 2.5))
+    im = _heat(ax, piv, rowp, colp, pstd)
+    ax.set(xlabel=coll, ylabel=rowl, title=f"{ttl}\naccuracy K-fold (mitjana ± std entre folds)")
+    fig.colorbar(im, ax=ax)
+    _save(fig, out, "e1_01_heatmap.png")
+
+    # 02 línies: efecte de cada paràmetre amb l'altre fix
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
+    for v in sorted(g[colp].unique()):
+        d = g[np.isclose(g[colp], v)].sort_values(rowp)
+        axes[0].errorbar(d[rowp].astype(str) if feature == "img" else np.log2(d[rowp]), d.acc, yerr=d.acc_std,
+                         marker="o", capsize=3, label=f"{coll.split(' ')[0]}={_fmt(colp, v)}")
+    for v in sorted(g[rowp].unique()):
+        d = g[np.isclose(g[rowp], v)].sort_values(colp)
+        axes[1].errorbar(d[colp] * (100 if colp == "overlap" else 1), d.acc, yerr=d.acc_std, marker="o",
+                         capsize=3, label=f"{rowl.split(' ')[0]}={_fmt(rowp, v)}")
     if feature != "img":
-        plot_window(g, feature, out, k_ref)
-    plot_combinations(g, feature, out)
-    plot_heatmaps(g, feature, out, best)
-    plot_3d(g, feature, out, best)
-    write_analysis(df, g, feature, out, k_ref)
-    print(f"\nTop 5 ({feature}):")
-    print(g.sort_values("acc", ascending=False).head(5).round(3).to_string(index=False))
-    print(f"Resultats a {out}")
+        ffts = sorted(g.n_fft.unique())
+        axes[0].set_xticks(np.log2(ffts)); axes[0].set_xticklabels([int(f) for f in ffts])
+    axes[0].set(xlabel=rowl, ylabel="Accuracy (mitjana ± std folds)", title=f"Efecte de {rowl.split(' ')[0]}")
+    axes[1].set(xlabel=coll + (" (%)" if colp == "overlap" else ""), title=f"Efecte de {coll.split(' ')[0]}")
+    for a_ in axes:
+        a_.axhline(ch, color="gray", ls=":", lw=1)
+        a_.grid(alpha=.3); a_.legend(fontsize=8)
+    fig.suptitle(ttl)
+    _save(fig, out, "e1_02_linies.png")
+
+    # 03 frames per pista i cost: és l'efecte dels paràmetres només «més frames»?
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
+    for r in g.itertuples():
+        c = "tab:red" if r.passa_a_etapa2 else "tab:blue"
+        axes[0].errorbar(r.frames, r.acc, yerr=r.acc_std, marker="o", color=c, capsize=3)
+        axes[0].annotate(label(feature, r), (r.frames, r.acc), fontsize=7, xytext=(4, 3), textcoords="offset points")
+        axes[1].scatter(r.frames, r.temps, color=c)
+        axes[1].annotate(label(feature, r), (r.frames, r.temps), fontsize=7, xytext=(4, 3), textcoords="offset points")
+    unit = "descriptors SIFT per imatge" if feature == "img" else "frames per pista"
+    axes[0].set(xscale="log", xlabel=unit, ylabel="Accuracy (mitjana ± std)", title="Accuracy vs. quantitat de frames\n(vermell = passa a l'etapa 2)")
+    axes[1].set(xscale="log", xlabel=unit, ylabel="segons per fold (K-Means + histogrames + RF)", title="Cost de cada configuració")
+    for a_ in axes:
+        a_.grid(alpha=.3)
+    _save(fig, out, "e1_03_frames_temps.png")
+
+    # 04 rànquing amb std i veredicte aparellat
+    gg = g.iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8.5, 0.38 * len(g) + 1.8))
+    cols = ["tab:red" if p else ("tab:blue" if v != "pitjor (supera el soroll)" else "lightgray")
+            for p, v in zip(gg.passa_a_etapa2, gg.veredicte)]
+    ax.barh(range(len(gg)), gg.acc, xerr=gg.acc_std, color=cols, capsize=3)
+    for i, r in enumerate(gg.itertuples()):
+        ax.text(r.acc + r.acc_std + .004, i, f"{r.acc:.3f}", va="center", fontsize=7)
+    ax.set_yticks(range(len(gg))); ax.set_yticklabels([label(feature, r) for r in gg.itertuples()], fontsize=8)
+    lo = max(0, g.acc.min() - g.acc_std.max() - .05)
+    ax.set_xlim(lo, min(1, g.acc.max() + g.acc_std.max() + .05))
+    ax.set(xlabel="Accuracy K-fold (± std entre folds)",
+           title=f"{ttl}: rànquing\nvermell = top {top_n} (etapa 2) · blau = indistingible del millor · gris = pitjor")
+    ax.grid(axis="x", alpha=.3)
+    _save(fig, out, "e1_04_ranking.png")
+
+    # 05 estabilitat entre folds: accuracy de cada fold per configuració
+    fig, ax = plt.subplots(figsize=(max(7, 0.55 * len(g) + 3), 4.8))
+    for i, r in enumerate(g.itertuples()):
+        s = fold_series(df, r)
+        ax.scatter(np.full(len(s), i), s, color="tab:red" if r.passa_a_etapa2 else "tab:blue", s=14, alpha=.7)
+        ax.plot([i - .3, i + .3], [r.acc, r.acc], color="k", lw=2)
+    ax.set_xticks(range(len(g))); ax.set_xticklabels([label(feature, r) for r in g.itertuples()], rotation=60, ha="right", fontsize=7)
+    ax.set(ylabel="Accuracy de cada fold", title=f"{ttl}: estabilitat entre folds (punts = folds, línia = mitjana)")
+    ax.grid(axis="y", alpha=.3)
+    _save(fig, out, "e1_05_folds.png")
+
+    write_stage1_analysis(df, g, feature, k_fix, top_n, out)
+
+
+def _range_effect(g, p):
+    """Rang (màx − mín) de l'accuracy mitjana segons el paràmetre p, fent la mitjana sobre l'altre paràmetre."""
+    m = g.groupby(p).acc.mean()
+    return m, (m.max() - m.min())
+
+
+def write_stage1_analysis(df, g, feature, k_fix, top_n, out):
+    nv = n_val()
+    b = g.iloc[0]
+    se_bin = math.sqrt(b.acc * (1 - b.acc) / nv)
+    rowp, colp, rowl, coll = _params(feature)
+    what = "paràmetres del SIFT dens (step × size)" if feature == "img" else "mida de finestra × solapament"
+    L = [f"# Escombrat · etapa 1 · {FEATURE_LABEL[feature]}", "",
+         "_Xifres calculades automàticament. La interpretació va al README (D8)._", "",
+         f"- Què varia: **{what}**; k fixa = **{k_fix}**; Random Forest (200 arbres); {int(b.n)} folds; {nv} pistes avaluades.",
+         f"- Configuracions provades: {len(g)}. **Millor:** {label(feature, b)} → accuracy **{b.acc:.3f} ± {b.acc_std:.3f}** "
+         f"(std entre folds; mín {b.acc_min:.3f}, màx {b.acc_max:.3f}), macro F1 {b.f1:.3f}.",
+         f"- Soroll orientatiu: error estàndard binomial ≈ {se_bin*100:.1f} punts amb {nv} pistes. Les comparacions de la taula "
+         "són aparellades (mateixos folds): «indistingible» vol dir |Δ| < 2·EE(Δ).",
+         f"- Passen a l'etapa 2 les **{top_n}** primeres. Indistingibles del millor: "
+         f"{int((g.veredicte != 'pitjor (supera el soroll)').sum())} de {len(g)}.", "",
+         "| # | Configuració | Accuracy ± std | mín–màx folds | Macro F1 | Train | " +
+         ("Descriptors/imatge" if feature == "img" else "Frames/pista") + " | s/fold | Δ vs millor (EE) | Veredicte | Etapa 2 |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in g.itertuples():
+        L.append(f"| {r.Index+1} | {label(feature, r)} | {r.acc:.3f} ± {r.acc_std:.3f} | {r.acc_min:.3f}–{r.acc_max:.3f} | {r.f1:.3f} | "
+                 f"{r.train:.3f} | {r.frames:.0f} | {r.temps:.1f} | {r.delta_vs_millor*100:+.1f} ({r.se_delta*100:.1f}) | {r.veredicte} | "
+                 f"{'✔' if r.passa_a_etapa2 else ''} |")
+    m1, r1 = _range_effect(g, rowp)
+    m2, r2 = _range_effect(g, colp)
+    L += ["", "## Efecte de cada paràmetre (mitjana sobre l'altre)", "",
+          f"- **{rowl}**: " + ", ".join(f"{_fmt(rowp, k)} → {v:.3f}" for k, v in m1.items()) + f" · rang {r1*100:.1f} punts.",
+          f"- **{coll}**: " + ", ".join(f"{_fmt(colp, k)} → {v:.3f}" for k, v in m2.items()) + f" · rang {r2*100:.1f} punts.",
+          f"- Un rang per sota de ~{2*se_bin*100:.1f} punts és comparable amb el soroll: el paràmetre gairebé no importa.",
+          f"- Correlació entre quantitat de frames per pista i accuracy (Spearman): {g[['frames', 'acc']].corr(method='spearman').iloc[0, 1]:+.2f}; "
+          f"entre frames i temps: {g[['frames', 'temps']].corr(method='spearman').iloc[0, 1]:+.2f}."]
+    if feature != "img":
+        L += ["", "## Control de hop (mateix hop = mateix nombre de frames, finestra diferent)", "",
+              "| hop | Configuracions (accuracy) |", "|---|---|"]
+        for h, d in g.groupby("hop"):
+            if len(d) > 1:
+                L.append(f"| {h} | " + " · ".join(f"{label(feature, r)}: {r.acc:.3f}" for r in d.itertuples()) + " |")
+        L.append("\nSi finestres diferents amb el mateix hop rendeixen igual, el que importa és el nombre de frames, no la mida de finestra.")
+    else:
+        L += ["", "Nota: size < step deixa forats entre els trossos descrits; size > step fa que es solapin. "
+              "Un step més petit dona més descriptors per imatge (més cost de K-Means i d'histograma)."]
+    L += ["", "## Gràfiques", "",
+          "- `e1_01_heatmap.png`: accuracy (± std) de cada combinació.",
+          "- `e1_02_linies.png`: efecte de cada paràmetre amb l'altre fix.",
+          "- `e1_03_frames_temps.png`: accuracy i cost segons la quantitat de frames/descriptors.",
+          "- `e1_04_ranking.png`: rànquing amb el veredicte aparellat i les que passen a l'etapa 2.",
+          "- `e1_05_folds.png`: accuracy de cada fold (estabilitat)."]
+    (out / "etapa1_analisi.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+# ======================================================================= ETAPA 2
+def make_stage2(df, feature, k_fix):
+    out = out_dir("sweep", feature)
+    df = _fill(df)
+    g = with_paired(df, aggregate(df))
+    g.round(4).to_csv(out / "etapa2_ranking.csv", index=False)
+    cfgs = g.drop_duplicates(CFG_COLS)[CFG_COLS]             # ordenades per la millor accuracy assolida
+    ks = sorted(g.k.unique())
+    ch = chance()
+    ttl = f"{FEATURE_LABEL[feature]} · etapa 2 (k sobre les {len(cfgs)} millors de l'etapa 1)"
+
+    # 01 corbes de k per configuració
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    for i, c in enumerate(cfgs.itertuples()):
+        d = g[(g[CFG_COLS] == pd.Series(c._asdict())[CFG_COLS]).all(axis=1)].sort_values("k")
+        ax.errorbar(d.k * (1 + 0.015 * (i - len(cfgs) / 2)), d.acc, yerr=d.acc_std, marker="o", capsize=3,
+                    lw=2 if i == 0 else 1.2, label=label(feature, c))
+    b = g.iloc[0]
+    ax.annotate(f"millor: {label(feature, b, True)}\nacc={b.acc:.3f}", (b.k, b.acc), xytext=(10, -45),
+                textcoords="offset points", arrowprops=dict(arrowstyle="->"), fontsize=8)
+    ax.axvline(k_fix, color="gray", ls="--", lw=1, label=f"k de l'etapa 1 ({k_fix})")
+    ax.axhline(ch, color="gray", ls=":", lw=1)
+    _logk(ax, ks)
+    ax.set(xlabel="k (mida del vocabulari)", ylabel="Accuracy (mitjana ± std entre folds)", title=ttl)
+    ax.grid(alpha=.3); ax.legend(fontsize=8)
+    _save(fig, out, "e2_01_k_per_config.png")
+
+    # 02 heatmap configuració × k
+    g["cfg"] = [label(feature, r) for r in g.itertuples()]
+    piv = g.pivot_table(index="cfg", columns="k", values="acc").loc[[label(feature, c) for c in cfgs.itertuples()]]
+    pstd = g.pivot_table(index="cfg", columns="k", values="acc_std").loc[piv.index]
+    fig, ax = plt.subplots(figsize=(1.5 * len(ks) + 4, 0.7 * len(piv) + 2.2))
+    im = _heat(ax, piv, "k", "k", pstd)
+    ax.set_yticklabels(piv.index, fontsize=8); ax.set_xticklabels([str(int(k)) for k in piv.columns])
+    ax.set(xlabel="k", ylabel="configuració", title=f"{ttl}\naccuracy (mitjana ± std)")
+    fig.colorbar(im, ax=ax)
+    _save(fig, out, "e2_02_heatmap_config_k.png")
+
+    # 03 cost vs k (i guany)
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    t = g.groupby("k").agg(temps=("temps", "mean"), acc=("acc", "max")).reset_index()
+    ax.plot(t.k, t.temps, "o-", color="tab:purple", label="s/fold (mitjana configuracions)")
+    ax2 = ax.twinx(); ax2.plot(t.k, t.acc, "s--", color="tab:blue", label="millor accuracy")
+    _logk(ax, ks)
+    ax.set(xlabel="k", ylabel="segons per fold", title=f"{FEATURE_LABEL[feature]}: cost i guany de k")
+    ax2.set_ylabel("millor accuracy amb aquest k")
+    ax.grid(alpha=.3)
+    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, fontsize=8, loc="lower right")
+    _save(fig, out, "e2_03_temps_k.png")
+
+    # 04 estabilitat entre folds de les 8 millors combinacions configuració + k
+    top = g.head(8)
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    data = [fold_series(df, r) for r in top.itertuples()]
+    ax.boxplot(data, showmeans=True)
+    for i, s in enumerate(data):
+        ax.scatter(np.full(len(s), i + 1), s, s=12, color="k", alpha=.6, zorder=3)
+    ax.set_xticks(range(1, len(top) + 1)); ax.set_xticklabels([label(feature, r, True) for r in top.itertuples()], rotation=40, ha="right", fontsize=7)
+    ax.set(ylabel="Accuracy per fold", title=f"{FEATURE_LABEL[feature]}: estabilitat entre folds de les millors combinacions")
+    ax.grid(axis="y", alpha=.3)
+    _save(fig, out, "e2_04_folds.png")
+
+    write_stage2_analysis(df, g, cfgs, feature, k_fix, out)
+
+
+def write_stage2_analysis(df, g, cfgs, feature, k_fix, out):
+    nv = n_val()
+    b = g.iloc[0]
+    ks = sorted(g.k.unique())
+    L = [f"# Escombrat · etapa 2 (k) · {FEATURE_LABEL[feature]}", "",
+         "_Xifres calculades automàticament. La interpretació va al README (D8)._", "",
+         f"- Configuracions de l'etapa 1 que hi passen: {len(cfgs)}; k ∈ {[int(k) for k in ks]}; les files amb k={k_fix} són les de l'etapa 1.",
+         f"- **Millor combinació: {label(feature, b, True)} → {b.acc:.3f} ± {b.acc_std:.3f}** (mín {b.acc_min:.3f}, màx {b.acc_max:.3f}), "
+         f"macro F1 {b.f1:.3f}. És la que fan servir automàticament 02, 03 i el Bloc B.", "",
+         "## Accuracy (mitjana ± std entre folds) per configuració i k", "",
+         "| Configuració | " + " | ".join(f"k={int(k)}" for k in ks) + " | millor k |", "|---" * (len(ks) + 2) + "|"]
+    for c in cfgs.itertuples():
+        d = g[(g[CFG_COLS] == pd.Series(c._asdict())[CFG_COLS]).all(axis=1)].set_index("k")
+        cells = [f"{d.acc[k]:.3f} ± {d.acc_std[k]:.3f}" if k in d.index else "–" for k in ks]
+        L.append(f"| {label(feature, c)} | " + " | ".join(cells) + f" | {int(d.acc.idxmax())} |")
+    # regla de parsimònia: el k més petit indistingible del millor (mateixa configuració)
+    bc = g[(g[CFG_COLS] == b[CFG_COLS]).all(axis=1)].sort_values("k")
+    best_s = fold_series(df, b)
+    small = None
+    for r in bc.itertuples():
+        q = paired(fold_series(df, r), best_s)
+        if r.k == b.k or q["verdict"] == "dins del soroll":
+            small = (r, q)
+            break
+    L += ["", "## Quant aporta k", ""]
+    if small is not None:
+        r, q = small
+        L.append(f"- Amb la millor configuració, el k **més petit** indistingible del millor és **k={int(r.k)}** "
+                 f"({r.acc:.3f}; Δ = {q['mean']*100:+.1f} ± {q['se']*100:.1f} punts aparellat). Si es vol un model més barat, és l'alternativa defensable.")
+    kf = bc[bc.k == k_fix]
+    if len(kf):
+        q = paired(fold_series(df, kf.iloc[0]), best_s)
+        L.append(f"- Millor k vs. k={k_fix} (etapa 1), mateixa configuració: Δ = {-q['mean']*100:+.1f} ± {q['se']*100:.1f} punts → {q['verdict']}.")
+    L.append(f"- Temps mitjà per fold segons k: " + ", ".join(f"k={int(k)}: {t:.1f}s" for k, t in g.groupby('k').temps.mean().items()) + ".")
+    L += ["", "## Gràfiques", "",
+          "- `e2_01_k_per_config.png`: corba de k per a cada configuració finalista.",
+          "- `e2_02_heatmap_config_k.png`: configuració × k.",
+          "- `e2_03_temps_k.png`: cost per fold i millor accuracy segons k.",
+          "- `e2_04_folds.png`: dispersió entre folds de les millors combinacions."]
+    (out / "etapa2_analisi.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+# ============================================================ CONJUNTA (k, 3 característiques)
+def make_k_all():
+    """Corbes de k de les característiques que ja tenen etapa 2, cadascuna amb la seva millor configuració."""
+    data = {}
+    for f in FEATURES:
+        p = sweep_stage_csv(f, 2)
+        if p.exists():
+            df = _fill(pd.read_csv(p))
+            data[f] = (df, with_paired(df, aggregate(df)))
+    if not data:
+        return
+    out = out_dir("sweep")
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    L = ["# k a les tres característiques (cadascuna amb la seva millor configuració de l'etapa 1)", "",
+         "| Característica | Configuració | " + " | ".join(f"k={int(k)}" for k in sorted(set().union(*[set(g.k) for _, g in data.values()]))) + " | Millor |",
+         "|---" * (3 + len(set().union(*[set(g.k) for _, g in data.values()]))) + "|"]
+    allk = sorted(set().union(*[set(g.k) for _, g in data.values()]))
+    for f, (df, g) in data.items():
+        b = g.iloc[0]
+        d = g[(g[CFG_COLS] == b[CFG_COLS]).all(axis=1)].sort_values("k")
+        ax.errorbar(d.k, d.acc, yerr=d.acc_std, marker="o", capsize=3, lw=2, color=COL.get(f),
+                    label=f"{FEATURE_LABEL[f]} · {label(f, b)}")
+        di = d.set_index("k")
+        L.append(f"| {FEATURE_LABEL[f]} | {label(f, b)} | " +
+                 " | ".join(f"{di.acc[k]:.3f} ± {di.acc_std[k]:.3f}" if k in di.index else "–" for k in allk) +
+                 f" | k={int(b.k)} ({b.acc:.3f}) |")
+    ax.axhline(chance(), color="gray", ls=":", label="atzar")
+    _logk(ax, allk)
+    ax.set(xlabel="k (mida del vocabulari)", ylabel="Accuracy (mitjana ± std entre folds)",
+           title="Efecte de k a les tres característiques\n(cadascuna amb la seva millor finestra / paràmetres SIFT)")
+    ax.grid(alpha=.3); ax.legend(fontsize=8)
+    _save(fig, out, "k_tres_caracteristiques.png")
+    (out / "k_tres_caracteristiques.md").write_text("\n".join(L) + "\n", encoding="utf-8")

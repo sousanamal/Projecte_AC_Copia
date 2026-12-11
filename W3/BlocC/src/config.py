@@ -27,6 +27,12 @@ SPLIT_FRACTIONS = (TRAIN_SIZE, VAL_SIZE, TEST_SIZE)
 SPLIT_RESTARTS = 300      # reinicis aleatoris de la cerca de la partició (se'n queda la millor)
 N_FOLDS = 5               # K-fold sobre train+validation, també agrupat per artista
 
+# Escombrat en DUES ETAPES (01_sweep.py), igual que al Bloc A: etapa 1 amb k FIXA per triar la finestra;
+# etapa 2 amb les TOP_N millors finestres per triar k. Justificació de k=1000: results/sweep/justificacio_k_fixa.md
+# (aquí, amb les dades de FMA) i W3/BlocA/results/sweep/justificacio_k_fixa.md (GTZAN). Mateix valor que al Bloc A.
+K_FIX = 1000
+TOP_N = 5
+
 # Neteja. A diferència de GTZAN (WAV, mono, 22050 Hz), FMA són MP3 estèreo a 44.1/48 kHz...: la freqüència
 # de mostreig i els canals NO es descarten (librosa remostreja a SR i fa mono). Només es descarta el que és
 # realment inservible (il·legible, curt/llarg, silenci, constant, NaN).
