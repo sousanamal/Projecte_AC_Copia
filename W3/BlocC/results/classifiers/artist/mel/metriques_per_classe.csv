@@ -1,0 +1,10 @@
+model,params,genere,precision,recall,f1,suport
+Random Forest (millor),"max_features=0.3, min_samples_leaf=1",hiphop,0.6277,0.6941,0.6592,85
+Random Forest (millor),"max_features=0.3, min_samples_leaf=1",pop,0.5132,0.4588,0.4845,85
+Random Forest (millor),"max_features=0.3, min_samples_leaf=1",rock,0.6471,0.6471,0.6471,85
+Regressió logística (millor),C=0.01,hiphop,0.6154,0.6588,0.6364,85
+Regressió logística (millor),C=0.01,pop,0.5185,0.4941,0.506,85
+Regressió logística (millor),C=0.01,rock,0.5904,0.5765,0.5833,85
+SVM-RBF (millor),"C=1, gamma_f=0.03",hiphop,0.618,0.6471,0.6322,85
+SVM-RBF (millor),"C=1, gamma_f=0.03",pop,0.5213,0.5765,0.5475,85
+SVM-RBF (millor),"C=1, gamma_f=0.03",rock,0.6667,0.5647,0.6115,85

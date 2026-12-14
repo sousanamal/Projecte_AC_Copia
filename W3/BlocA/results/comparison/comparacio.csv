@@ -1,4 +1,4 @@
-feature,dim_frame,n_fft,overlap,k,val_acc,std_folds,val_macro_f1,se_binomial,n_folds,millor_classificador,clf_val_acc,clf_val_macro_f1,top2,top3
-mfcc,20,256,0.5,1000,0.695,0.0378,0.6884,0.0158,5,Reg. logística,0.735,0.7351,0.8469,0.9152
-mel,40,1024,0.75,1000,0.6666,0.0484,0.6574,0.0162,5,Reg. logística,0.6879,0.6878,0.8233,0.8928
-img,128,-,-,500,0.5701,0.0405,0.5599,0.017,5,Reg. logística,0.5784,0.5737,0.7385,0.8257
+feature,dim_frame,configuracio,n_fft,overlap,sift_step,sift_size,k,val_acc,val_macro_f1,se_binomial,n_val,millor_classificador,clf_params,clf_val_acc,clf_val_acc_std,clf_val_macro_f1,top2,top3
+mel,40,"fft=256, ov=50%",256,0.5,0,0,2000,0.7533,0.751,0.0352,150,SVM-RBF,"C=10, gamma_f=0.3",0.7185,0.0221,0.7166,0.8104,0.8963
+mfcc,20,"fft=256, ov=50%",256,0.5,0,0,3000,0.7267,0.7254,0.0364,150,Reg. logística,C=0.01,0.7609,0.0296,0.7609,0.8433,0.9046
+img,128,"step=8, size=8",0,0.0,8,8,1000,0.6467,0.6432,0.039,150,SVM-RBF,"C=100, gamma_f=0.1",0.6656,0.0405,0.6622,0.7821,0.8681

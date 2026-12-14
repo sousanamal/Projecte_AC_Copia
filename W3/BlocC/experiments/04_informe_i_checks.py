@@ -1,5 +1,16 @@
-"""Comparació Random Split vs Artist Split (FMA) sobre el dataset reduït de 300 pistes."""
-import argparse
+"""Comprovacions i informe final del Bloc C (dataset reduït de 300 pistes).
+
+Comprova (assercions):
+  * split per artista: cap artista a dos conjunts; folds de K-fold dels classificadors sense artistes compartits
+    entre train i validation; el test no entra mai als folds;
+  * split aleatori: quantes pistes de val/test tenen l'artista a train (la fuga que es vol mesurar).
+Informe (results/comparacio/informe.md + figures/):
+  * millor configuració de l'escombrat (sense K-fold) i millors classificadors (CV simple) per a cada estratègia;
+  * resultats train/val/test de la millor combinació de cada estratègia (03_comparacio_splits.py) i gràfiques.
+
+Ús (des de l'arrel del repositori):
+    python W3/BlocC/experiments/04_informe_i_checks.py
+"""
 import sys
 from pathlib import Path
 
@@ -9,128 +20,82 @@ if str(BLOC_DIR) not in sys.path:
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import accuracy_score
 
-from src.boaw import fit_dictionary, histograms
-from src.cleaning import get_balanced_sample
-from src.config import FEATURES, GENRES, RESULTS_DIR, SAMPLE_CSV, SEED
-from src.data import artist_split_indices, random_split_indices
-from src.features import extract_tracks
-from src.models import CLASSIFIERS, make_classifier
-from src.pipeline import resolve_config
+from src.cleaning import get_valid_files
+from src.config import FEATURES, RESULTS_DIR, STRATEGIES
+from src.data import get_artists, strategy_folds, strategy_split
+from src.pipeline import best_config
+from src.plots import plot_comparacio_splits, plot_matrius_comparacio
 
 OUT = RESULTS_DIR / "comparacio"
 
 
-def save_split_csv(sample, split, strategy):
-    rows = []
-    for subset, indices in split.items():
-        for row in sample.iloc[indices].itertuples(index=False):
-            rows.append({
-                "track_id": row.track_id,
-                "path": row.path,
-                "genre": row.genre,
-                "artist": row.artist,
-                "artist_key": row.artist_key,
-                "subset": subset,
-                "strategy": strategy,
-            })
-    pd.DataFrame(rows).to_csv(OUT / f"split_{strategy}_rep0.csv", index=False)
+def md(df):
+    """Taula markdown sense dependències externes."""
+    cols = [str(c) for c in df.columns]
+    rows = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    rows += ["| " + " | ".join(f"{v:.3f}" if isinstance(v, float) else str(v) for v in r) + " |" for r in df.itertuples(index=False)]
+    return "\n".join(rows)
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--force-sample", action="store_true", help="reconstrueix la mostra de 300 pistes")
-    parser.add_argument("--seed", type=int, default=SEED)
-    args = parser.parse_args()
+    files, y, _ = get_valid_files()
+    artists = get_artists(files)
+    L = ["# Informe del Bloc C (300 pistes): split per artista vs split aleatori", ""]
 
+    # ---------------- comprovacions ----------------
+    L += ["## Comprovacions", "", "| Estratègia | Artistes compartits train/val/test | Folds amb artistes compartits | Test dins dels folds | % val amb artista a train | % test amb artista a train |",
+          "|---|---|---|---|---|---|"]
+    for st in STRATEGIES:
+        s = strategy_split(files, y, st)
+        a = {k: set(artists[v]) for k, v in s.items()}
+        shared = len((a["train"] & a["val"]) | (a["train"] & a["test"]) | (a["val"] & a["test"]))
+        folds = strategy_folds(files, y, st)
+        bad_folds = sum(bool(set(artists[tr]) & set(artists[va])) for tr, va in folds)
+        touches = sum(bool((set(tr) | set(va)) & set(s["test"])) for tr, va in folds)
+        assert touches == 0, f"{st}: el test entra als folds"
+        if st == "artist":
+            assert shared == 0 and bad_folds == 0, "FUGA per artista al split per artista"
+        lv = np.mean([x in a["train"] for x in artists[s["val"]]])
+        lt = np.mean([x in a["train"] for x in artists[s["test"]]])
+        L.append(f"| {st} | {shared} | {bad_folds}/{len(folds)} | no | {lv:.1%} | {lt:.1%} |")
+
+    # ---------------- calibració ----------------
+    L += ["", "## Calibració (02_sweep_i_models.py)", "",
+          "Escombrat **sense K-fold** (train → validation) i classificadors amb **validació creuada simple** (5 folds).", "",
+          "| Estratègia | Característica | Millor configuració (escombrat) | Millor classificador (CV) | Accuracy CV ± std |", "|---|---|---|---|---|"]
+    for st in STRATEGIES:
+        for f in FEATURES:
+            cfg = best_config(f, st)
+            p = RESULTS_DIR / "classifiers" / st / f / "metriques.csv"
+            if p.exists():
+                m = pd.read_csv(p).sort_values("val_acc", ascending=False).iloc[0]
+                clf = f"{m.model_nom} ({m.params})"; acc = f"{m.val_acc:.3f} ± {m.val_acc_std:.3f}"
+            else:
+                clf, acc = "pendent", ""
+            L.append(f"| {st} | {f} | {cfg or 'pendent'} | {clf} | {acc} |")
+
+    # ---------------- comparació final ----------------
+    met_p, best_p = OUT / "millors_resultats.csv", OUT / "millors_configuracions.csv"
+    if met_p.exists() and best_p.exists():
+        met, best = pd.read_csv(met_p), pd.read_csv(best_p)
+        L += ["", "## Millor combinació de cada estratègia (03_comparacio_splits.py)", "", md(best), "",
+              md(met.pivot(index="strategy", columns="subset", values="accuracy").reset_index()), ""]
+        r = met.set_index(["strategy", "subset"]).accuracy
+        if ("random", "test") in r and ("artist", "test") in r:
+            L.append(f"- Diferència al test (random − artist): **{(r['random', 'test'] - r['artist', 'test']) * 100:+.1f} punts**. "
+                     "Com més gran, més inflava l'accuracy la fuga per artista del split aleatori. Amb 45 pistes de test, "
+                     f"l'error estàndard és ≈ {np.sqrt(0.6 * 0.4 / 45) * 100:.0f} punts per estratègia.")
+        (OUT / "figures").mkdir(parents=True, exist_ok=True)
+        plot_comparacio_splits(met, OUT / "figures" / "01_accuracy_millors_splits.png")
+        preds = {s: pd.read_csv(OUT / f"prediccions_{s}.csv") for s in ("random", "artist") if (OUT / f"prediccions_{s}.csv").exists()}
+        if len(preds) == 2:
+            plot_matrius_comparacio(preds, OUT / "figures" / "02_matrius_confusio_millors_splits.png")
+    else:
+        L += ["", "_Falta executar 03_comparacio_splits.py._"]
     OUT.mkdir(parents=True, exist_ok=True)
-    sample = get_balanced_sample(SAMPLE_CSV, force=args.force_sample)
-
-    genre_names = list(GENRES)
-    y = np.array([genre_names.index(g) for g in sample.genre], dtype=int)
-    artists = sample.artist_key.to_numpy()
-
-    tracks_by_feature = {}
-    configs = {}
-    for feature in FEATURES:
-        cfg, source = resolve_config(feature)
-        configs[feature] = {**cfg, "source": str(source)}
-        # Reutilitza la memòria cau de 300 pistes si ja s'ha calculat al pas 02
-        tracks_by_feature[feature] = extract_tracks(
-            sample.path.tolist(), feature, n_fft=cfg["n_fft"], overlap=cfg["overlap"], force=False
-        )
-
-    best_rows, metric_rows = [], []
-    for strategy in ("random", "artist"):
-        print(f"\n=== {strategy.upper()} SPLIT ===", flush=True)
-        if strategy == "random":
-            split = random_split_indices(y, args.seed)
-        else:
-            split, _ = artist_split_indices(y, artists, args.seed)
-            artist_sets = {s: set(artists[ix]) for s, ix in split.items()}
-            if (artist_sets["train"] & artist_sets["val"] or
-                    artist_sets["train"] & artist_sets["test"] or
-                    artist_sets["val"] & artist_sets["test"]):
-                raise RuntimeError("S'ha detectat un artista compartit en Artist Split.")
-        save_split_csv(sample, split, strategy)
-
-        best = None
-        for feature in FEATURES:
-            cfg = configs[feature]
-            tracks = tracks_by_feature[feature]
-            dictionary = fit_dictionary([tracks[i] for i in split["train"]], cfg["k"], seed=args.seed)
-            H = histograms(tracks, dictionary)
-            for clf_name in CLASSIFIERS:
-                clf = make_classifier(clf_name, seed=args.seed)
-                clf.fit(H[split["train"]], y[split["train"]])
-                val_pred = clf.predict(H[split["val"]])
-                val_acc = float(accuracy_score(y[split["val"]], val_pred))
-                candidate = {
-                    "feature": feature,
-                    "classifier": clf_name,
-                    "config": cfg,
-                    "model": clf,
-                    "H": H,
-                    "val_accuracy": val_acc,
-                }
-                if best is None or val_acc > best["val_accuracy"]:
-                    best = candidate
-                print(f"{feature} / {clf_name}: validation accuracy={val_acc:.4f}")
-
-        feature, clf_name, cfg = best["feature"], best["classifier"], best["config"]
-        clf, H = best["model"], best["H"]
-        best_rows.append({
-            "strategy": strategy,
-            "feature": feature,
-            "classifier": clf_name,
-            "n_fft": cfg["n_fft"],
-            "overlap": cfg["overlap"],
-            "k": cfg["k"],
-            "validation_accuracy_selection": best["val_accuracy"],
-        })
-        for subset in ("train", "val", "test"):
-            ix = split[subset]
-            pred = clf.predict(H[ix])
-            metric_rows.append({
-                "strategy": strategy,
-                "subset": subset,
-                "accuracy": float(accuracy_score(y[ix], pred)),
-                "n_tracks": len(ix),
-            })
-            if subset == "test":
-                pred_df = pd.DataFrame({
-                    "track_id": sample.iloc[ix].track_id.to_numpy(),
-                    "path": sample.iloc[ix].path.to_numpy(),
-                    "genre_true": [genre_names[i] for i in y[ix]],
-                    "genre_pred": [genre_names[i] for i in pred],
-                })
-                pred_df.to_csv(OUT / f"prediccions_{strategy}.csv", index=False)
-        print(f"Millor {strategy}: {feature} + {clf_name} (val={best['val_accuracy']:.4f})")
-
-    pd.DataFrame(best_rows).to_csv(OUT / "millors_configuracions.csv", index=False)
-    pd.DataFrame(metric_rows).to_csv(OUT / "millors_resultats.csv", index=False)
-    print(f"\nResultats de comparació desats a {OUT}")
+    (OUT / "informe.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 if __name__ == "__main__":

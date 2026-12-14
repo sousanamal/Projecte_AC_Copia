@@ -29,7 +29,7 @@ from src.pipeline import DEFAULTS, best_config
 RESULTS_DIR = B / "results"
 FEATURES = ["mfcc", "mel", "img"]
 FEATURE_LABEL = {"mfcc": "MFCC (20)", "mel": "Log-mel (40)", "img": "Imatge · SIFT dens (128)"}
-DEFAULT_N_CLUSTERS = list(range(5, 21))
+DEFAULT_N_CLUSTERS = list(range(5, 31))
 
 
 def out_dir(section, feature=None):

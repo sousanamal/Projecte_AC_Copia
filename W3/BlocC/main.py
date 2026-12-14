@@ -1,4 +1,10 @@
-"""Punt d'entrada únic per executar el Bloc C exclusivament amb el dataset reduït (300 pistes)."""
+"""Punt d'entrada únic per executar el Bloc C exclusivament amb el dataset reduït (300 pistes).
+
+  01_split_per_artista.py  -> split per artista (results/split.json)
+  02_sweep_i_models.py     -> per a split per artista I split aleatori: escombrat SENSE K-fold (k fixa -> finestra;
+                              després k sobre les 5 millors) + classificadors amb validació creuada simple (sense imbricat)
+  03_comparacio_splits.py  -> millor combinació de cada estratègia, avaluada a train/val/test
+  04_informe_i_checks.py   -> comprovacions de fuga i informe (results/comparacio/informe.md)"""
 import argparse
 import os
 import subprocess

@@ -21,7 +21,7 @@ from _common import (
 )
 
 import pandas as pd
-from sklearn.cluster import AgglomerativeClustering, KMeans
+from sklearn.cluster import AgglomerativeClustering, KMeans, SpectralClustering
 from sklearn.mixture import GaussianMixture
 
 import sweep_plots
@@ -46,7 +46,15 @@ def fit_predict_algo(algo, n_c, X):
     if algo == "ward":
         return AgglomerativeClustering(n_clusters=n_c, linkage="ward").fit_predict(X)
     if algo == "gmm":
-        return GaussianMixture(n_components=n_c, covariance_type="full", random_state=SEED, n_init=3).fit_predict(X)
+        return GaussianMixture(n_components=n_c, covariance_type="diag", random_state=SEED, n_init=3).fit_predict(X)
+    if algo == "spectral":
+        return SpectralClustering(
+            n_clusters=n_c,
+            affinity="nearest_neighbors",
+            n_neighbors=15,
+            assign_labels="kmeans",
+            random_state=SEED,
+        ).fit_predict(X)
     raise ValueError(algo)
 
 
@@ -63,7 +71,7 @@ def run(a):
 
     rows = []
     for n_c in a.n_clusters:
-        for algo in ["kmeans", "ward", "gmm"]:
+        for algo in ["kmeans", "ward", "gmm", "spectral"]:
             labels = fit_predict_algo(algo, n_c, X)
             metrics = evaluate_clustering(X, y_true, labels)
             rows.append(dict(feature=a.feature, algorithm=algo, n_clusters=n_c, **metrics))

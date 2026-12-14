@@ -1,0 +1,28 @@
+model,params,val_acc,val_acc_std,val_acc_min,val_acc_max,val_macro_f1,train_acc,es_default,C,max_features,min_samples_leaf,gamma_f,overfit_gap,rang_model,delta_vs_millor_model,se_delta,veredicte
+logreg,C=0.001,0.5843,0.0377,0.5294,0.6275,0.5723,0.8912,False,0.001,,,,0.3069,1,0.0,0.0,millor
+logreg,C=0.01,0.5725,0.0526,0.5294,0.6471,0.5655,0.9814,False,0.01,,,,0.4088,2,-0.0118,0.0182,indistingible del millor
+logreg,C=0.1,0.5725,0.0425,0.5098,0.6275,0.5648,1.0,False,0.1,,,,0.4275,3,-0.0118,0.0182,indistingible del millor
+logreg,C=1,0.5647,0.0377,0.5098,0.6078,0.5554,1.0,True,1.0,,,,0.4353,4,-0.0196,0.0164,indistingible del millor
+logreg,C=10,0.5569,0.0382,0.5098,0.6078,0.5476,1.0,False,10.0,,,,0.4431,5,-0.0275,0.0133,pitjor
+logreg,C=100,0.5294,0.0392,0.4902,0.5686,0.5209,1.0,False,100.0,,,,0.4706,6,-0.0549,0.0073,pitjor
+random_forest,"max_features=sqrt, min_samples_leaf=1",0.6353,0.0175,0.6078,0.6471,0.6293,1.0,True,,sqrt,1.0,,0.3647,1,0.0,0.0,millor
+random_forest,"max_features=0.3, min_samples_leaf=5",0.6235,0.0641,0.5294,0.6863,0.6137,0.9461,False,,0.3,5.0,,0.3225,2,-0.0118,0.0253,indistingible del millor
+random_forest,"max_features=0.3, min_samples_leaf=1",0.6196,0.0659,0.5294,0.6667,0.6125,1.0,False,,0.3,1.0,,0.3804,3,-0.0157,0.0259,indistingible del millor
+random_forest,"max_features=0.1, min_samples_leaf=5",0.6078,0.0604,0.5294,0.6667,0.6029,0.9363,False,,0.1,5.0,,0.3284,4,-0.0275,0.0245,indistingible del millor
+random_forest,"max_features=0.3, min_samples_leaf=3",0.6078,0.065,0.5294,0.6667,0.5992,0.9882,False,,0.3,3.0,,0.3804,5,-0.0275,0.0267,indistingible del millor
+random_forest,"max_features=0.1, min_samples_leaf=3",0.6039,0.0468,0.5294,0.6471,0.5979,0.9843,False,,0.1,3.0,,0.3804,6,-0.0314,0.0171,indistingible del millor
+random_forest,"max_features=0.1, min_samples_leaf=1",0.6,0.0492,0.5294,0.6471,0.5926,1.0,False,,0.1,1.0,,0.4,7,-0.0353,0.019,indistingible del millor
+random_forest,"max_features=sqrt, min_samples_leaf=5",0.5961,0.0598,0.5294,0.6667,0.5821,0.9255,False,,sqrt,5.0,,0.3294,8,-0.0392,0.0248,indistingible del millor
+random_forest,"max_features=sqrt, min_samples_leaf=3",0.5922,0.0215,0.5686,0.6275,0.5785,0.9784,False,,sqrt,3.0,,0.3863,9,-0.0431,0.0073,pitjor
+svm,"C=10, gamma_f=0.03",0.5804,0.0328,0.5294,0.6078,0.5722,0.8873,False,10.0,,,0.03,0.3069,1,0.0,0.0,millor
+svm,"C=10, gamma_f=0.1",0.5804,0.0451,0.5098,0.6275,0.5762,0.9686,False,10.0,,,0.1,0.3882,2,0.0,0.0232,indistingible del millor
+svm,"C=10, gamma_f=0.3",0.5686,0.0572,0.4902,0.6471,0.5663,0.998,False,10.0,,,0.3,0.4294,3,-0.0118,0.0229,indistingible del millor
+svm,"C=10, gamma_f=1",0.5647,0.0578,0.4706,0.6078,0.5607,1.0,True,10.0,,,1.0,0.4353,4,-0.0157,0.0287,indistingible del millor
+svm,"C=100, gamma_f=0.3",0.5647,0.0578,0.4902,0.6471,0.5636,1.0,False,100.0,,,0.3,0.4353,5,-0.0157,0.0209,indistingible del millor
+svm,"C=100, gamma_f=1",0.5647,0.0578,0.4706,0.6078,0.5607,1.0,False,100.0,,,1.0,0.4353,6,-0.0157,0.0287,indistingible del millor
+svm,"C=100, gamma_f=0.03",0.5569,0.0511,0.4902,0.6078,0.5535,0.998,False,100.0,,,0.03,0.4412,7,-0.0235,0.0157,indistingible del millor
+svm,"C=100, gamma_f=0.1",0.5529,0.0611,0.4902,0.6471,0.5498,1.0,False,100.0,,,0.1,0.4471,8,-0.0275,0.0245,indistingible del millor
+svm,"C=1, gamma_f=1",0.5451,0.0351,0.5098,0.5882,0.5441,0.9706,False,1.0,,,1.0,0.4255,9,-0.0353,0.0243,indistingible del millor
+svm,"C=1, gamma_f=0.3",0.5412,0.0224,0.5098,0.5686,0.5358,0.8814,False,1.0,,,0.3,0.3402,10,-0.0392,0.0107,pitjor
+svm,"C=1, gamma_f=0.03",0.5373,0.0224,0.5098,0.5686,0.5188,0.7441,False,1.0,,,0.03,0.2069,11,-0.0431,0.0157,pitjor
+svm,"C=1, gamma_f=0.1",0.5373,0.0224,0.5098,0.5686,0.5255,0.7686,False,1.0,,,0.1,0.2314,12,-0.0431,0.0144,pitjor

@@ -1,8 +1,8 @@
 {
   "feature": "mel",
-  "n_fft": 1024,
-  "overlap": 0.75,
-  "k": 1000,
+  "n_fft": 256,
+  "overlap": 0.5,
+  "k": 2000,
   "origen_configuracio": "millor de l'escombrat K-fold",
   "classificador": "RandomForest(300 arbres) sobre histogrames BoAW",
   "dades": "K-fold sobre train+validation; prediccions out-of-fold"

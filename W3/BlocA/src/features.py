@@ -57,56 +57,63 @@ def _audio_one(path, feature, n_mfcc, n_mels, n_fft, hop):
     return m.T.astype(np.float32)
 
 
-def sift_descriptors(gray):
+def sift_descriptors(gray, mode=None, step=None, size=None):
     """Punts + descriptors SIFT d'una imatge en gris (matriu 2D uint8). Retorna (keypoints, descriptors (n,128)).
     El mode ve de config.SIFT_MODE:
       "dens"    -> punts FIXOS en una graella regular; SIFT només descriu el voltant de cada punt.
                    Paràmetres que hi afecten: SIFT_STEP i SIFT_SIZE (els llindars del detector no s'usen).
       "detectat"-> SIFT busca ell mateix els punts d'interès (extrems en l'espai d'escales) i els descriu.
                    Paràmetres que hi afecten: SIFT_NFEATURES, SIFT_CONTRAST, SIFT_EDGE, SIFT_SIGMA
-                   (SIFT_STEP i SIFT_SIZE no s'usen: la mida de cada punt la decideix el detector)."""
+                   (SIFT_STEP i SIFT_SIZE no s'usen: la mida de cada punt la decideix el detector).
+    `mode`, `step` i `size` permeten provar altres valors (escombrat) sense tocar config.py; per defecte, els de config."""
+    mode = SIFT_MODE if mode is None else mode
+    step = SIFT_STEP if step is None else int(step)
+    size = SIFT_SIZE if size is None else int(size)
     sift = cv2.SIFT_create(nfeatures=SIFT_NFEATURES, contrastThreshold=SIFT_CONTRAST,
                            edgeThreshold=SIFT_EDGE, sigma=SIFT_SIGMA)
-    if SIFT_MODE == "dens":
+    if mode == "dens":
         H, W = gray.shape
-        kps = [cv2.KeyPoint(x=float(x), y=float(y), size=float(SIFT_SIZE))
-               for y in range(SIFT_SIZE // 2, H - SIFT_SIZE // 2 + 1, SIFT_STEP)
-               for x in range(SIFT_SIZE // 2, W - SIFT_SIZE // 2 + 1, SIFT_STEP)]
+        kps = [cv2.KeyPoint(x=float(x), y=float(y), size=float(size))
+               for y in range(size // 2, H - size // 2 + 1, step)
+               for x in range(size // 2, W - size // 2 + 1, step)]
         kps, des = sift.compute(gray, kps)
-    elif SIFT_MODE == "detectat":
+    elif mode == "detectat":
         kps, des = sift.detectAndCompute(gray, None)
     else:
-        raise ValueError(f"SIFT_MODE ha de ser 'dens' o 'detectat', no '{SIFT_MODE}'")
+        raise ValueError(f"SIFT_MODE ha de ser 'dens' o 'detectat', no '{mode}'")
     if des is None:                                    # imatge sense cap punt d'interès (molt plana)
         des = np.zeros((1, 128), dtype=np.float32)
     return kps, des.astype(np.float32)
 
 
-def _sift_one(path, crop):
+def _sift_one(path, crop, step=None, size=None):
     """Descriptors SIFT d'UNA imatge -> matriu (n_punts, 128): patrons 2D locals (línies d'harmònics,
     atacs verticals, textures...). Cada punt és un «frame» per al BoAW."""
     im = Image.open(path).convert("L")                  # escala de grisos
     w, h = im.size
     l, t, r, b = crop
     gray = np.asarray(im.crop((l, t, w - r, h - b)), dtype=np.uint8)
-    return sift_descriptors(gray)[1]
+    return sift_descriptors(gray, step=step, size=size)[1]
 
 
 def extract_tracks(files, feature="mfcc", n_fft=2048, overlap=0.5, n_mfcc=20,
-                   n_mels=None, data_dir=DATA_DIR, force=False):
-    """Retorna una llista (una entrada per pista) de matrius (n_frames, dim). Amb memòria cau en disc."""
+                   n_mels=None, data_dir=DATA_DIR, force=False, sift_step=None, sift_size=None):
+    """Retorna una llista (una entrada per pista) de matrius (n_frames, dim). Amb memòria cau en disc.
+    Per a "img", `sift_step`/`sift_size` (SIFT dens) substitueixen els de config.py (els usa l'escombrat)."""
     if feature == "img":
         if cv2 is None:
             raise RuntimeError("Cal opencv-python per a la característica 'img' (pip install opencv-python)")
         # el nom de la memòria cau inclou el mode i TOTS els paràmetres: canviar-ne un recalcula els descriptors
-        par = (f"dens_st{SIFT_STEP}_sz{SIFT_SIZE}" if SIFT_MODE == "dens" else
+        st = SIFT_STEP if not sift_step else int(sift_step)
+        sz = SIFT_SIZE if not sift_size else int(sift_size)
+        par = (f"dens_st{st}_sz{sz}" if SIFT_MODE == "dens" else
                f"detectat_nf{SIFT_NFEATURES}_ct{SIFT_CONTRAST}_ed{SIFT_EDGE}_sg{SIFT_SIGMA}")
         name = f"img_sift_{par}_cr{'-'.join(map(str, IMAGE_CROP))}_n{len(files)}.joblib"
         cache = CACHE_DIR / "features" / name
         if cache.exists() and not force:
             return joblib.load(cache)
-        print(f"Extraient descriptors SIFT de les imatges (mode={SIFT_MODE})...")
-        tracks = Parallel(n_jobs=-1)(delayed(_sift_one)(audio_to_image_path(f), IMAGE_CROP) for f in files)
+        print(f"Extraient descriptors SIFT de les imatges (mode={SIFT_MODE}" + (f", step={st}, size={sz})..." if SIFT_MODE == "dens" else ")..."))
+        tracks = Parallel(n_jobs=-1)(delayed(_sift_one)(audio_to_image_path(f), IMAGE_CROP, st, sz) for f in files)
     else:
         if n_mels is None:
             n_mels = default_n_mels(feature, n_fft)

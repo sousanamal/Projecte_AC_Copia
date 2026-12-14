@@ -1,0 +1,4 @@
+model,model_nom,params,val_acc,val_acc_std,val_acc_min,val_acc_max,val_macro_f1,train_acc,overfit_gap,n_valors_provats,n_indistingibles,default,default_val_acc,millora_vs_default_pts,veredicte_vs_default
+random_forest,Random Forest,"max_features=0.3, min_samples_leaf=1",0.6,0.0861,0.5294,0.7451,0.5974,1.0,0.4,9,5,"max_features=sqrt, min_samples_leaf=1",0.5843,1.5686,supera el soroll
+svm,SVM-RBF,"C=1, gamma_f=0.03",0.5961,0.0472,0.5294,0.6471,0.5946,0.6529,0.0569,12,10,"C=10, gamma_f=1",0.5725,2.3529,dins del soroll
+logreg,Regressió logística,C=0.01,0.5765,0.0582,0.4902,0.6275,0.5761,0.8049,0.2284,6,5,C=1,0.5294,4.7059,dins del soroll

@@ -1,0 +1,46 @@
+{
+  "feature": "mfcc",
+  "estrategia": "random",
+  "n_fft": 256,
+  "overlap": 0.25,
+  "k": 1000,
+  "origen_configuracio": "millor de l'escombrat (split random, sense K-fold)",
+  "folds": 5,
+  "protocol": "validació creuada simple per valor d'hiperparàmetre (sense imbricat)",
+  "folds_tipus": "StratifiedKFold",
+  "graelles": {
+    "random_forest": [
+      "max_features=sqrt, min_samples_leaf=1",
+      "max_features=sqrt, min_samples_leaf=3",
+      "max_features=sqrt, min_samples_leaf=5",
+      "max_features=0.1, min_samples_leaf=1",
+      "max_features=0.1, min_samples_leaf=3",
+      "max_features=0.1, min_samples_leaf=5",
+      "max_features=0.3, min_samples_leaf=1",
+      "max_features=0.3, min_samples_leaf=3",
+      "max_features=0.3, min_samples_leaf=5"
+    ],
+    "logreg": [
+      "C=0.001",
+      "C=0.01",
+      "C=0.1",
+      "C=1",
+      "C=10",
+      "C=100"
+    ],
+    "svm": [
+      "C=1, gamma_f=0.03",
+      "C=1, gamma_f=0.1",
+      "C=1, gamma_f=0.3",
+      "C=1, gamma_f=1",
+      "C=10, gamma_f=0.03",
+      "C=10, gamma_f=0.1",
+      "C=10, gamma_f=0.3",
+      "C=10, gamma_f=1",
+      "C=100, gamma_f=0.03",
+      "C=100, gamma_f=0.1",
+      "C=100, gamma_f=0.3",
+      "C=100, gamma_f=1"
+    ]
+  }
+}

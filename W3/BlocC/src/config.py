@@ -24,8 +24,19 @@ GENRES = ("hiphop", "pop", "rock")
 N_PER_GENRE = 100                                         # 3 gèneres x 100 = 300 pistes
 FEATURES = ("mfcc", "mel")
 FEATURE_LABEL = {"mfcc": "MFCC (20)", "mel": "Log-mel (40)"}
-DEFAULT_KS = {"mfcc": [200, 500, 1000, 2000], "mel": [200, 500, 1000, 2000]}
-DEFAULTS = dict(n_fft=512, overlap=0.5, k=500)
+DEFAULTS = dict(n_fft=512, overlap=0.5, k=1000)
+
+# ---- Escombrat en DUES ETAPES, SENSE K-FOLD (igual que el Bloc A) ----
+# Cada configuració s'entrena amb el TRAIN i es mesura a VALIDATION d'una sola partició (la de l'estratègia:
+# per artista o aleatòria). El K-fold només es fa servir als classificadors.
+# Etapa 1: k FIXA i es proven totes les finestres. Etapa 2: k sobre les TOP_N millors finestres.
+# Per què k=1000: results/sweep/justificacio_k_fixa.md (FMA) i W3/BlocA/results/sweep/justificacio_k_fixa.md (GTZAN).
+K_FIX = 1000
+TOP_N = 5
+WINDOW_NFFTS = [128, 256, 512, 1024]
+WINDOW_OVERLAPS = [0.25, 0.5, 0.75]
+STAGE2_KS = [200, 500, 1000, 2000, 3000]
+STRATEGIES = ("artist", "random")           # el sweep i els classificadors es fan per a les dues particions
 
 TRAIN_SIZE = 0.70
 VAL_SIZE = 0.15

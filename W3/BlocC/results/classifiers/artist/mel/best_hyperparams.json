@@ -1,0 +1,36 @@
+{
+  "config": {
+    "n_fft": 128,
+    "overlap": 0.25,
+    "k": 200
+  },
+  "origen_configuracio": "millor de l'escombrat (split artist, sense K-fold)",
+  "estrategia": "artist",
+  "d": 200,
+  "models": {
+    "random_forest": {
+      "params": {
+        "max_features": 0.3,
+        "min_samples_leaf": 1
+      },
+      "cv_acc": 0.6,
+      "cv_acc_std": 0.08614071622152471
+    },
+    "logreg": {
+      "params": {
+        "C": 0.01
+      },
+      "cv_acc": 0.5764705882352941,
+      "cv_acc_std": 0.05816626264388756
+    },
+    "svm": {
+      "params": {
+        "C": 1,
+        "gamma_f": 0.03
+      },
+      "cv_acc": 0.596078431372549,
+      "cv_acc_std": 0.04722193952467567
+    }
+  },
+  "nota": "cv_acc = mitjana dels 5 folds del valor triat (lleugerament optimista)."
+}

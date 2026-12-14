@@ -18,14 +18,14 @@ from _common import (
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.cluster import AgglomerativeClustering, KMeans
+from sklearn.cluster import AgglomerativeClustering, KMeans,SpectralClustering
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 from sklearn.mixture import GaussianMixture
 
 from src.config import SEED
 
-ALGO_NAMES = {"kmeans": "K-Means", "ward": "Aglomeratiu (Ward)", "gmm": "GMM"}
+ALGO_NAMES = {"kmeans": "K-Means", "ward": "Aglomeratiu (Ward)", "gmm": "GMM", "spectral": "Espectral"}
 
 
 def main():
@@ -44,7 +44,8 @@ def main():
     models = {
         "kmeans": KMeans(n_clusters=a.n_clusters, random_state=SEED, n_init=10).fit_predict(X),
         "ward": AgglomerativeClustering(n_clusters=a.n_clusters, linkage="ward").fit_predict(X),
-        "gmm": GaussianMixture(n_components=a.n_clusters, covariance_type="full", random_state=SEED, n_init=5).fit_predict(X),
+        "gmm": GaussianMixture(n_components=a.n_clusters, covariance_type="diag", random_state=SEED, n_init=5).fit_predict(X),
+        "spectral": SpectralClustering(n_clusters=a.n_clusters, affinity="nearest_neighbors", n_neighbors=15, assign_labels="kmeans", random_state=SEED).fit_predict(X),
     }
 
     rows = []

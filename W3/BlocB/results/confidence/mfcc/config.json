@@ -5,8 +5,8 @@
     "overlap": 0.5,
     "k": 1000
   },
-  "n_clusters": 18,
+  "n_clusters": 22,
   "pca_dim": 30,
-  "prob_max_mitjana": 0.9998,
-  "entropia_normalitzada_mitjana": 0.0003
+  "prob_max_mitjana": 0.9847,
+  "entropia_normalitzada_mitjana": 0.0151
 }

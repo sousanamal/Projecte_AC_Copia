@@ -1,0 +1,4 @@
+model_a,model_b,delta_pts,se_pts,a_millor_en,veredicte
+SVM-RBF,Regressió logística,1.18,1.26,4/5 folds,dins del soroll
+SVM-RBF,Random Forest,5.19,1.39,5/5 folds,supera el soroll
+Regressió logística,Random Forest,4.01,1.5,4/5 folds,supera el soroll

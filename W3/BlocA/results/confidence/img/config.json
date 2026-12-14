@@ -2,7 +2,9 @@
   "feature": "img",
   "n_fft": 0,
   "overlap": 0.0,
-  "k": 500,
+  "k": 1000,
+  "sift_step": 8,
+  "sift_size": 8,
   "origen_configuracio": "millor de l'escombrat K-fold",
   "classificador": "RandomForest(300 arbres) sobre histogrames BoAW",
   "dades": "K-fold sobre train+validation; prediccions out-of-fold"

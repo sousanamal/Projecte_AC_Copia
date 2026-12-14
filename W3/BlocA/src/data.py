@@ -46,11 +46,34 @@ def make_folds(files, y, n_splits=N_FOLDS, seed=SEED):
     return [(tv[a], tv[b]) for a, b in skf.split(tv, y[tv])]
 
 
-def get_data(feature="mfcc", n_fft=2048, overlap=0.5, n_folds=N_FOLDS):
-    """Retorna (tracks, y, genres, folds). `tracks[i]` = matriu de frames de la pista i."""
+def get_data(feature="mfcc", n_fft=2048, overlap=0.5, n_folds=N_FOLDS, sift_step=None, sift_size=None):
+    """Retorna (tracks, y, genres, folds). `tracks[i]` = matriu de frames de la pista i.
+    `sift_step`/`sift_size` només s'usen amb feature="img" (SIFT dens); si són None s'usen els de config.py."""
     files, y, genres = get_valid_files()
-    tracks = extract_tracks(files, feature, n_fft, overlap)
+    tracks = extract_tracks(files, feature, n_fft, overlap, sift_step=sift_step, sift_size=sift_size)
     return tracks, y, genres, make_folds(files, y, n_folds)
+
+
+def holdout_split(files, y):
+    """UNA sola partició train -> validation (la de split.json; el test no es toca). La fa servir l'escombrat
+    (calibració de paràmetres de MFCC, log-mel i SIFT), que NO fa K-fold. Retorna [(idx_train, idx_val)] amb el
+    mateix format que make_folds, de manera que src/cv.py funciona igual."""
+    s = make_split(files, y)
+    return [(np.asarray(s["train"]), np.asarray(s["val"]))]
+
+
+def get_data_holdout(feature="mfcc", n_fft=2048, overlap=0.5, sift_step=None, sift_size=None):
+    """Com get_data però amb una sola partició train/validation en lloc dels K folds."""
+    files, y, genres = get_valid_files()
+    tracks = extract_tracks(files, feature, n_fft, overlap, sift_step=sift_step, sift_size=sift_size)
+    return tracks, y, genres, holdout_split(files, y)
+
+
+def get_data_cfg(feature, cfg, n_folds=N_FOLDS):
+    """Com get_data però a partir d'un diccionari de configuració (el que retorna l'escombrat):
+    {n_fft, overlap, k[, sift_step, sift_size]}."""
+    return get_data(feature, int(cfg.get("n_fft", 0)), float(cfg.get("overlap", 0.0)), n_folds,
+                    sift_step=cfg.get("sift_step") or None, sift_size=cfg.get("sift_size") or None)
 
 
 def take(seq, idx):

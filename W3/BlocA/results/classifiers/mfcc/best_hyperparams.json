@@ -2,31 +2,35 @@
   "config": {
     "n_fft": 256,
     "overlap": 0.5,
-    "k": 1000
+    "k": 3000
   },
   "origen_configuracio": "millor de l'escombrat K-fold",
-  "d": 1000,
+  "d": 3000,
   "models": {
-    "random_forest": {
-      "params": {
-        "max_depth": null,
-        "max_features": "sqrt",
-        "min_samples_leaf": 1
-      },
-      "cv_acc_optimista": 0.6961085972850679
-    },
     "logreg": {
       "params": {
-        "logisticregression__C": 0.1
+        "C": 0.01
       },
-      "cv_acc_optimista": 0.7361503654716325
+      "cv_acc": 0.7609258614688479,
+      "cv_acc_std": 0.02959889556768175
+    },
+    "random_forest": {
+      "params": {
+        "max_features": 0.1,
+        "min_samples_leaf": 1
+      },
+      "cv_acc": 0.6890080055690915,
+      "cv_acc_std": 0.03307528598398961
     },
     "svm": {
       "params": {
-        "svc__C": 100,
-        "svc__gamma": 0.0001
+        "C": 10,
+        "gamma_f": 0.3,
+        "gamma": 9.999999999999999e-05
       },
-      "cv_acc_optimista": 0.7244135050469893
+      "cv_acc": 0.7561990950226244,
+      "cv_acc_std": 0.037218948094409586
     }
-  }
+  },
+  "nota": "cv_acc = mitjana dels 5 folds del valor triat: lleugerament optimista (s'ha triat el màxim)."
 }

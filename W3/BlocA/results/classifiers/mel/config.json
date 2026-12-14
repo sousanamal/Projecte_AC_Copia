@@ -1,11 +1,45 @@
 {
   "feature": "mel",
-  "n_fft": 1024,
-  "overlap": 0.75,
-  "k": 1000,
+  "n_fft": 256,
+  "overlap": 0.5,
+  "k": 2000,
   "origen_configuracio": "millor de l'escombrat K-fold",
-  "folds_exteriors": 5,
-  "folds_interiors": 3,
+  "folds": 5,
+  "protocol": "validació creuada simple: cada valor d'hiperparàmetre s'avalua amb els mateixos K folds; es compara la mitjana i la std entre folds",
   "preprocessament_comu": "StandardScaler + K-Means ajustats només amb frames de train de cada fold -> histograma BoAW",
-  "nota": "K-fold imbricat: l'accuracy 'ajustat' no és optimista per la cerca d'hiperparàmetres"
+  "graelles": {
+    "logreg": [
+      "C=0.001",
+      "C=0.01",
+      "C=0.1",
+      "C=1",
+      "C=10",
+      "C=100"
+    ],
+    "random_forest": [
+      "max_features=sqrt, min_samples_leaf=1",
+      "max_features=sqrt, min_samples_leaf=3",
+      "max_features=sqrt, min_samples_leaf=5",
+      "max_features=0.1, min_samples_leaf=1",
+      "max_features=0.1, min_samples_leaf=3",
+      "max_features=0.1, min_samples_leaf=5",
+      "max_features=0.3, min_samples_leaf=1",
+      "max_features=0.3, min_samples_leaf=3",
+      "max_features=0.3, min_samples_leaf=5"
+    ],
+    "svm": [
+      "C=1, gamma_f=0.03",
+      "C=1, gamma_f=0.1",
+      "C=1, gamma_f=0.3",
+      "C=1, gamma_f=1",
+      "C=10, gamma_f=0.03",
+      "C=10, gamma_f=0.1",
+      "C=10, gamma_f=0.3",
+      "C=10, gamma_f=1",
+      "C=100, gamma_f=0.03",
+      "C=100, gamma_f=0.1",
+      "C=100, gamma_f=0.3",
+      "C=100, gamma_f=1"
+    ]
+  }
 }

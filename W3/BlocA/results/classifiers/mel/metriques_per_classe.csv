@@ -1,31 +1,31 @@
-model,genere,precision,recall,f1,suport
-Random Forest (ajustat),blues,0.6786,0.6706,0.6746,85
-Random Forest (ajustat),classical,0.8144,0.9294,0.8681,85
-Random Forest (ajustat),country,0.7125,0.6706,0.6909,85
-Random Forest (ajustat),disco,0.5417,0.4588,0.4968,85
-Random Forest (ajustat),hiphop,0.6265,0.6118,0.619,85
-Random Forest (ajustat),jazz,0.8382,0.6786,0.75,84
-Random Forest (ajustat),metal,0.75,0.8471,0.7956,85
-Random Forest (ajustat),pop,0.6017,0.8353,0.6995,85
-Random Forest (ajustat),reggae,0.7162,0.6235,0.6667,85
-Random Forest (ajustat),rock,0.4545,0.4118,0.4321,85
-Regressió logística (ajustat),blues,0.7895,0.7059,0.7453,85
-Regressió logística (ajustat),classical,0.8966,0.9176,0.907,85
-Regressió logística (ajustat),country,0.6818,0.7059,0.6936,85
-Regressió logística (ajustat),disco,0.4889,0.5176,0.5029,85
-Regressió logística (ajustat),hiphop,0.6974,0.6235,0.6584,85
-Regressió logística (ajustat),jazz,0.9265,0.75,0.8289,84
-Regressió logística (ajustat),metal,0.7976,0.7882,0.7929,85
-Regressió logística (ajustat),pop,0.6538,0.8,0.7196,85
-Regressió logística (ajustat),reggae,0.5761,0.6235,0.5989,85
-Regressió logística (ajustat),rock,0.4524,0.4471,0.4497,85
-SVM-RBF (ajustat),blues,0.7375,0.6941,0.7152,85
-SVM-RBF (ajustat),classical,0.8696,0.9412,0.904,85
-SVM-RBF (ajustat),country,0.6585,0.6353,0.6467,85
-SVM-RBF (ajustat),disco,0.4796,0.5529,0.5137,85
-SVM-RBF (ajustat),hiphop,0.6711,0.6,0.6335,85
-SVM-RBF (ajustat),jazz,0.9194,0.6786,0.7808,84
-SVM-RBF (ajustat),metal,0.8354,0.7765,0.8049,85
-SVM-RBF (ajustat),pop,0.6667,0.8,0.7273,85
-SVM-RBF (ajustat),reggae,0.6047,0.6118,0.6082,85
-SVM-RBF (ajustat),rock,0.4457,0.4824,0.4633,85
+model,params,genere,precision,recall,f1,suport
+Regressió logística (millor),C=1,blues,0.7614,0.7882,0.7746,85
+Regressió logística (millor),C=1,classical,0.8539,0.8941,0.8736,85
+Regressió logística (millor),C=1,country,0.6932,0.7176,0.7052,85
+Regressió logística (millor),C=1,disco,0.5161,0.5647,0.5393,85
+Regressió logística (millor),C=1,hiphop,0.6842,0.6118,0.646,85
+Regressió logística (millor),C=1,jazz,0.8923,0.6905,0.7785,84
+Regressió logística (millor),C=1,metal,0.8295,0.8588,0.8439,85
+Regressió logística (millor),C=1,pop,0.75,0.8118,0.7797,85
+Regressió logística (millor),C=1,reggae,0.6591,0.6824,0.6705,85
+Regressió logística (millor),C=1,rock,0.4634,0.4471,0.4551,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",blues,0.6988,0.6824,0.6905,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",classical,0.8105,0.9059,0.8556,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",country,0.6941,0.6941,0.6941,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",disco,0.481,0.4471,0.4634,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",hiphop,0.6125,0.5765,0.5939,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",jazz,0.7792,0.7143,0.7453,84
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",metal,0.7604,0.8588,0.8066,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",pop,0.6102,0.8471,0.7094,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",reggae,0.6761,0.5647,0.6154,85
+Random Forest (millor),"max_features=0.1, min_samples_leaf=1",rock,0.4923,0.3765,0.4267,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",blues,0.8118,0.8118,0.8118,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",classical,0.871,0.9529,0.9101,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",country,0.6854,0.7176,0.7011,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",disco,0.5632,0.5765,0.5698,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",hiphop,0.6892,0.6,0.6415,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",jazz,0.8267,0.7381,0.7799,84
+SVM-RBF (millor),"C=10, gamma_f=0.3",metal,0.8452,0.8353,0.8402,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",pop,0.7234,0.8,0.7598,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",reggae,0.7,0.6588,0.6788,85
+SVM-RBF (millor),"C=10, gamma_f=0.3",rock,0.4773,0.4941,0.4855,85

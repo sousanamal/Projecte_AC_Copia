@@ -39,14 +39,14 @@ def main():
         sw = load_sweep(a.feature)
         if sw is not None and "gmm" in sw.algorithm.values:
             gmm_sw = sw[sw.algorithm == "gmm"]
-            n_c = int(gmm_sw.loc[gmm_sw.nmi.idxmax(), "n_clusters"])
+            n_c = int(gmm_sw.loc[gmm_sw.ari.idxmax(), "n_clusters"])
         else:
             n_c = 10
 
     H, y_true, genres = get_trainval_boaw(a.feature, cfg)
     X = transform_histograms(H, mode="hellinger_pca", n_components=a.pca_dim, seed=SEED)
 
-    gmm = GaussianMixture(n_components=n_c, covariance_type="full", random_state=SEED, n_init=5).fit(X)
+    gmm = GaussianMixture(n_components=n_c, covariance_type="diag", random_state=SEED, n_init=5).fit(X)
     proba = gmm.predict_proba(X)
     groups = proba.argmax(axis=1)
     max_prob = proba.max(axis=1)

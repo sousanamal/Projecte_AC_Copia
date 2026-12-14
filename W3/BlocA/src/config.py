@@ -30,6 +30,17 @@ SIFT_CONTRAST = 0.04      # llindar de contrast: MÉS PETIT = més punts (valor 
 SIFT_EDGE = 10            # llindar de vores: MÉS GRAN = es descarten menys punts de vora
 SIFT_SIGMA = 1.6          # desenfocament inicial (per defecte d'OpenCV: 1.6)
 IMAGE_CROP = (0, 0, 0, 0) # (esquerra, dalt, dreta, baix) en px a retallar si la imatge té marges/eixos
+# Els valors SIFT_STEP/SIFT_SIZE d'aquí són els de PARTIDA: l'escombrat (01_sweep.py, etapa 1 de «img») prova una
+# graella de (step, size) i la millor combinació es fa servir automàticament a la resta d'experiments.
+
+# Escombrat en DUES ETAPES (01_sweep.py). Etapa 1: k FIXA i es busca la millor finestra (àudio) o els millors
+# paràmetres del SIFT dens (imatge). Etapa 2: amb les TOP_N millors configuracions de l'etapa 1 es busca k.
+# Per què k=1000: vegeu experiments/justifica_k_fixa.py i results/sweep/justificacio_k_fixa.md. Resum (graella
+# completa anterior, GTZAN i FMA): és la k més petita amb la qual la millor finestra real queda sempre dins del top 5
+# i la pèrdua mitjana respecte a la millor k de cada finestra és ≈ 0.5 punts. k=500 és la meitat de cara però a MFCC
+# de GTZAN deixava la millor finestra en ÚLTIMA posició; k ≤ 200 perd 2-5 punts; k=2000 costa el doble sense guany clar.
+K_FIX = 1000
+TOP_N = 5                 # configuracions de l'etapa 1 que passen a l'etapa 2
 
 # Neteja (idèntica a W1/W2)
 EXPECTED_CHANNELS = 1

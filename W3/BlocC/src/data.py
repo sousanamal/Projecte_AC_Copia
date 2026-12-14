@@ -1,7 +1,7 @@
 """Gestió de particions (70/15/15 per artista) i K-fold agrupat sobre el dataset reduït (300 pistes)."""
 import json
 import numpy as np
-from sklearn.model_selection import StratifiedGroupKFold, train_test_split
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, train_test_split
 
 from .cleaning import get_balanced_sample, get_valid_files
 from .config import N_FOLDS, RESULTS_DIR, SAMPLE_CSV, SEED, SPLIT_NAMES
@@ -92,3 +92,40 @@ def artist_split_indices(y, artists, seed=SEED):
     if any(len(split.get(name, [])) == 0 for name in SPLIT_NAMES):
         raise RuntimeError("Artist split ha generat un subconjunt buit.")
     return split, info
+
+
+# ------------------------------------------------------------------------------------------------
+# Particions per ESTRATÈGIA ("artist" o "random"): les fan servir l'escombrat i els classificadors,
+# de manera que tot l'entrenament es fa una vegada amb el split per artista i una altra amb l'aleatori.
+# ------------------------------------------------------------------------------------------------
+def strategy_split(files, y, strategy, seed=SEED):
+    """{"train","val","test"} -> índexs. artist = results/split.json (per artista); random = aleatori estratificat."""
+    if strategy == "artist":
+        return make_split(files, y, seed=seed)
+    if strategy == "random":
+        return random_split_indices(y, seed)
+    raise ValueError(f"Estratègia desconeguda: {strategy}")
+
+
+def holdout(files, y, strategy, seed=SEED):
+    """UNA sola partició train -> validation (sense K-fold) per a l'escombrat. Format [(idx_train, idx_val)]."""
+    s = strategy_split(files, y, strategy, seed)
+    return [(np.asarray(s["train"]), np.asarray(s["val"]))]
+
+
+def strategy_folds(files, y, strategy, n_splits=N_FOLDS, seed=SEED):
+    """K folds sobre train+validation de l'estratègia (per als CLASSIFICADORS).
+    artist -> StratifiedGroupKFold agrupat per artista (cap artista a train i val d'un mateix fold);
+    random -> StratifiedKFold (els artistes es poden repetir entre train i val, com en un split aleatori)."""
+    if strategy == "artist":
+        return make_folds(files, y, n_splits, seed)
+    s = strategy_split(files, y, strategy, seed)
+    tv = np.concatenate([s["train"], s["val"]])
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    return [(tv[a], tv[b]) for a, b in skf.split(tv, y[tv])]
+
+
+def get_tracks(feature="mfcc", n_fft=512, overlap=0.5):
+    """(tracks, y, genres, files) de les 300 pistes, sense partició."""
+    files, y, genres = get_valid_files()
+    return extract_tracks(files, feature, n_fft, overlap), y, genres, files

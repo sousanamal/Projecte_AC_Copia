@@ -1,7 +1,4 @@
-model,variant,val_acc,val_acc_std,val_macro_f1,train_acc,overfit_gap,key,model_nom,millora_vs_default_pts,veredicte
-logreg,ajustat,0.735,0.0339,0.7351,0.9973,0.2624,logreg,Regressió logística (ajustat),0.7073,dins del soroll
-svm,ajustat,0.735,0.0213,0.7356,0.9756,0.2406,svm,SVM-RBF (ajustat),0.5855,dins del soroll
-svm,default,0.7291,0.0369,0.7265,0.9991,0.27,svm,SVM-RBF (default),,
-logreg,default,0.7279,0.0267,0.729,0.9991,0.2712,logreg,Regressió logística (default),,
-random_forest,default,0.695,0.0378,0.6884,0.9991,0.3042,random_forest,Random Forest (default),,
-random_forest,ajustat,0.6808,0.018,0.6745,0.9973,0.3165,random_forest,Random Forest (ajustat),-1.4139,dins del soroll
+model,model_nom,params,val_acc,val_acc_std,val_acc_min,val_acc_max,val_macro_f1,train_acc,overfit_gap,n_valors_provats,n_indistingibles,default_W2,default_val_acc,millora_vs_default_pts,veredicte_vs_default
+logreg,Regressió logística,C=0.01,0.7609,0.0296,0.7294,0.7882,0.7609,0.9991,0.2382,6,5,C=1,0.7515,0.944,dins del soroll
+svm,SVM-RBF,"C=10, gamma_f=0.3",0.7562,0.0372,0.7059,0.7941,0.755,0.9991,0.2429,12,5,"C=10, gamma_f=1",0.7456,1.0595,supera el soroll
+random_forest,Random Forest,"max_features=0.1, min_samples_leaf=1",0.689,0.0331,0.6568,0.7412,0.6829,0.9991,0.3101,9,6,"max_features=sqrt, min_samples_leaf=1",0.6879,0.1156,dins del soroll
