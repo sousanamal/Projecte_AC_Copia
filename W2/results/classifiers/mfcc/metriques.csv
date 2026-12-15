@@ -1,0 +1,6 @@
+key,model,preprocessament,val_acc,val_macro_f1,train_acc,fit_s,overfit_gap
+svm,"SVM-RBF (C=10, γ=scale)",StandardScaler,0.7533,0.748,0.9986,0.1658,0.2452
+logreg,Regressió logística,StandardScaler,0.7467,0.7463,0.9986,0.1487,0.2519
+random_forest,Random Forest (200),cap,0.7067,0.7036,0.9986,0.6788,0.2919
+knn,kNN (k=5),StandardScaler,0.6267,0.6158,0.7396,0.01,0.113
+gaussian_nb,Gaussian NB,cap,0.5467,0.5309,0.7239,0.01,0.1772

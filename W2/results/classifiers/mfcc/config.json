@@ -1,0 +1,15 @@
+{
+  "feature": "mfcc",
+  "n_fft": 512,
+  "overlap": 0.5,
+  "k": 500,
+  "origen_configuracio": "millor del sweep (validation)",
+  "n_train": 699,
+  "n_val": 150,
+  "preprocessament_comu": "StandardScaler + K-Means (k) ajustats només amb frames de train -> histograma BoAW normalitzat",
+  "svm_triat": {
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "nota": "Només l'SVM s'ajusta a validation; els altres tenen hiperparàmetres fixos"
+}

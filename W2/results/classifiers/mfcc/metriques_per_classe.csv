@@ -1,0 +1,51 @@
+model,genere,precision,recall,f1,suport
+Random Forest (200),blues,0.5333,0.5333,0.5333,15
+Random Forest (200),classical,1.0,1.0,1.0,15
+Random Forest (200),country,0.6154,0.5333,0.5714,15
+Random Forest (200),disco,0.6667,0.6667,0.6667,15
+Random Forest (200),hiphop,0.8889,0.5333,0.6667,15
+Random Forest (200),jazz,1.0,0.7333,0.8462,15
+Random Forest (200),metal,0.7,0.9333,0.8,15
+Random Forest (200),pop,0.625,1.0,0.7692,15
+Random Forest (200),reggae,0.75,0.6,0.6667,15
+Random Forest (200),rock,0.5,0.5333,0.5161,15
+Gaussian NB,blues,0.3667,0.7333,0.4889,15
+Gaussian NB,classical,0.9167,0.7333,0.8148,15
+Gaussian NB,country,0.3636,0.2667,0.3077,15
+Gaussian NB,disco,0.5,0.5333,0.5161,15
+Gaussian NB,hiphop,0.6667,0.2667,0.381,15
+Gaussian NB,jazz,0.6923,0.6,0.6429,15
+Gaussian NB,metal,0.6875,0.7333,0.7097,15
+Gaussian NB,pop,0.4643,0.8667,0.6047,15
+Gaussian NB,reggae,0.6923,0.6,0.6429,15
+Gaussian NB,rock,0.4,0.1333,0.2,15
+kNN (k=5),blues,1.0,0.6667,0.8,15
+kNN (k=5),classical,0.9375,1.0,0.9677,15
+kNN (k=5),country,0.4737,0.6,0.5294,15
+kNN (k=5),disco,0.44,0.7333,0.55,15
+kNN (k=5),hiphop,0.5714,0.5333,0.5517,15
+kNN (k=5),jazz,0.6667,0.2667,0.381,15
+kNN (k=5),metal,0.8,0.8,0.8,15
+kNN (k=5),pop,0.6667,0.9333,0.7778,15
+kNN (k=5),reggae,0.4667,0.4667,0.4667,15
+kNN (k=5),rock,0.4444,0.2667,0.3333,15
+Regressió logística,blues,0.6923,0.6,0.6429,15
+Regressió logística,classical,1.0,0.9333,0.9655,15
+Regressió logística,country,0.8333,0.6667,0.7407,15
+Regressió logística,disco,0.6316,0.8,0.7059,15
+Regressió logística,hiphop,0.8462,0.7333,0.7857,15
+Regressió logística,jazz,0.8,0.8,0.8,15
+Regressió logística,metal,0.7647,0.8667,0.8125,15
+Regressió logística,pop,0.65,0.8667,0.7429,15
+Regressió logística,reggae,0.75,0.6,0.6667,15
+Regressió logística,rock,0.6,0.6,0.6,15
+"SVM-RBF (C=10, γ=scale)",blues,0.7333,0.7333,0.7333,15
+"SVM-RBF (C=10, γ=scale)",classical,0.8824,1.0,0.9375,15
+"SVM-RBF (C=10, γ=scale)",country,0.7333,0.7333,0.7333,15
+"SVM-RBF (C=10, γ=scale)",disco,0.6667,0.6667,0.6667,15
+"SVM-RBF (C=10, γ=scale)",hiphop,0.7647,0.8667,0.8125,15
+"SVM-RBF (C=10, γ=scale)",jazz,0.7857,0.7333,0.7586,15
+"SVM-RBF (C=10, γ=scale)",metal,0.8,0.8,0.8,15
+"SVM-RBF (C=10, γ=scale)",pop,0.7,0.9333,0.8,15
+"SVM-RBF (C=10, γ=scale)",reggae,0.8889,0.5333,0.6667,15
+"SVM-RBF (C=10, γ=scale)",rock,0.6154,0.5333,0.5714,15

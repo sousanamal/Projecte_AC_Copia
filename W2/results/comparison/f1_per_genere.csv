@@ -1,0 +1,14 @@
+genere,"MFCC (20)
+SVM-RBF (C=10, γ=scale)","Log-mel (40)
+Random Forest (200)","Imatge d'espectrograma (64)
+Random Forest (200)"
+blues,0.733,0.75,0.522
+classical,0.938,0.968,0.968
+country,0.733,0.733,0.4
+disco,0.667,0.571,0.571
+hiphop,0.812,0.667,0.643
+jazz,0.759,0.75,0.741
+metal,0.8,0.774,0.647
+pop,0.8,0.75,0.556
+reggae,0.667,0.645,0.533
+rock,0.571,0.538,0.364
