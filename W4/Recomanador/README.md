@@ -1,50 +1,74 @@
-# W4 · Recomanador musical (GTZAN)
+"""Punt d'entrada del recomanador musical (W4). Tots els paràmetres es canvien al bloc de configuració de recomanador.py.
 
-Recomanador *content-based* que reutilitza el codi i els resultats de W1–W3 (`W3/BlocA/src`, sense modificar-lo).
+Ordre normal d'ús (des de l'arrel del repositori):
+    python W4/Recomanador/main.py prepare                       # vocabulari + classificador + catàleg (només train)
+    python W4/Recomanador/main.py validate                      # ajusta T, ALPHA... a VALIDATION -> results/config_final.json
+    python W4/Recomanador/main.py recommend ruta/a/canco.wav    # recomana 5 cançons
+    python W4/Recomanador/main.py recommend --test-index 0      # recomana per a la 1a cançó de la partició de test
+    python W4/Recomanador/main.py evaluate                      # avaluació final sobre TEST (fer-ho un cop, al final)
+    python W4/Recomanador/main.py info                          # mostra la configuració i l'estat dels artefactes
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
 
-## Com funciona
-1. **Entrada**: un àudio → mateixes característiques que a W3 (`mfcc`/`mel`) → histograma BoAW (vocabulari K-Means **de train**).
-2. **Classificador** (per defecte regressió logística C=0.01, el millor de W3) → `predict_proba` → gèneres candidats: el Top-1 sempre; el Top-2 només si `P(G2|x) >= T`.
-3. **KNN** (cosinus) sobre el catàleg **restringit als gèneres candidats**.
-4. **Rànquing combinat**: `Score(s) = ALPHA·Similitud(s) + (1−ALPHA)·P(gènere_s | x)`. És una puntuació de rànquing, **no** la probabilitat que la cançó agradi.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import recomanador as R          # noqa: E402
 
-## Fitxers
-| Fitxer | Què conté |
-|---|---|
-| `recomanador.py` | **Bloc de configuració** (a dalt de tot), entrenament/preparació (`prepare`), classe `Recommender`, funcions pures (`select_genres`, `rank_candidates`, `similarity_matrix`) |
-| `avaluacio.py` | Ajust de T/ALPHA a validation (`validate`), avaluació final a test (`evaluate_test`), mètriques, exemples qualitatius |
-| `main.py` | Línia d'ordres: `prepare`, `validate`, `recommend`, `evaluate`, `info` |
-| `tests/` | 21 proves amb àudio sintètic (`pytest W4/Recomanador/tests -q`) |
-| `artefactes/` (gitignored) | `vocabulari.joblib`, `cataleg.joblib`, `classificador_<empremta>.joblib` |
-| `results/` | taules CSV/JSON/MD de validation i test (cada classificador desa els seus fitxers amb la seva empremta; no se sobreescriu res anterior) |
 
-## Ús (des de l'arrel del repositori, amb GTZAN descarregat a `data/`)
-```
-python W4/Recomanador/main.py prepare     # un cop; reutilitza la memòria cau de W3/BlocA/cache
-python W4/Recomanador/main.py validate    # tria T, ALPHA, escalat i distància NOMÉS amb validation
-python W4/Recomanador/main.py recommend data/genres_original/jazz/jazz.00010.wav
-python W4/Recomanador/main.py recommend --test-index 0
-python W4/Recomanador/main.py evaluate    # test: executar un cop, al final
-```
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("prepare", help="entrena vocabulari, classificador i catàleg (només train)")
+    p.add_argument("--force", action="store_true", help="refà els artefactes encara que existeixin")
+    sub.add_parser("validate", help="ajusta T/ALPHA/distància a validation")
+    p = sub.add_parser("recommend", help="recomana a partir d'un àudio o d'una cançó de test")
+    p.add_argument("audio", nargs="?", help="ruta a un fitxer d'àudio (.wav)")
+    p.add_argument("--test-index", type=int, help="posició dins la partició de test (alternativa a l'àudio)")
+    p.add_argument("-k", type=int, help="nombre de recomanacions (per defecte N_RECOMMENDATIONS)")
+    p.add_argument("--json", action="store_true", help="sortida en JSON")
+    sub.add_parser("evaluate", help="avaluació final sobre test")
+    sub.add_parser("info", help="configuració i artefactes")
+    a = ap.parse_args(argv)
 
-## Decisions i per què
-- **Partició**: s'usa `W2/results/split.json` (699/150/150). Train = vocabulari + escalat + classificador + catàleg; validation = T, ALPHA, distància; test = només consultes.
-- **Fuites**: el vocabulari es fa només amb train (`pipeline.get_bovw_dataset` de W3 l'ajusta amb train+val, per això no es reutilitza). El catàleg és train i no canvia. Una consulta no pot ser al catàleg (assert) i `recommend_audio` exclou el mateix nom de fitxer.
-- **Coherència**: cada artefacte porta una empremta (característica, finestra, k, llavor, fitxers de train, classificador). Si la configuració canvia, `Recommender` no troba artefactes (o llança error si estan manipulats) en comptes d'usar-ne uns d'incompatibles.
-- **Configuració inicial** (de W3): MFCC, n_fft=256, overlap=0.5, k=3000, logreg C=0.01. Amb 150 consultes de validation l'error estàndard és ≈ ±3.6 punts: mfcc/mel/logreg/svm són estadísticament indistingibles.
-- **`img`**: només funciona per a cançons de GTZAN (els espectrogrames venen de Kaggle); per a àudio nou, `mfcc` o `mel`.
-- **ALLOW_SAME_ARTIST**: GTZAN no té artista; només és possible `True`. Hi ha pistes de GTZAN amb duplicats/artistes repetits, de manera que les mètriques poden ser optimistes.
-- **Distància**: la validation compara cosinus/euclidiana × L1/L2/arrel (Hellinger) amb la línia base sense classificador; es manté cosinus+L1 tret que un altre guanyi per més d'1 error estàndard. L'escalat min-max de la similitud també es valida (a `none` la similitud té un rang molt estret i gairebé no pesa davant P(gènere)).
+    cfg = R.validate_config(R.current_config())
+    if a.cmd == "prepare":
+        R.prepare(cfg, force=a.force)
+    elif a.cmd == "info":
+        print(json.dumps({k: str(v) if isinstance(v, Path) else v for k, v in cfg.items()}, indent=2, default=str))
+        files, y, genres, split = R.get_dataset(cfg)
+        vfp = R.vocab_fingerprint(cfg, [files[i] for i in split["train"]])
+        print("empremta vocabulari:", vfp, "· empremta classificador:", R.classifier_fingerprint(cfg, vfp))
+        print("artefactes existents:", R.artifact_dir(cfg, vfp).exists())
+        print({k: len(v) for k, v in split.items()})
+    elif a.cmd == "validate":
+        import avaluacio
+        rec = R.Recommender(cfg, use_tuned=False)
+        avaluacio.validate(rec)
+    elif a.cmd == "evaluate":
+        import avaluacio
+        rec = R.Recommender(cfg)
+        avaluacio.evaluate_test(rec)
+    elif a.cmd == "recommend":
+        rec = R.Recommender(cfg)
+        over = {"k": a.k} if a.k else {}
+        if rec.cfg["SECOND_GENRE_THRESHOLD"] is None:
+            sys.exit("SECOND_GENRE_THRESHOLD és pendent: executeu primer 'validate' (o fixeu-lo a recomanador.py).")
+        if a.test_index is not None:
+            import avaluacio
+            Q = avaluacio.QuerySet(rec, "test")
+            i = a.test_index
+            res = rec.recommend_vector(Q.H[i], name=Q.files[i], exclude_files={Path(Q.files[i]).name}, **over)
+        elif a.audio:
+            try:
+                res = rec.recommend_audio(a.audio, **over)
+            except (ValueError, FileNotFoundError) as e:          # àudio corrupte, buit, inexistent o amb 'img'
+                sys.exit(f"ERROR: {e}")
+        else:
+            sys.exit("Indiqueu un fitxer d'àudio o --test-index N")
+        print(json.dumps(res, indent=2, ensure_ascii=False) if a.json else R.format_result(res))
 
-## Què vol dir «relevant»
-Una recomanació és **relevant si és del mateix gènere real que la cançó d'entrada**. És una aproximació (GTZAN només té gèneres), i té un límit: la precisió no pot superar gaire l'exactitud del classificador (~0.75). Per això s'inclouen:
-- **Línia base sense classificador** (KNN sobre tot el catàleg): si el sistema no la supera, el classificador no aporta res.
-- **Similitud acústica mitjana** i **diversitat** (gèneres distints/K i distància intra-llista), que no depenen de l'etiqueta.
-- **Recall@K** brut (≈ K/70, minúscul) i **Recall normalitzat** = encerts/min(K, R).
-Mètriques: Precision@K, Recall@K, NDCG@K (binari), diversitat; mitjana ± error estàndard, i diferències aparellades respecte a la base.
 
-## Estat dels resultats
-Les proves s'han executat amb àudio sintètic (només comproven el codi). **Els resultats reals (validation i test sobre GTZAN) s'han d'obtenir executant `validate` i `evaluate` amb les dades.** `SECOND_GENRE_THRESHOLD` és `None` fins que `validate` el fixa a `results/config_final.json`.
-
-## Notes sobre fitxers d'altres setmanes (no modificats)
-El README (D8–D10) i `analisi.md` de W3 parlen de K-fold/nested, però el codi fa un escombrat holdout en dues etapes i CV simple. No s'ha tocat; convé corregir-ho abans d'entregar.
+if __name__ == "__main__":
+    main()

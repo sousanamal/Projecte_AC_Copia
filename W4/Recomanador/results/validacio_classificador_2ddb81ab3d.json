@@ -1,7 +1,0 @@
-{
-  "top1_accuracy": 0.78,
-  "top2_accuracy": 0.9266666666666666,
-  "mean_max_proba": 0.7408868073025328,
-  "frac_second_genre_added": 0.08666666666666667,
-  "true_genre_in_selected": 0.8266666666666667
-}
