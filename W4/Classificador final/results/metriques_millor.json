@@ -1,0 +1,44 @@
+{
+  "model": "logreg",
+  "model_nom": "Regressió logística",
+  "params": {
+    "C": 0.1
+  },
+  "configuracio": {
+    "feature": "mfcc",
+    "n_fft": 1024,
+    "overlap": 0.25,
+    "k": 1000
+  },
+  "protocol": "5-fold OOF sobre train+validation; test no avaluat",
+  "metriques": {
+    "accuracy_oof": 0.7290930506478209,
+    "macro_f1_oof": 0.730764484508298,
+    "top2_accuracy_probabilitats": 0.8409893992932862,
+    "top3_accuracy_probabilitats": 0.9140164899882215,
+    "confiança_mitjana": 0.7703248995825913,
+    "confiança_encerts": 0.8419827344965142,
+    "confiança_errors": 0.577471856922947,
+    "ece_10_bins": 0.044240248136965435,
+    "brier_multiclasse": 0.3766533919846724,
+    "accuracy_std_folds": 0.020166437154298732,
+    "accuracy_min_fold": 0.711764705882353,
+    "accuracy_max_fold": 0.7588235294117647,
+    "macro_f1_std_folds": 0.02047461497374901,
+    "accuracy_per_fold": [
+      0.7118,
+      0.7235,
+      0.7118,
+      0.7588,
+      0.7396
+    ],
+    "macro_f1_per_fold": [
+      0.7024,
+      0.7279,
+      0.7141,
+      0.7555,
+      0.7366
+    ],
+    "n_oof": 849
+  }
+}

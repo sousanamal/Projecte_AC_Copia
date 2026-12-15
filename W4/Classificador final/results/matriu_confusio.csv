@@ -1,0 +1,11 @@
+genere_real,blues,classical,country,disco,hiphop,jazz,metal,pop,reggae,rock
+blues,62,0,3,3,0,1,6,0,3,7
+classical,0,80,0,0,0,2,0,0,0,3
+country,3,0,60,8,1,2,0,4,3,4
+disco,3,1,3,50,7,1,1,5,3,11
+hiphop,0,0,2,8,55,0,2,1,14,3
+jazz,2,4,2,3,1,65,0,0,4,3
+metal,2,0,0,2,4,0,72,0,0,5
+pop,0,0,3,1,2,1,0,70,4,4
+reggae,2,0,4,4,7,1,0,5,60,2
+rock,1,1,6,12,5,4,4,1,6,45

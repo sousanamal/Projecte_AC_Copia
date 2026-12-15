@@ -1,0 +1,4 @@
+model,model_nom,params,accuracy_cv,accuracy_std_folds,accuracy_min_fold,accuracy_max_fold,macro_f1_cv,macro_f1_std_folds,train_accuracy_mean,train_val_gap,fold_accuracies
+logreg,Regressió logística,C=0.1,0.7291,0.0202,0.7118,0.7588,0.7273,0.0205,0.9991,0.2700,0.7118;0.7235;0.7118;0.7588;0.7396
+svm,SVM-RBF,"C=100, gamma_f=0.03",0.7291,0.0157,0.7118,0.7529,0.7292,0.0135,0.9988,0.2697,0.7353;0.7235;0.7118;0.7529;0.7219
+random_forest,Random Forest,"max_features=0.1, min_samples_leaf=1",0.6902,0.0160,0.6706,0.7118,0.6845,0.0167,0.9991,0.3089,0.6824;0.7000;0.6706;0.7118;0.6864
