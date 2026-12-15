@@ -2,9 +2,10 @@
 
 | Bloc | Contingut | Estat |
 |---|---|---|
-| [`BlocA/`](BlocA/) | Refinament del classificador: imatge amb SIFT dens, **escombrat en dues etapes sense K-fold** (una sola validació; k fixa = 1000 → finestra/solapament o paràmetres SIFT; després k sobre les 5 millors) i **K-fold (validació creuada simple per hiperparàmetre)** només als 3 classificadors | codi llest i provat (sintètic); falta executar el protocol nou amb GTZAN (l'anterior és a `results/anterior_graella_completa/`) |
+| [`BlocA/`](BlocA/) | Refinament del classificador: imatge amb SIFT dens, **escombrat en dues etapes sense K-fold** (una sola validació; k fixa = 1000 → finestra/solapament o paràmetres SIFT; després k sobre les 5 millors) i **K-fold (validació creuada simple per hiperparàmetre)** només als 3 classificadors | Executat amb GTZAN (resultats a `results/`; anàlisi a `../results_definitius/`) |
 | [`BlocB/`](BlocB/) | Entrenament no supervisat sobre `train+val` (849 pistes) amb **Hellinger + PCA (30D)** per a `mfcc`, `mel` i `img`: escombrat de **5–30 grups** (K-Means, Ward, Espectral i GMM `diag`), mètriques internes i externes (Silhouette, ARI, NMI, Puresa), anàlisi de certesa i projecció 2D t-SNE. Reutilitza `BlocA/src/` | Complet i executat (`results/` omplert per a `mfcc`, `mel` i `img`) |
-| [`BlocC/`](BlocC/) | Split per artista vs split aleatori sobre 300 pistes de FMA (hiphop, pop, rock; 70/15/15). Per a cada partició: **escombrat sense K-fold** (k fixa → finestra; després k) i **classificadors amb validació creuada simple**; es comparen al test (`main.py`) | codi llest i provat (sintètic); falta executar el protocol nou amb l'àudio FMA |
+| [`BlocC/`](BlocC/) | Split per artista vs split aleatori sobre 300 pistes de FMA (hiphop, pop, rock; 70/15/15). Per a cada partició: **escombrat sense K-fold** (k fixa → finestra; després k) i **classificadors amb validació creuada simple**; es comparen al test (`main.py`) | Executat amb FMA (300 pistes; resultats a `results/`) |
+| [`results_definitius/`](results_definitius/) | **Resultats definitius W2+W3**: 10 gràfics consolidats i [anàlisi completa dels Blocs A, B i C](results_definitius/ANALISI_RESULTATS.md). Només llegeix els CSV existents | Complet |
 
 Cada bloc té el seu `src/`, `experiments/`, `results/` i `README.md`. B pot reutilitzar el `src/` d'A; C en té un de propi (`BlocC/src/`, amb la mateixa API que el d'A) perquè canvien la càrrega de dades i la partició (per artista).
 
