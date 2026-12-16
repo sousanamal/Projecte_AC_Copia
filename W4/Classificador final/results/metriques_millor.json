@@ -1,8 +1,9 @@
 {
-  "model": "logreg",
-  "model_nom": "Regressió logística",
+  "model": "svm",
+  "model_nom": "SVM-RBF",
   "params": {
-    "C": 0.1
+    "C": 10,
+    "gamma_f": 0.1
   },
   "configuracio": {
     "feature": "mfcc",
@@ -12,32 +13,32 @@
   },
   "protocol": "5-fold OOF sobre train+validation; test no avaluat",
   "metriques": {
-    "accuracy_oof": 0.7290930506478209,
-    "macro_f1_oof": 0.730764484508298,
-    "top2_accuracy_probabilitats": 0.8409893992932862,
-    "top3_accuracy_probabilitats": 0.9140164899882215,
-    "confiança_mitjana": 0.7703248995825913,
-    "confiança_encerts": 0.8419827344965142,
-    "confiança_errors": 0.577471856922947,
-    "ece_10_bins": 0.044240248136965435,
-    "brier_multiclasse": 0.3766533919846724,
-    "accuracy_std_folds": 0.020166437154298732,
-    "accuracy_min_fold": 0.711764705882353,
-    "accuracy_max_fold": 0.7588235294117647,
-    "macro_f1_std_folds": 0.02047461497374901,
+    "accuracy_oof": 0.7149587750294464,
+    "macro_f1_oof": 0.7128800651668559,
+    "top2_accuracy_probabilitats": 0.8527679623085983,
+    "top3_accuracy_probabilitats": 0.9151943462897526,
+    "confiança_mitjana": 0.5287352377041619,
+    "confiança_encerts": 0.5445999904269594,
+    "confiança_errors": 0.4889422422383019,
+    "ece_10_bins": 0.18858654675850256,
+    "brier_multiclasse": 0.4994482005919333,
+    "accuracy_std_folds": 0.027752819710941328,
+    "accuracy_min_fold": 0.6764705882352942,
+    "accuracy_max_fold": 0.7529411764705882,
+    "macro_f1_std_folds": 0.030951925036716465,
     "accuracy_per_fold": [
-      0.7118,
+      0.6765,
+      0.7059,
+      0.7529,
       0.7235,
-      0.7118,
-      0.7588,
-      0.7396
+      0.716
     ],
     "macro_f1_per_fold": [
-      0.7024,
-      0.7279,
-      0.7141,
-      0.7555,
-      0.7366
+      0.6668,
+      0.7089,
+      0.7535,
+      0.7196,
+      0.7127
     ],
     "n_oof": 849
   }

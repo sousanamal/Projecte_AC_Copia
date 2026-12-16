@@ -1,0 +1,16 @@
+{
+ "config": {
+  "feature": "mfcc",
+  "n_fft": 1024,
+  "overlap": 0.25,
+  "k": 1000
+ },
+ "svm": {
+  "C": 100,
+  "gamma_f": 0.03
+ },
+ "seed": 42,
+ "n_train": 699,
+ "train_sha256": "8116d0c0bc58919ae35225d4558993be14d4b0f1648fba915192b63bf362a53d",
+ "n_mfcc": 20
+}

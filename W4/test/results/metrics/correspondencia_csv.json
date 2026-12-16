@@ -1,0 +1,12 @@
+{
+  "files_csv": 1000,
+  "nom_csv_unic": true,
+  "duplicats_csv": 0,
+  "pistes_test": 150,
+  "pistes_test_absents_al_csv": 0,
+  "etiqueta_csv_diferent_del_genere_real": 0,
+  "pistes_del_projecte_absents_al_csv": [],
+  "pistes_del_csv_fora_del_projecte": [
+    "jazz.00054.wav"
+  ]
+}

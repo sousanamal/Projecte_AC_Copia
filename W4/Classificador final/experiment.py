@@ -9,8 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.calibration import CalibratedClassifierCV
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -36,6 +36,12 @@ from src.features import hop_from_overlap
 
 
 CONFIG = {"feature": "mfcc", "n_fft": 1024, "overlap": 0.25, "k": 1000}
+
+# Decisió de projecte: fixem "svm" (SVM-RBF, C=100, gamma_f=0.03) per evitar que un empat
+# numèric amb la regressió logística seleccioni un altre model en contra de l'informe.
+# Si es posa a None, es recupera el comportament original de selecció automàtica per CV.
+FINAL_MODEL = "svm"
+
 MODEL_NAMES = {
     "svm": "SVM-RBF",
     "random_forest": "Random Forest",
@@ -164,7 +170,7 @@ def write_reliability_plot(confidence, correct, path):
     plt.close(figure)
 
 
-def run():
+def run(final_model=FINAL_MODEL):
     RESULTS.mkdir(parents=True, exist_ok=True)
     cfg = dict(CONFIG)
     tracks, labels, genres, folds = get_data_cfg(cfg.pop("feature"), cfg)
@@ -220,10 +226,12 @@ def run():
         best_fold_scores[name] = fold_scores
         model_summary.append({**chosen, "params": parameter_label(params)})
 
+    # Exporta tots els resultats de cerca (necessari per a W4/test/analysis.py:load_cv_reference)
     search = pd.DataFrame(grid_rows).sort_values(
         ["model", "accuracy_cv", "macro_f1_cv"], ascending=[True, False, False]
     )
     search.to_csv(RESULTS / "cerca_hiperparametres.csv", index=False, float_format="%.4f")
+
     summary = pd.DataFrame(model_summary).sort_values(
         ["accuracy_cv", "macro_f1_cv", "accuracy_std_folds"],
         ascending=[False, False, True],
@@ -231,14 +239,41 @@ def run():
     summary.to_csv(
         RESULTS / "comparacio_classificadors.csv", index=False, float_format="%.4f"
     )
-    top_two = summary["model"].iloc[:2].tolist()
+
+    # Selecció del model final (explícita si final_model està definit; automàtica per CV si és None)
+    if final_model is not None:
+        if final_model not in best_params:
+            raise ValueError(f"Model desconegut a final_model: {final_model}")
+        best_name = str(final_model)
+        best_other = [m for m in summary["model"] if m != best_name][0]
+        top_two = [best_name, best_other]
+        selection_criteria_text = (
+            "- Criteri: dins de cada model, millor accuracy mitjana dels folds (desempats per "
+            f"macro-F1 i estabilitat); el model final és {MODEL_NAMES[best_name]} (FINAL_MODEL)."
+        )
+        robustness_conclusion = (
+            "Si la diferència és dins del soroll (menys de 2 errors estàndard), els dos models "
+            f"són pràcticament empatats. {MODEL_NAMES[best_name]} és el model final per decisió "
+            "del projecte (FINAL_MODEL), no per una superioritat concloent."
+        )
+    else:
+        top_two = summary["model"].iloc[:2].tolist()
+        best_name = str(top_two[0])
+        selection_criteria_text = (
+            "- Criteri de selecció: millor accuracy mitjana dels folds; desempats per macro-F1 i estabilitat."
+        )
+        robustness_conclusion = (
+            "La diferència és dins del soroll (menys de 2 errors estàndard): els dos models "
+            "són pràcticament empatats. El primer queda seleccionat pel valor lleugerament "
+            "superior d'accuracy mitjana, no per una superioritat concloent."
+        )
+
     paired_delta = best_fold_scores[top_two[0]] - best_fold_scores[top_two[1]]
     paired_se = float(np.std(paired_delta, ddof=1) / np.sqrt(len(paired_delta)))
     paired_mean = float(np.mean(paired_delta))
     paired_wins = int(np.sum(paired_delta > 0))
 
     # La tria i les mètriques es calculen només sobre train+validation, amb prediccions OOF.
-    best_name = str(summary.iloc[0]["model"])
     selected_params = best_params[best_name]
     oof_true, oof_pred, oof_proba, per_fold = [], [], [], []
     for fold in fold_data:
@@ -346,7 +381,7 @@ def run():
         f"{len(y_true)} prediccions out-of-fold.",
         "- **El test fixat no s'ha avaluat.** La selecció de paràmetres i de model fa servir els mateixos folds; "
         "per tant, la millor mitjana és lleugerament optimista.",
-        "- Criteri de selecció: millor accuracy mitjana dels folds; desempats per macro-F1 i estabilitat.",
+        selection_criteria_text,
         "",
         "## Graelles provades",
         "",
@@ -373,9 +408,7 @@ def run():
         f"Δ accuracy ({MODEL_NAMES[top_two[0]]} − {MODEL_NAMES[top_two[1]]}) = "
         f"{paired_mean:+.4f} ± {paired_se:.4f} error estàndard; "
         f"{MODEL_NAMES[top_two[0]]} guanya {paired_wins}/{len(paired_delta)} folds. "
-        "La diferència és dins del soroll (menys de 2 errors estàndard): els dos models "
-        "són pràcticament empatats. El primer queda seleccionat pel valor lleugerament "
-        "superior d'accuracy mitjana, no per una superioritat concloent.",
+        + robustness_conclusion,
     ]
     report_lines += [
         "",

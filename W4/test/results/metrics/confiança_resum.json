@@ -1,0 +1,12 @@
+{
+  "mesura": "marge_ovr",
+  "marge_mitja_encerts": 1.083962608271907,
+  "marge_mitja_errors": 0.9694869482389,
+  "marge_mediana_encerts": 1.0219757522056856,
+  "marge_mediana_errors": 1.0092610976723186,
+  "auc_encert_vs_error": 0.6529100529100529,
+  "llindar_confiança_alta": 1.0219757522056856,
+  "errors_amb_confiança_alta": 13,
+  "errors_totals": 45,
+  "mannwhitney_p": 0.0030664171418735525
+}

@@ -1,0 +1,31 @@
+{
+  "config_enunciat": {
+    "feature": "mfcc",
+    "n_fft": 1024,
+    "overlap": 0.25,
+    "k": 1000
+  },
+  "n_train": 699,
+  "n_val": 150,
+  "n_test": 150,
+  "conjunts_disjunts": true,
+  "pistes_split_absents": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "duplicats_exactes_entre_conjunts": 7,
+  "hop": 768,
+  "gamma_svc": 2.9999999999999997e-05,
+  "n_generes": 10,
+  "dim_frame": 20,
+  "train_sha256": "8116d0c0bc58919ae35225d4558993be14d4b0f1648fba915192b63bf362a53d",
+  "objectes_coincideixen_amb_la_configuracio": {
+    "k_means_clusters": true,
+    "svc_kernel_rbf": true,
+    "svc_C": true,
+    "svc_gamma": true,
+    "dim_histograma": true,
+    "dim_mfcc": true
+  }
+}

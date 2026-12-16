@@ -1,0 +1,15 @@
+{
+  "accuracy_mitjana": 0.722,
+  "std_folds": 0.0308,
+  "min_fold": 0.6765,
+  "max_fold": 0.7529,
+  "macro_f1_mitjana": 0.7212,
+  "accuracy_per_fold": [
+    0.6765,
+    0.7412,
+    0.7059,
+    0.7529,
+    0.7337
+  ],
+  "font": "W4\\Classificador final\\results\\cerca_hiperparametres.csv"
+}

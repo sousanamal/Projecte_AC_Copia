@@ -1,0 +1,4 @@
+conjunt,n,accuracy,ic_low,ic_high,ic_tipus
+"CV (5 folds, mitjana)",849,0.722,0.6765,0.7529,mín–màx dels folds
+Validation (train→val),150,0.7266666666666667,0.6503549212540405,0.7916585679657648,Wilson 95%
+Test,150,0.7,0.6266666666666667,0.7733333333333333,bootstrap percentils 95%

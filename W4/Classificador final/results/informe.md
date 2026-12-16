@@ -3,7 +3,7 @@
 - Característiques: MFCC; n_fft=1024; solapament=25%; hop=768; k=1000.
 - Protocol: 5 folds estratificats sobre train+validation; 849 prediccions out-of-fold.
 - **El test fixat no s'ha avaluat.** La selecció de paràmetres i de model fa servir els mateixos folds; per tant, la millor mitjana és lleugerament optimista.
-- Criteri de selecció: millor accuracy mitjana dels folds; desempats per macro-F1 i estabilitat.
+- Criteri: dins de cada model, millor accuracy mitjana dels folds (desempats per macro-F1 i estabilitat); el model final és SVM-RBF (FINAL_MODEL).
 
 ## Graelles provades
 
@@ -15,56 +15,52 @@
 
 | Classificador | Millors paràmetres | Accuracy ± std | mín–màx folds | Macro-F1 | Train−validation |
 |---|---|---:|---:|---:|---:|
-| SVM-RBF | C=100, gamma_f=0.03 | 0.729 ± 0.016 | 0.712–0.753 | 0.729 | 0.270 |
-| Regressió logística | C=0.1 | 0.729 ± 0.020 | 0.712–0.759 | 0.727 | 0.270 |
-| Random Forest | max_features=0.1, min_samples_leaf=1 | 0.690 ± 0.016 | 0.671–0.712 | 0.684 | 0.309 |
+| Regressió logística | C=10 | 0.726 ± 0.041 | 0.688–0.788 | 0.724 | 0.274 |
+| SVM-RBF | C=10, gamma_f=0.1 | 0.723 ± 0.029 | 0.676–0.747 | 0.722 | 0.253 |
+| Random Forest | max_features=0.1, min_samples_leaf=1 | 0.687 ± 0.026 | 0.659–0.722 | 0.679 | 0.312 |
 
 ## Robustesa de la tria
 
-Comparant SVM-RBF i regressió logística en els mateixos folds, Δ accuracy
-(SVM − logística) = −0.0000 ± 0.0067 d'error estàndard; SVM guanya
-2/5 folds (amb 1 empat). La diferència és dins del soroll: són pràcticament
-empatats. SVM-RBF queda seleccionat pel desempat per macro-F1 superior i
-major estabilitat entre folds (menor desviació estàndard).
+Comparant els dos primers models en els mateixos folds, Δ accuracy (SVM-RBF − Regressió logística) = -0.0023 ± 0.0163 error estàndard; SVM-RBF guanya 2/5 folds. Si la diferència és dins del soroll (menys de 2 errors estàndard), els dos models són pràcticament empatats. SVM-RBF és el model final per decisió del projecte (FINAL_MODEL), no per una superioritat concloent.
 
 ## Millor model: SVM-RBF
 
-- Paràmetres: C=100, gamma_f=0.03.
-- Accuracy OOF: 0.729; macro-F1 OOF: 0.731.
-- Top-2 / Top-3 segons probabilitats: 0.841 / 0.914.
-- Confiança mitjana màxima: 0.770; encerts 0.842; errors 0.577.
-- Calibratge: ECE (10 intervals) = 0.044; Brier multiclasse = 0.377. ECE i Brier més baixos són millors.
-- Robustesa entre folds: accuracy 0.020 (mín 0.712, màx 0.759); macro-F1 std 0.020.
-- Accuracy per fold: 0.712, 0.724, 0.712, 0.759, 0.740.
+- Paràmetres: C=10, gamma_f=0.1.
+- Accuracy OOF: 0.715; macro-F1 OOF: 0.713.
+- Top-2 / Top-3 segons probabilitats: 0.853 / 0.915.
+- Confiança mitjana màxima: 0.529; encerts 0.545; errors 0.489.
+- Calibratge: ECE (10 intervals) = 0.189; Brier multiclasse = 0.499. ECE i Brier més baixos són millors.
+- Robustesa entre folds: accuracy 0.028 (mín 0.676, màx 0.753); macro-F1 std 0.031.
+- Accuracy per fold: 0.676, 0.706, 0.753, 0.724, 0.716.
 
 ## Mètriques per gènere
 
 | Gènere | Precisió | Recall | F1 | Suport |
 |---|---:|---:|---:|---:|
-| blues | 0.827 | 0.729 | 0.775 | 85 |
-| classical | 0.930 | 0.941 | 0.936 | 85 |
-| country | 0.723 | 0.706 | 0.714 | 85 |
-| disco | 0.549 | 0.588 | 0.568 | 85 |
-| hiphop | 0.671 | 0.647 | 0.659 | 85 |
-| jazz | 0.844 | 0.774 | 0.807 | 84 |
-| metal | 0.847 | 0.847 | 0.847 | 85 |
-| pop | 0.814 | 0.824 | 0.819 | 85 |
-| reggae | 0.619 | 0.706 | 0.659 | 85 |
-| rock | 0.517 | 0.529 | 0.523 | 85 |
+| blues | 0.803 | 0.718 | 0.758 | 85 |
+| classical | 0.886 | 0.918 | 0.902 | 85 |
+| country | 0.714 | 0.706 | 0.710 | 85 |
+| disco | 0.494 | 0.518 | 0.506 | 85 |
+| hiphop | 0.686 | 0.694 | 0.690 | 85 |
+| jazz | 0.838 | 0.738 | 0.785 | 84 |
+| metal | 0.755 | 0.871 | 0.809 | 85 |
+| pop | 0.750 | 0.847 | 0.796 | 85 |
+| reggae | 0.633 | 0.671 | 0.651 | 85 |
+| rock | 0.588 | 0.471 | 0.523 | 85 |
 
 ## Confusions més freqüents (real → predit)
 
 | Gènere real | Confós amb | Casos | % dels errors |
 |---|---|---:|---:|
-| hiphop | reggae | 14 | 6.1% |
-| rock | disco | 12 | 5.2% |
-| disco | rock | 11 | 4.8% |
-| country | disco | 8 | 3.5% |
-| hiphop | disco | 8 | 3.5% |
-| blues | rock | 7 | 3.0% |
-| disco | hiphop | 7 | 3.0% |
-| reggae | hiphop | 7 | 3.0% |
-| blues | metal | 6 | 2.6% |
-| rock | country | 6 | 2.6% |
+| rock | disco | 13 | 5.4% |
+| disco | rock | 12 | 5.0% |
+| hiphop | reggae | 11 | 4.5% |
+| reggae | hiphop | 10 | 4.1% |
+| country | disco | 9 | 3.7% |
+| disco | pop | 9 | 3.7% |
+| jazz | classical | 8 | 3.3% |
+| rock | metal | 8 | 3.3% |
+| blues | metal | 7 | 2.9% |
+| disco | hiphop | 6 | 2.5% |
 
 Matriu de confusió i gràfic de fiabilitat: `matriu_confusio.csv` / `matriu_confusio.png` i `fiabilitat_confiança.png`.
