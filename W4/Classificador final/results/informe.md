@@ -15,21 +15,21 @@
 
 | Classificador | Millors paràmetres | Accuracy ± std | mín–màx folds | Macro-F1 | Train−validation |
 |---|---|---:|---:|---:|---:|
-| Regressió logística | C=0.1 | 0.729 ± 0.020 | 0.712–0.759 | 0.727 | 0.270 |
 | SVM-RBF | C=100, gamma_f=0.03 | 0.729 ± 0.016 | 0.712–0.753 | 0.729 | 0.270 |
+| Regressió logística | C=0.1 | 0.729 ± 0.020 | 0.712–0.759 | 0.727 | 0.270 |
 | Random Forest | max_features=0.1, min_samples_leaf=1 | 0.690 ± 0.016 | 0.671–0.712 | 0.684 | 0.309 |
 
 ## Robustesa de la tria
 
-Comparant regressió logística i SVM-RBF en els mateixos folds, Δ accuracy
-(logística − SVM) = +0.0000 ± 0.0067 d'error estàndard; la logística guanya
-2/5 folds. La diferència és dins del soroll: són pràcticament empatats. La
-logística queda seleccionada per una accuracy mitjana minúsculament superior,
-no per una superioritat concloent; SVM-RBF té macro-F1 lleugerament més alt.
+Comparant SVM-RBF i regressió logística en els mateixos folds, Δ accuracy
+(SVM − logística) = −0.0000 ± 0.0067 d'error estàndard; SVM guanya
+2/5 folds (amb 1 empat). La diferència és dins del soroll: són pràcticament
+empatats. SVM-RBF queda seleccionat pel desempat per macro-F1 superior i
+major estabilitat entre folds (menor desviació estàndard).
 
-## Millor model: Regressió logística
+## Millor model: SVM-RBF
 
-- Paràmetres: C=0.1.
+- Paràmetres: C=100, gamma_f=0.03.
 - Accuracy OOF: 0.729; macro-F1 OOF: 0.731.
 - Top-2 / Top-3 segons probabilitats: 0.841 / 0.914.
 - Confiança mitjana màxima: 0.770; encerts 0.842; errors 0.577.
