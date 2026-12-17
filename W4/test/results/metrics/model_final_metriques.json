@@ -1,0 +1,78 @@
+{
+  "model": {
+    "feature": "mfcc",
+    "n_fft": 1024,
+    "overlap": 0.25,
+    "k": 1000,
+    "model": "svm",
+    "params": {
+      "C": 10.0,
+      "gamma_f": 0.1
+    },
+    "gamma": 0.0001,
+    "seed": 42,
+    "training_partition": "train+validation",
+    "n_training_tracks": 849,
+    "probability": true
+  },
+  "artifact_sha256": "f1fbd69d151111cf11ececeff41057e2f665e2b9ba34a077b0c2964f5746779e",
+  "cv": {
+    "accuracy": 0.7232,
+    "accuracy_std_folds": 0.0295,
+    "macro_f1": 0.7224,
+    "params": {
+      "C": 10.0,
+      "gamma_f": 0.1
+    },
+    "n_tracks": 849
+  },
+  "test_gtzan": {
+    "n_tracks": 150,
+    "accuracy": 0.7266666666666667,
+    "macro_f1": 0.7272085320965613,
+    "top1_accuracy": 0.7266666666666667,
+    "top2_accuracy": 0.88,
+    "top3_accuracy": 0.9333333333333333,
+    "accuracy_se_binomial": 0.03638884648004314
+  },
+  "fma_ood": {
+    "n_tracks": 300,
+    "accuracy": 0.30333333333333334,
+    "macro_f1": 0.37518649120859066,
+    "top1_accuracy": 0.31,
+    "top2_accuracy": 0.49333333333333335,
+    "top3_accuracy": 0.6166666666666667,
+    "domain_note": "Mostra externa equilibrada (100 hiphop, 100 pop, 100 rock); comparativa OOD, no test GTZAN."
+  },
+  "fma_accuracy_se_binomial": 0.02654067458463344,
+  "fma_genres": [
+    "hiphop",
+    "pop",
+    "rock"
+  ],
+  "fma_per_genre": [
+    {
+      "genere": "hiphop",
+      "precision": 0.7083333333333334,
+      "recall": 0.34,
+      "f1": 0.4594594594594595,
+      "suport": 100
+    },
+    {
+      "genere": "pop",
+      "precision": 0.35294117647058826,
+      "recall": 0.06,
+      "f1": 0.10256410256410256,
+      "suport": 100
+    },
+    {
+      "genere": "rock",
+      "precision": 0.6296296296296297,
+      "recall": 0.51,
+      "f1": 0.56353591160221,
+      "suport": 100
+    }
+  ],
+  "fma_domain_note": "Mostra externa equilibrada (100 hiphop, 100 pop, 100 rock); comparativa OOD, no test GTZAN.",
+  "run_at": "2026-12-17T02:03:04"
+}

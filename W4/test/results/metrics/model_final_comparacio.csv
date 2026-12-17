@@ -1,0 +1,4 @@
+escenari,n,accuracy,macro_f1,error_accuracy,error_tipus
+CV OOF GTZAN,849,0.7232,0.7224,0.0295,std folds
+Test GTZAN,150,0.7267,0.7272,0.0364,SE binomial
+FMA OOD (mostra 300),300,0.3033,0.3752,0.0265,SE binomial

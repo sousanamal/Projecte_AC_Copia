@@ -1,5 +1,5 @@
 """Proves del recomanador amb un dataset SINTÈTIC (4 «gèneres» amb espectres diferents, 20 pistes de 26 s cadascun).
-No necessiten GTZAN. Executar:  pytest W4/Recomanador/tests -q
+No necessiten GTZAN. Executar:  pytest W4/Recomanador/main.py -q
 Comproven l'enginyeria (dimensions, fuites, coherència de configuració, errors), NO la qualitat musical.
 """
 import json
@@ -7,12 +7,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import joblib
 import pytest
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import avaluacio as AV          # noqa: E402
 import recomanador as R         # noqa: E402
+from src.boaw import fit_dictionary, histograms  # noqa: E402
 
 GENRES = ["alfa", "beta", "gamma", "delta"]
 N_PER = 20
@@ -41,8 +43,39 @@ def env(tmp_path_factory):
     ov = dict(FEATURE_TYPE="mfcc", N_FFT=256, OVERLAP=0.5, KMEANS_K=30, RANDOM_STATE=42,
               CLASSIFIER="logreg", CLASSIFIER_PARAMS={"C": 0.01}, DATA_DIR=data, VALID_FILES_CACHE=root / "valid.json",
               CACHE_DIR=root / "cache", SPLIT_PATH=root / "split.json", ARTIFACTS_DIR=root / "art",
-              RESULTS_DIR=root / "res", SECOND_GENRE_THRESHOLD=0.2, N_GENRES=2)
+              RESULTS_DIR=root / "res", FINAL_MODEL_PATH=root / "final.joblib",
+              SECOND_GENRE_THRESHOLD=0.2, N_GENRES=2)
     cfg = R.current_config(**ov)
+    files, labels, genres, split = R.get_dataset(cfg)
+    trainval = np.concatenate((split["train"], split["val"]))
+    trainval_files = [files[index] for index in trainval]
+    tracks = R.get_tracks(cfg, trainval_files)
+    dictionary = fit_dictionary(tracks, cfg["KMEANS_K"], cfg["RANDOM_STATE"])
+    H_trainval = histograms(tracks, dictionary)
+    classifier = R.make_classifier(
+        cfg["CLASSIFIER"], cfg["CLASSIFIER_PARAMS"], cfg["KMEANS_K"], cfg["RANDOM_STATE"]
+    ).fit(H_trainval, labels[trainval])
+    scaler_frames, kmeans = dictionary
+    joblib.dump(
+        {
+            "scaler_frames": scaler_frames,
+            "kmeans": kmeans,
+            "dictionary": dictionary,
+            "classifier": classifier,
+            "genres": list(genres),
+            "config": {
+                "feature": cfg["FEATURE_TYPE"],
+                "n_fft": cfg["N_FFT"],
+                "overlap": cfg["OVERLAP"],
+                "k": cfg["KMEANS_K"],
+                "model": cfg["CLASSIFIER"],
+                "params": cfg["CLASSIFIER_PARAMS"],
+                "training_partition": "train+validation",
+            },
+            "trainval_files": trainval_files,
+        },
+        cfg["FINAL_MODEL_PATH"],
+    )
     return dict(root=root, data=data, cfg=cfg)
 
 
@@ -77,30 +110,18 @@ def test_split_disjoint_stratified_and_catalog_is_train(prepared):
     assert prepared.catalog["H"].shape == (len(tr), 30)
 
 
-def test_dictionary_and_classifier_fit_only_on_train(env, monkeypatch, tmp_path):
-    seen = {}
-    real_dict, real_make = R.fit_dictionary, R.make_classifier
+def test_prepare_uses_shared_artifact_without_training(env, monkeypatch, tmp_path):
+    def unexpected_fit(*args, **kwargs):
+        raise AssertionError("El recomanador no ha d'ajustar cap model.")
 
-    def spy_dict(tracks, k, seed=42, **kw):
-        seen["n_dict_tracks"] = len(tracks)
-        return real_dict(tracks, k, seed, **kw)
-
-    def spy_make(name, params, d, seed):
-        clf = real_make(name, params, d, seed)
-        orig = clf.fit
-        def fit(X, y):
-            seen["n_clf_rows"] = len(X)
-            del clf.fit                      # treu el spy abans de desar (si no, no es pot serialitzar)
-            return orig(X, y)
-        clf.fit = fit
-        return clf
-
-    monkeypatch.setattr(R, "fit_dictionary", spy_dict)
-    monkeypatch.setattr(R, "make_classifier", spy_make)
+    monkeypatch.setattr(R, "make_classifier", unexpected_fit)
     cfg = R.current_config(**{**{k: env["cfg"][k] for k in env["cfg"]}, "ARTIFACTS_DIR": tmp_path / "art2"})
-    R.prepare(cfg, verbose=False)
-    n_train = len(R.get_dataset(cfg)[3]["train"])
-    assert seen == {"n_dict_tracks": n_train, "n_clf_rows": n_train}
+    R.prepare(cfg, force=True, verbose=False)
+    files, _, _, split = R.get_dataset(cfg)
+    catalog = joblib.load(R.artifact_dir(cfg, R.vocab_fingerprint(cfg, [files[i] for i in split["train"]]))
+                          / "cataleg_final.joblib")
+    assert catalog["files"] == [files[i] for i in split["train"]]
+    assert len(catalog["files"]) == len(split["train"])
 
 
 def test_fingerprint_depends_on_train_only(env, prepared):
@@ -185,13 +206,13 @@ def test_fewer_candidates_than_k_returns_what_exists():
 # ------------------------------------------------------------------------------------------ coherència de configuració i errors
 def test_model_refuses_different_config(env, prepared):
     for ch in (dict(KMEANS_K=31), dict(N_FFT=512), dict(CLASSIFIER="gnb", CLASSIFIER_PARAMS={})):
-        with pytest.raises(FileNotFoundError):
+        with pytest.raises(RuntimeError):
             R.Recommender(R.current_config(**{**env["cfg"], **ch}), use_tuned=False, verbose=False)
 
 
 def test_tampered_catalog_is_detected(env, prepared):
     import joblib
-    p = R.artifact_dir(env["cfg"], prepared.vfp) / "cataleg.joblib"
+    p = R.artifact_dir(env["cfg"], prepared.vfp) / "cataleg_final.joblib"
     cat = joblib.load(p)
     joblib.dump({**cat, "H": cat["H"][:, :-1]}, p)
     try:
@@ -267,6 +288,11 @@ def test_main_cli_recommend_and_errors(env, prepared, monkeypatch, capsys):
     monkeypatch.setattr(R, "current_config", lambda **kw: R.current_config.__wrapped__(**{**cfg, **kw}) if False else dict(cfg))
     M.main(["recommend", "--test-index", "0"])
     out = capsys.readouterr().out
-    assert "Gènere predit:" in out and "Recomanacions:" in out and "similitud" in out
+    assert "Predicció:" in out and "RECOMANACIONS:" in out and "Similitud:" in out
     with pytest.raises(SystemExit):
         M.main(["recommend", str(env["root"] / "no_existeix.wav")])
+
+
+def main(argv=None):
+    """Compatibilitat amb l'ordre documentada; la CLI real és al mòdul del recomanador."""
+    return R.main(argv)

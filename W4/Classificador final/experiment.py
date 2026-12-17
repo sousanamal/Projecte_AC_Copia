@@ -1,4 +1,5 @@
-"""Compara tres classificadors per al model final sense avaluar el test fixat."""
+"""Compara tres classificadors, genera gràfics i desa el model final sense tocar el test."""
+import argparse
 import itertools
 import json
 import sys
@@ -9,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import joblib
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -30,17 +32,20 @@ if str(W3_A) not in sys.path:
     sys.path.insert(0, str(W3_A))
 
 from src.config import SEED
+from src.boaw import fit_dictionary, histograms
 from src.cv import fold_histograms
-from src.data import get_data_cfg
+from src.data import get_data_cfg, make_split, take
 from src.features import hop_from_overlap
+from src.cleaning import get_valid_files
 
 
 CONFIG = {"feature": "mfcc", "n_fft": 1024, "overlap": 0.25, "k": 1000}
 
-# Decisió de projecte: fixem "svm" (SVM-RBF, C=100, gamma_f=0.03) per evitar que un empat
-# numèric amb la regressió logística seleccioni un altre model en contra de l'informe.
-# Si es posa a None, es recupera el comportament original de selecció automàtica per CV.
+# Decisió de projecte: el model final és SVM-RBF; els seus hiperparàmetres es trien
+# de la graella CV existent. La comparació entre famílies es reporta sense amagar que
+# la regressió logística té una accuracy mitjana lleugerament superior.
 FINAL_MODEL = "svm"
+FINAL_MODEL_PATH = HERE / "model_final_mfcc_fft1024_hop768_k1000.joblib"
 
 MODEL_NAMES = {
     "svm": "SVM-RBF",
@@ -168,6 +173,233 @@ def write_reliability_plot(confidence, correct, path):
     figure.tight_layout()
     figure.savefig(path, dpi=160)
     plt.close(figure)
+
+
+def generate_validation_plots(search, summary):
+    """Genera les figures de validació a partir dels CSV de CV ja calculats."""
+    svm = search[search["model"] == "svm"]
+    pivot = svm.pivot(index="C", columns="gamma_f", values="accuracy_cv").sort_index()
+    fig, ax = plt.subplots(figsize=(7, 5))
+    image = ax.imshow(pivot.to_numpy(), cmap="viridis", aspect="auto")
+    ax.set(
+        xticks=np.arange(len(pivot.columns)),
+        xticklabels=[f"{value:g}" for value in pivot.columns],
+        yticks=np.arange(len(pivot.index)),
+        yticklabels=[f"{value:g}" for value in pivot.index],
+        xlabel="gamma_f (gamma = gamma_f / k)",
+        ylabel="C",
+        title="SVM-RBF · accuracy mitjana de validació (5 folds)",
+    )
+    for row in range(len(pivot.index)):
+        for column in range(len(pivot.columns)):
+            ax.text(column, row, f"{pivot.iloc[row, column]:.3f}", ha="center", va="center",
+                    color="white" if pivot.iloc[row, column] < pivot.to_numpy().mean() else "black")
+    fig.colorbar(image, ax=ax, label="Accuracy")
+    fig.tight_layout()
+    fig.savefig(RESULTS / "ajustament_svm_rbf.png", dpi=160)
+    plt.close(fig)
+
+    logreg = search[search["model"] == "logreg"].sort_values("C")
+    fig, ax = plt.subplots(figsize=(7, 5))
+    ax.errorbar(logreg["C"], logreg["accuracy_cv"], yerr=logreg["accuracy_std_folds"],
+                marker="o", capsize=4, label="Accuracy ± std dels folds")
+    ax.plot(logreg["C"], logreg["macro_f1_cv"], marker="s", label="Macro-F1")
+    ax.set_xscale("log")
+    ax.set(
+        xlabel="C (escala logarítmica)",
+        ylabel="Puntuació",
+        title="Regressió logística · efecte de C",
+    )
+    ax.grid(alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(RESULTS / "ajustament_logistica.png", dpi=160)
+    plt.close(fig)
+
+    forest = search[search["model"] == "random_forest"]
+    features_order = ["sqrt", 0.1, 0.3]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    for ax, metric, title in (
+        (axes[0], "accuracy_cv", "Accuracy"),
+        (axes[1], "macro_f1_cv", "Macro-F1"),
+    ):
+        table = forest.pivot(index="max_features", columns="min_samples_leaf", values=metric)
+        table = table.reindex(features_order)
+        image = ax.imshow(table.to_numpy(), cmap="viridis", aspect="auto")
+        ax.set(
+            xticks=np.arange(len(table.columns)),
+            xticklabels=[str(value) for value in table.columns],
+            yticks=np.arange(len(table.index)),
+            yticklabels=[str(value) for value in table.index],
+            xlabel="min_samples_leaf",
+            ylabel="max_features",
+            title=title,
+        )
+        for row in range(len(table.index)):
+            for column in range(len(table.columns)):
+                ax.text(column, row, f"{table.iloc[row, column]:.3f}", ha="center", va="center",
+                        color="white" if table.iloc[row, column] < table.to_numpy().mean() else "black")
+        fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
+    fig.suptitle("Random Forest · efecte dels hiperparàmetres (5 folds)")
+    fig.tight_layout()
+    fig.savefig(RESULTS / "ajustament_random_forest.png", dpi=160)
+    plt.close(fig)
+
+    order = summary["model"].tolist()
+    labels = [
+        f"{row.model_nom}\n{row.params}"
+        for row in summary.itertuples(index=False)
+    ]
+    x = np.arange(len(order))
+    width = 0.36
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    accuracy = summary["accuracy_cv"].to_numpy()
+    macro_f1 = summary["macro_f1_cv"].to_numpy()
+    error = summary["accuracy_std_folds"].to_numpy()
+    ax.bar(x - width / 2, accuracy, width, yerr=error, capsize=4,
+           label="Accuracy ± std dels folds", color="#4C72B0")
+    ax.bar(x + width / 2, macro_f1, width, label="Macro-F1", color="#55A868")
+    ax.set(
+        xticks=x,
+        xticklabels=labels,
+        ylabel="Puntuació",
+        ylim=(0, 1),
+        title="Millor configuració de cada família · validació creuada",
+    )
+    ax.grid(axis="y", alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(RESULTS / "comparativa_millors_classificadors.png", dpi=160)
+    plt.close(fig)
+
+    folds = [
+        np.asarray([float(value) for value in str(text).split(";")])
+        for text in summary["fold_accuracies"]
+    ]
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for index, (row, values) in enumerate(zip(summary.itertuples(index=False), folds)):
+        ax.plot(np.arange(1, len(values) + 1), values, marker="o", alpha=0.65,
+                label=f"{row.model_nom} · cada fold")
+        ax.errorbar(
+            [len(values) + 0.35 + index * 0.25],
+            [values.mean()],
+            yerr=[values.std(ddof=1)],
+            fmt="D",
+            capsize=5,
+            label=f"{row.model_nom} · mitjana ± std",
+        )
+    ax.set(
+        xticks=np.arange(1, len(folds[0]) + 1),
+        xlabel="Fold de validació",
+        ylabel="Accuracy",
+        title="Sensibilitat i estabilitat entre folds",
+    )
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=8, ncol=2)
+    fig.tight_layout()
+    fig.savefig(RESULTS / "estabilitat_folds.png", dpi=160)
+    plt.close(fig)
+
+    matrix_path = RESULTS / "matriu_confusio.csv"
+    if not matrix_path.exists():
+        raise FileNotFoundError(f"No existeix la matriu OOF necessària: {matrix_path}")
+    matrix = pd.read_csv(matrix_path, index_col=0)
+    values = matrix.to_numpy(dtype=float)
+    row_sums = values.sum(axis=1, keepdims=True)
+    normalized = np.divide(values, row_sums, out=np.zeros_like(values), where=row_sums > 0)
+    fig, ax = plt.subplots(figsize=(9, 8))
+    image = ax.imshow(normalized, cmap="Blues", vmin=0, vmax=1)
+    ax.set(
+        xticks=np.arange(len(matrix.columns)),
+        xticklabels=matrix.columns,
+        yticks=np.arange(len(matrix.index)),
+        yticklabels=matrix.index,
+        xlabel="Gènere predit",
+        ylabel="Gènere real",
+        title=f"Matriu de confusió OOF · {MODEL_NAMES[FINAL_MODEL]} (validació)",
+    )
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
+    for row in range(len(matrix.index)):
+        for column in range(len(matrix.columns)):
+            ax.text(column, row, f"{normalized[row, column]:.2f}", ha="center", va="center",
+                    color="white" if normalized[row, column] > 0.5 else "black", fontsize=7)
+    fig.colorbar(image, ax=ax, label="Fracció per gènere real")
+    fig.tight_layout()
+    fig.savefig(RESULTS / "matriu_confusio_svm_validacio.png", dpi=160)
+    plt.close(fig)
+
+
+def build_final_artifact(search):
+    """Ajusta el diccionari i SVM finals a train+validation; el test no s'usa."""
+    rows = search[search["model"] == "svm"]
+    if rows.empty:
+        raise RuntimeError("No hi ha resultats SVM a la graella de CV.")
+    best = rows.sort_values(
+        ["accuracy_cv", "macro_f1_cv", "accuracy_std_folds"],
+        ascending=[False, False, True],
+    ).iloc[0]
+    params = {"C": float(best["C"]), "gamma_f": float(best["gamma_f"])}
+    tracks, labels, genres, _ = get_data_cfg(CONFIG["feature"], CONFIG)
+    files, labels_from_files, _ = get_valid_files()
+    if len(files) != len(tracks) or not np.array_equal(labels, labels_from_files):
+        raise RuntimeError("Les pistes extretes i les etiquetes no estan alineades.")
+    split = make_split(files, labels)
+    trainval = np.concatenate((split["train"], split["val"]))
+    dictionary = fit_dictionary(take(tracks, trainval), CONFIG["k"], SEED)
+    histograms_trainval = histograms(take(tracks, trainval), dictionary)
+    classifier = make_pipeline(
+        StandardScaler(),
+        SVC(
+            C=params["C"],
+            gamma=params["gamma_f"] / CONFIG["k"],
+            probability=True,
+            random_state=SEED,
+        ),
+    )
+    classifier.fit(histograms_trainval, labels[trainval])
+    scaler_frames, kmeans = dictionary
+    bundle = {
+        "scaler_frames": scaler_frames,
+        "kmeans": kmeans,
+        "dictionary": dictionary,
+        "classifier": classifier,
+        "genres": list(genres),
+        "config": {
+            **CONFIG,
+            "model": "svm",
+            "params": params,
+            "gamma": params["gamma_f"] / CONFIG["k"],
+            "seed": SEED,
+            "training_partition": "train+validation",
+            "n_training_tracks": int(len(trainval)),
+            "probability": True,
+        },
+        "trainval_files": [files[index] for index in trainval],
+    }
+    joblib.dump(bundle, FINAL_MODEL_PATH, compress=3)
+    print(f"Model final entrenat amb {len(trainval)} pistes; artefacte: {FINAL_MODEL_PATH}")
+    return params
+
+
+def complete_existing_results():
+    """Completa gràfics i artefacte a partir dels resultats de CV ja calculats."""
+    search_path = RESULTS / "cerca_hiperparametres.csv"
+    summary_path = RESULTS / "comparacio_classificadors.csv"
+    metrics_path = RESULTS / "metriques_millor.json"
+    for path in (search_path, summary_path, metrics_path):
+        if not path.exists():
+            raise FileNotFoundError(f"Falta el resultat de CV {path}; executeu el mode de CV complet.")
+    search = pd.read_csv(search_path)
+    summary = pd.read_csv(summary_path)
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    if len(summary) != 3 or set(summary["model"]) != set(MODEL_NAMES):
+        raise RuntimeError("La comparació existent no conté els tres classificadors.")
+    if metrics.get("model") != FINAL_MODEL:
+        raise RuntimeError(
+            "Les mètriques OOF guardades no són del SVM final; executeu la validació completa abans."
+        )
+    generate_validation_plots(search, summary)
+    return build_final_artifact(search)
 
 
 def run(final_model=FINAL_MODEL):
@@ -490,4 +722,14 @@ def run(final_model=FINAL_MODEL):
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--complete-existing",
+        action="store_true",
+        help="reutilitza els resultats CV existents; genera gràfics i artefacte final",
+    )
+    arguments = parser.parse_args()
+    if arguments.complete_existing:
+        complete_existing_results()
+    else:
+        run()
