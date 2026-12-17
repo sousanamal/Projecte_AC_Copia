@@ -178,23 +178,30 @@ def write_reliability_plot(confidence, correct, path):
 def generate_validation_plots(search, summary):
     """Genera les figures de validació a partir dels CSV de CV ja calculats."""
     svm = search[search["model"] == "svm"]
-    pivot = svm.pivot(index="C", columns="gamma_f", values="accuracy_cv").sort_index()
-    fig, ax = plt.subplots(figsize=(7, 5))
-    image = ax.imshow(pivot.to_numpy(), cmap="viridis", aspect="auto")
-    ax.set(
-        xticks=np.arange(len(pivot.columns)),
-        xticklabels=[f"{value:g}" for value in pivot.columns],
-        yticks=np.arange(len(pivot.index)),
-        yticklabels=[f"{value:g}" for value in pivot.index],
-        xlabel="gamma_f (gamma = gamma_f / k)",
-        ylabel="C",
-        title="SVM-RBF · accuracy mitjana de validació (5 folds)",
-    )
-    for row in range(len(pivot.index)):
-        for column in range(len(pivot.columns)):
-            ax.text(column, row, f"{pivot.iloc[row, column]:.3f}", ha="center", va="center",
-                    color="white" if pivot.iloc[row, column] < pivot.to_numpy().mean() else "black")
-    fig.colorbar(image, ax=ax, label="Accuracy")
+    gamma_values = sorted(svm["gamma_f"].unique())
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8), sharex=True, sharey=True)
+    for ax, gamma_f in zip(axes.flat, gamma_values):
+        rows = svm[svm["gamma_f"] == gamma_f].sort_values("C")
+        ax.errorbar(
+            rows["C"],
+            rows["accuracy_cv"],
+            yerr=rows["accuracy_std_folds"],
+            marker="o",
+            capsize=4,
+            label="Accuracy ± std dels folds",
+        )
+        ax.plot(rows["C"], rows["macro_f1_cv"], marker="s", label="Macro-F1")
+        ax.set_xscale("log")
+        ax.set_xticks(rows["C"])
+        ax.set_xticklabels([f"{value:g}" for value in rows["C"]])
+        ax.set(
+            xlabel="C (escala logarítmica)",
+            ylabel="Puntuació",
+            title=f"gamma_f = {gamma_f:g} (gamma = gamma_f / k)",
+        )
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=8)
+    fig.suptitle("SVM-RBF · efecte de C i gamma_f (5 folds)")
     fig.tight_layout()
     fig.savefig(RESULTS / "ajustament_svm_rbf.png", dpi=160)
     plt.close(fig)
@@ -218,29 +225,38 @@ def generate_validation_plots(search, summary):
 
     forest = search[search["model"] == "random_forest"]
     features_order = ["sqrt", 0.1, 0.3]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
-    for ax, metric, title in (
-        (axes[0], "accuracy_cv", "Accuracy"),
-        (axes[1], "macro_f1_cv", "Macro-F1"),
-    ):
-        table = forest.pivot(index="max_features", columns="min_samples_leaf", values=metric)
-        table = table.reindex(features_order)
-        image = ax.imshow(table.to_numpy(), cmap="viridis", aspect="auto")
-        ax.set(
-            xticks=np.arange(len(table.columns)),
-            xticklabels=[str(value) for value in table.columns],
-            yticks=np.arange(len(table.index)),
-            yticklabels=[str(value) for value in table.index],
-            xlabel="min_samples_leaf",
-            ylabel="max_features",
-            title=title,
+    forest = forest.copy()
+    forest["_feature_label"] = forest["max_features"].map(
+        lambda value: "sqrt" if str(value) == "sqrt" else float(value)
+    )
+    leaf_values = sorted(forest["min_samples_leaf"].unique())
+    fig, axes = plt.subplots(1, len(leaf_values), figsize=(15, 5), sharey=True)
+    for ax, leaf in zip(axes, leaf_values):
+        rows = forest[forest["min_samples_leaf"] == leaf].copy()
+        rows["_feature_order"] = rows["_feature_label"].map(
+            {value: index for index, value in enumerate(features_order)}
         )
-        for row in range(len(table.index)):
-            for column in range(len(table.columns)):
-                ax.text(column, row, f"{table.iloc[row, column]:.3f}", ha="center", va="center",
-                        color="white" if table.iloc[row, column] < table.to_numpy().mean() else "black")
-        fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
-    fig.suptitle("Random Forest · efecte dels hiperparàmetres (5 folds)")
+        rows = rows.sort_values("_feature_order")
+        x = np.arange(len(rows))
+        ax.errorbar(
+            x,
+            rows["accuracy_cv"],
+            yerr=rows["accuracy_std_folds"],
+            marker="o",
+            capsize=4,
+            label="Accuracy ± std dels folds",
+        )
+        ax.plot(x, rows["macro_f1_cv"], marker="s", label="Macro-F1")
+        ax.set(
+            xticks=x,
+            xticklabels=[str(value) for value in rows["_feature_label"]],
+            xlabel="max_features",
+            ylabel="Puntuació",
+            title=f"min_samples_leaf = {leaf}",
+        )
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=8)
+    fig.suptitle("Random Forest · efecte de max_features i min_samples_leaf (5 folds)")
     fig.tight_layout()
     fig.savefig(RESULTS / "ajustament_random_forest.png", dpi=160)
     plt.close(fig)

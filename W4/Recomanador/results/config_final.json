@@ -1,0 +1,20 @@
+{
+  "vocab_fp": "bb36a4770b",
+  "classifier_fp": "8ad3a8ab20",
+  "SECOND_GENRE_THRESHOLD": 0.05,
+  "ALPHA": 0.0,
+  "SIMILARITY_SCALING": "none",
+  "DISTANCE_METRIC": "cosine",
+  "BOAW_NORM": "sqrt",
+  "validation_ndcg": 1.0,
+  "validation_ndcg_se": 0.0,
+  "validation_precision": 1.0,
+  "n_validation_queries": 150,
+  "classifier": "svm",
+  "classifier_params": {
+    "C": 100,
+    "gamma_f": 0.03
+  },
+  "k": 5,
+  "nota": "Triat NOMÉS amb VALIDATION. Diferències petites entre combinacions són dins del soroll (vegeu *_se)."
+}

@@ -24,12 +24,14 @@ No carrega ni avalua el test. Sense aquesta opció, executa novament la CV.
 - **Regressió logística:** `C ∈ {0.001, 0.01, 0.1, 1, 10, 100}`.
 
 SVM-RBF és la família final triada pel projecte. La millor configuració de la
-graella SVM és `C=10`, `gamma_f=0.1` (`gamma=0.0001`). La regressió logística
-té una accuracy CV lleugerament superior (`0.7256` vs. `0.7232`), així que la
-tria de SVM és una decisió explícita del projecte, no una afirmació que guanyés
-la comparació global. La cerca múltiple sobre els mateixos folds pot fer que
-les mètriques CV siguin lleugerament optimistes; el test no s'ha fet servir per
-seleccionar el model.
+graella SVM en la CV completa actual és `C=100`, `gamma_f=0.03`
+(`gamma=0.00003`). La logística (`C=0.1`) obté accuracy `0.7291 ± 0.0202` i
+Macro-F1 `0.7273`; SVM obté `0.7291 ± 0.0157` i Macro-F1 `0.7292`. La diferència
+d'accuracy entre les dues famílies és pràcticament nul·la; SVM té Macro-F1 una
+mica superior i menor desviació entre folds. La selecció final és SVM per la
+decisió explícita del projecte. La cerca múltiple sobre els mateixos folds pot
+fer que les mètriques CV siguin lleugerament optimistes; el test no s'ha fet
+servir per seleccionar el model.
 
 ## Resultats i artefacte
 
@@ -37,6 +39,9 @@ Els resultats s'escriuen a `results/`: cerca i comparació de models, mètriques
 OOF, matriu de confusió, mètriques per gènere, parelles de gèneres confoses,
 gràfics d'ajustament, comparativa i estabilitat entre folds. Les mesures de
 confiança inclouen Top-2/Top-3, confiança en encerts/errors, ECE i Brier.
+Els gràfics d'ajustament de les tres famílies mostren accuracy amb desviació
+estàndard entre folds i Macro-F1 en corbes; els altres hiperparàmetres es
+desglossen en panells per facilitar-ne la comparació.
 Per a SVM les probabilitats es calibren dins de cada fold, només amb les dades
 d'entrenament d'aquell fold.
 

@@ -45,7 +45,7 @@ SIFT_SIZE = None           # només «img»: None = el de BlocA/src/config.py (e
 # ---- 2. Classificador (el que dona les probabilitats de gènere) ----------------------------------------
 # Models provats a W2/W3: "logreg", "svm", "random_forest", "gnb" (Gaussian NB), "knn".
 CLASSIFIER = "svm"
-CLASSIFIER_PARAMS = {"C": 10, "gamma_f": 0.1}
+CLASSIFIER_PARAMS = {"C": 100, "gamma_f": 0.03}
 #   claus acceptades:  logreg {C} · svm {C, gamma_f | gamma} · random_forest {max_features, min_samples_leaf, n_estimators}
 #                      gnb {} · knn {n_neighbors}
 
@@ -247,7 +247,20 @@ def prepare(cfg=None, force=False, verbose=True):
     d.mkdir(parents=True, exist_ok=True)
     say = print if verbose else (lambda *a, **k: None)
     bundle = _load_final_model(cfg)
-    if not (d / "cataleg_final.joblib").exists() or force:
+    catalog_path = d / "cataleg_final.joblib"
+    catalog_is_current = False
+    if catalog_path.exists() and not force:
+        catalog = joblib.load(catalog_path)
+        catalog_matches_model = (
+            catalog.get("vocab_fp") == vfp
+            and catalog.get("classifier_fp") == cfp
+            and catalog.get("files") == train_files
+        )
+        if catalog_matches_model:
+            if np.asarray(catalog.get("H")).shape != (len(tr), cfg["KMEANS_K"]):
+                raise RuntimeError("Les dimensions del catàleg no concorden amb les pistes de train i el model.")
+            catalog_is_current = True
+    if not catalog_is_current:
         say(f"[prepare] Carrego el model final i transformo {len(tr)} pistes de train per al catàleg...")
         tracks = get_tracks(cfg, train_files)
         catalog = dict(
@@ -369,8 +382,7 @@ class Recommender:
         self.cfp = classifier_fingerprint(self.cfg, self.vfp)
         d = artifact_dir(self.cfg, self.vfp)
         catalog_path = d / "cataleg_final.joblib"
-        if not catalog_path.exists():
-            prepare(self.cfg, verbose=verbose)
+        prepare(self.cfg, verbose=verbose)
         bundle = _load_final_model(self.cfg)
         self.model = bundle["dictionary"]
         self.clf = bundle["classifier"]
@@ -496,21 +508,45 @@ def format_result(res, max_genres=4):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Recomana cançons amb el model final W4 ja entrenat.")
+    parser = argparse.ArgumentParser(description="Recomanador W4 amb el model final ja entrenat.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare", help="prepara el catàleg sense entrenar el model")
+    commands.add_parser("validate", help="ajusta els paràmetres del recomanador només amb validation")
     recommend = commands.add_parser("recommend", help="recomana cançons per a un àudio")
     recommend.add_argument("audio", nargs="?", help="ruta a l'àudio d'entrada")
     recommend.add_argument("--test-index", type=int, help="índex d'una pista del split test")
     recommend.add_argument("-k", type=int, help="nombre de cançons recomanades")
     recommend.add_argument("--json", action="store_true", help="retorna el resultat en JSON")
+    commands.add_parser("evaluate", help="avalua les recomanacions sobre test; executar al final")
+    commands.add_parser("info", help="mostra configuració, partició i estat del model")
     args = parser.parse_args(argv)
     cfg = validate_config(current_config())
     if args.command == "prepare":
         prepare(cfg)
         return
-    if args.command != "recommend":
-        parser.error("ordre desconeguda")
+    if args.command == "validate":
+        import avaluacio
+
+        recommender = Recommender(cfg, use_tuned=False)
+        avaluacio.validate(recommender)
+        return
+    if args.command == "evaluate":
+        import avaluacio
+
+        recommender = Recommender(cfg)
+        avaluacio.evaluate_test(recommender)
+        return
+    if args.command == "info":
+        files, _, genres, split = get_dataset(cfg)
+        bundle_path = Path(cfg["FINAL_MODEL_PATH"])
+        print(json.dumps({
+            "model_path": str(bundle_path),
+            "model_exists": bundle_path.is_file(),
+            "partition_counts": {name: len(indices) for name, indices in split.items()},
+            "genres": list(genres),
+            "recommender_results": str(paths(cfg)["results"]),
+        }, indent=2, ensure_ascii=False))
+        return
     if bool(args.audio) == (args.test_index is not None):
         parser.error("indiqueu un fitxer d'àudio o --test-index N")
 

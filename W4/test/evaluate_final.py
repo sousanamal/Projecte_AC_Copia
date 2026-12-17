@@ -1,4 +1,4 @@
-"""Avaluació d'un sol ús del model final ja ajustat, a GTZAN-test i FMA."""
+"""Avaluació d'una sola vegada per cada bundle final, a GTZAN-test i FMA."""
 import hashlib
 import json
 import sys
@@ -37,6 +37,18 @@ FMA_ROOT = S.REPO_ROOT / "data" / "fma_subset"
 FMA_SAMPLE = S.REPO_ROOT / "W3" / "BlocC" / "results" / "comparacio" / "sample_300.csv"
 OUTPUT_MARKER = S.METRICS / "model_final_execucio.json"
 OUTPUT_PREFIX = "model_final"
+
+
+def archive_previous_outputs(previous_sha):
+    suffix = previous_sha[:10]
+    for directory in (S.RESULTS, S.METRICS, S.PREDICTIONS, S.FIGURES):
+        for path in directory.glob(f"{OUTPUT_PREFIX}_*"):
+            if not path.is_file():
+                continue
+            archived = path.with_name(f"{path.stem}_sha_{suffix}{path.suffix}")
+            if archived.exists():
+                raise FileExistsError(f"No se sobreescriurà l'arxiu històric {archived}")
+            path.replace(archived)
 
 
 def extract_features(files, root, config):
@@ -239,10 +251,6 @@ def plot_test_diagnostics(y_true, prediction, probabilities, genres, test_metric
 
 def run():
     S.ensure_dirs()
-    if OUTPUT_MARKER.exists():
-        raise FileExistsError(
-            f"L'avaluació final ja s'ha executat ({OUTPUT_MARKER}); no es repetirà sobre el test."
-        )
     if not MODEL_PATH.is_file():
         raise FileNotFoundError(f"No existeix l'artefacte final: {MODEL_PATH}")
     digest = hashlib.sha256()
@@ -250,6 +258,18 @@ def run():
         for chunk in iter(lambda: artifact_file.read(1024 * 1024), b""):
             digest.update(chunk)
     artifact_sha = digest.hexdigest()
+    if OUTPUT_MARKER.exists():
+        previous_run = json.loads(OUTPUT_MARKER.read_text(encoding="utf-8"))
+        previous_sha = previous_run.get("artifact_sha256")
+        if previous_sha == artifact_sha:
+            raise FileExistsError(
+                f"Aquest bundle ja s'ha avaluat ({OUTPUT_MARKER}); no es repetirà sobre el test."
+            )
+        if not previous_sha:
+            raise RuntimeError(f"El marcador anterior no inclou l'empremta del model: {OUTPUT_MARKER}")
+        archive_previous_outputs(previous_sha)
+        print(f"Resultats de l'artefacte anterior arxivats amb el sufix sha_{previous_sha[:10]}.")
+
     bundle = joblib.load(MODEL_PATH)
     config = bundle["config"]
     expected = {"feature": "mfcc", "n_fft": 1024, "overlap": 0.25, "k": 1000, "model": "svm"}
@@ -453,7 +473,7 @@ def run():
         f"- Configuració: MFCC, n_fft=1024, solapament=25%, k=1000; "
         f"SVM C={config['params']['C']}, gamma={config['gamma']:.5g}.",
         "- L'artefacte entrenat sobre train+validation s'ha carregat; aquest script no ajusta cap transformació ni classificador.",
-        "- El test GTZAN s'ha avaluat una sola vegada. FMA és una comparació externa OOD, no forma part del test GTZAN ni de la selecció.",
+        "- Aquest bundle s'ha avaluat una vegada. FMA és una comparació externa OOD, no forma part del test GTZAN ni de la selecció.",
         "",
         "## Comparació",
         "",

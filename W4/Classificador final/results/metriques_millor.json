@@ -2,8 +2,8 @@
   "model": "svm",
   "model_nom": "SVM-RBF",
   "params": {
-    "C": 10,
-    "gamma_f": 0.1
+    "C": 100,
+    "gamma_f": 0.03
   },
   "configuracio": {
     "feature": "mfcc",
@@ -13,32 +13,32 @@
   },
   "protocol": "5-fold OOF sobre train+validation; test no avaluat",
   "metriques": {
-    "accuracy_oof": 0.7149587750294464,
-    "macro_f1_oof": 0.7128800651668559,
-    "top2_accuracy_probabilitats": 0.8527679623085983,
-    "top3_accuracy_probabilitats": 0.9151943462897526,
-    "confiança_mitjana": 0.5287352377041619,
-    "confiança_encerts": 0.5445999904269594,
-    "confiança_errors": 0.4889422422383019,
-    "ece_10_bins": 0.18858654675850256,
-    "brier_multiclasse": 0.4994482005919333,
-    "accuracy_std_folds": 0.027752819710941328,
-    "accuracy_min_fold": 0.6764705882352942,
-    "accuracy_max_fold": 0.7529411764705882,
-    "macro_f1_std_folds": 0.030951925036716465,
+    "accuracy_oof": 0.7255594817432274,
+    "macro_f1_oof": 0.7234903852074864,
+    "top2_accuracy_probabilitats": 0.8457008244994111,
+    "top3_accuracy_probabilitats": 0.9128386336866903,
+    "confiança_mitjana": 0.5393635711934857,
+    "confiança_encerts": 0.5562385606246659,
+    "confiança_errors": 0.49474986522950726,
+    "ece_10_bins": 0.19016918625934787,
+    "brier_multiclasse": 0.48713894605182667,
+    "accuracy_std_folds": 0.014084717236808188,
+    "accuracy_min_fold": 0.7058823529411765,
+    "accuracy_max_fold": 0.7411764705882353,
+    "macro_f1_std_folds": 0.012316032981199071,
     "accuracy_per_fold": [
-      0.6765,
+      0.7412,
       0.7059,
-      0.7529,
-      0.7235,
-      0.716
+      0.7176,
+      0.7353,
+      0.7278
     ],
     "macro_f1_per_fold": [
-      0.6668,
-      0.7089,
-      0.7535,
-      0.7196,
-      0.7127
+      0.7349,
+      0.7021,
+      0.7184,
+      0.728,
+      0.7199
     ],
     "n_oof": 849
   }
