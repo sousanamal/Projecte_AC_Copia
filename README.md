@@ -77,6 +77,10 @@ El que es valora no és el valor d'accuracy sinó **cada decisió de disseny i l
 │       ├── results/             <- split.json, split/, sweep/<partició>/, classifiers/<partició>/, comparacio/
 │       │   └── anterior_graella_completa/ <- resultats del protocol anterior
 │       └── README.md
+│   └── results_definitius/      <- RESULTATS DEFINITIUS W2+W3 (només llegeix els CSV; no en recalcula cap)
+│       ├── genera_grafics.py    <- regenera els 10 gràfics definitius
+│       ├── ANALISI_RESULTATS.md <- anàlisi completa Blocs A, B i C + respostes metodològiques
+│       └── 01_…10_*.png         <- k continu, n_fft continu, solapament, cost, MFCC vs Log-Mel, classificadors, confusió, B, C
 └── W4/                          <- Setmana 4 (pendent): test fora de distribució + producte final
 ```
 
@@ -178,6 +182,20 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 
 --------------------------------------------------------------------------------
 
+### Configuració final (W2 + W3) → fase final
+
+> Anàlisi completa i gràfics: [`W3/results_definitius/ANALISI_RESULTATS.md`](W3/results_definitius/ANALISI_RESULTATS.md) · regenerar: `python W3/results_definitius/genera_grafics.py`
+
+| Paràmetre | Valor triat | Per què (decisió) |
+| ------ | ------ | ------ |
+| Representació | **MFCC (20)** | 5-fold aparellat: guanya Log-Mel amb els 3 classificadors (+5.4 / +3.8 / +2.2 pts, 4/5 folds) (D14) |
+| Finestra | **n_fft = 1024 (46 ms)** | Accuracy plana de 128 a 1024, baixa des de 2048; la més barata de la zona plana (D8, D14) |
+| Solapament | **25%** | Sense efecte mesurable (rang ≤ 0.3 pts); cost ×1.33 vs ×2 i ×4; cobreix les vores de la finestra de Hann (D14) |
+| Vocabulari | **k = 1000** | Pujada fins a k ≈ 500 i plateau fins a 3000 (W2+W3 units) (D8) |
+| Classificador | **Regressió logística, C = 0.01** | 0.761 ± 0.030; empata amb SVM-RBF (0.756) i supera RF (+7.2 pts, 5/5 folds) (D10) |
+
+Pendent abans de W4: reexecutar `python W3/BlocA/experiments/03_classifiers.py --feature mfcc --n_fft 1024 --overlap 0.25 --k 1000` (l'ajust de W3 es va fer amb 256/50%, k=3000; la diferència és dins del soroll però cal fer-ho per coherència).
+
 ### Resum de resultats de la Setmana 2
 
 | | Resultat (validation, 150 pistes, soroll ≈ ±7 punts) |
@@ -192,18 +210,14 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 
 ### Resum de resultats de la Setmana 3 · Bloc A
 
-> ⚠️ **Protocol canviat.** Els resultats de `W3/BlocA/results/anterior_graella_completa/` són els de GTZAN amb el
-> protocol anterior (graella completa k × finestra i K-fold imbricat). El codi ara fa l'escombrat en **dues etapes** i
-> la **validació creuada simple** dels classificadors; cal executar `python W3/BlocA/experiments/00_run_all.py` per
-> omplir `W3/BlocA/results/` amb el protocol nou (s'ha provat de punta a punta amb dades sintètiques).
-
-| | Protocol anterior (GTZAN, K-fold 5, mitjana ± std) | Protocol nou |
-| ------ | ------ | ------ |
-| Millor representació MFCC | k=1000, n_fft=256, 50%: **0.695 ± 0.038** (RF) | _pendent_ (`results/sweep/mfcc/etapa2_analisi.md`) |
-| Millor representació log-mel | k=1000, n_fft=1024, 75%: 0.667 ± 0.048 | _pendent_ |
-| Imatge SIFT dens (step 12, size 16) | k=500: 0.570 ± 0.040 (W2, columnes: 0.591) | _pendent_ (ara també s'escombren step i size) |
-| k fixa per a l'etapa 1 | — | **k=1000** (`results/sweep/justificacio_k_fixa.md`: k=500 deixava la millor finestra MFCC en última posició) |
-| Classificadors (MFCC) | LogReg 0.735 ± 0.034 · SVM 0.735 ± 0.021 · RF 0.681 ± 0.018 (imbricat) | _pendent_ (`results/classifiers/mfcc/analisi.md`) |
+| | Resultat (protocol nou, GTZAN) |
+| ------ | ------ |
+| Sweep etapa 1 (k=1000, 150 pistes) | MFCC: les 12 finestres indistingibles (0.653–0.720); Log-Mel 0.653–0.727; SIFT: `size` petit clarament millor (8 px: 0.647 vs 32 px: 0.507) |
+| k (W2+W3 units, MFCC 1024/25%) | 0.471 (k=10) → 0.704 (k=500) → 0.707–0.713 (k=500–3000): plateau a partir de k ≈ 500 |
+| Millor classificador 5-fold (849 pistes) | **MFCC + LogReg 0.761 ± 0.030** ≈ MFCC + SVM 0.756 ± 0.037 > RF 0.689; Log-Mel SVM 0.718; SIFT SVM 0.666 |
+| MFCC vs Log-Mel | El sweep (màxim de 25, una validació) deia Log-Mel 0.753 vs 0.727; de mitjana empaten (0.702 vs 0.697). Amb 5-fold aparellat **MFCC guanya** amb els 3 classificadors |
+| Ajust d'hiperparàmetres | ≤ 1.8 pts excepte SVM + Log-Mel (+4.5); LogReg i RF plans (rang ≈ 3 pts), SVM-RBF molt sensible (rang 27 pts) |
+| Confiança (RF, out-of-fold) | Top-1 0.688 · top-3 0.905 (MFCC); sota-confiat (ECE ≈ 0.25) |
 
 ### Resum de resultats de la Setmana 3 · Bloc B
 
@@ -226,7 +240,7 @@ Detalls del Bloc A: [`W3/BlocA/README.md`](W3/BlocA/README.md).
 | Fuga amb un split aleatori per pistes | 80.9% de val i 78.9% de test tindrien l'artista a train |
 | Mostra reduïda actual (300 pistes, 224 artistes) | train 210 / val 45 / test 45; 0 artistes compartits; amb split aleatori, 42.2% de val i 24.4% de test tenen l'artista a train |
 | Comparació random vs artist (protocol anterior) | test: random 0.689 vs artist 0.489 (`W3/BlocC/results/comparacio/`, 45 pistes de test) |
-| Comparació random vs artist (protocol nou: escombrat sense K-fold + CV simple, per a cada partició) | _pendent_ (`python W3/BlocC/main.py`) |
+| Comparació random vs artist (protocol nou: escombrat sense K-fold + CV simple, per a cada partició) | CV: el split per artista dona 1–5 pts menys als 6 parells model×representació; test: **random 0.711 vs artist 0.511** (+20 pts, EE ≈ 7 pts per xifra) |
 
 --------------------------------------------------------------------------------
 
@@ -426,16 +440,17 @@ Cost: 12 + 5×4 = 32 avaluacions per característica, davant de 12×5 = 60 si es
 * k=1000 és la més barata que compleix el criteri a les quatre combinacions (GTZAN/FMA × MFCC/mel). k=2000 no millora i costa el doble.
 * Fins i tot amb k=1000 el rànquing no és perfecte (Spearman ≈ 0.83): per això a l'etapa 2 hi passen les 5 millors i no només la primera.
 
-Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/sweep/<feature>/etapa1_analisi.md`, `etapa2_analisi.md`, gràfiques `e1_*` i `e2_*`).
+Etapes 1 i 2 amb el protocol nou (GTZAN; `W3/BlocA/results/sweep/<feature>/`, gràfics definitius `W3/results_definitius/01–04`):
 
-| | Accuracy a validation (± EE) | Notes |
+| | Accuracy a validation (± EE 3.7 pts) | Notes |
 | ------ | ------ | ------ |
-| Millor finestra, etapa 1 (k=1000) · MFCC / mel | | |
-| Millors paràmetres SIFT, etapa 1 (k=1000) | | |
-| Millor k, etapa 2 · MFCC / mel / imatge | | |
-| Control de hop (mateix hop, finestra diferent) | | |
+| Millor finestra, etapa 1 (k=1000) · MFCC / mel | 256/25%: 0.720 / 256/75%: 0.727 | MFCC: 12/12 finestres indistingibles; 1024/25% (0.707) passa a l'etapa 2 |
+| Millors paràmetres SIFT, etapa 1 (k=1000) | step=8, size=8: 0.647 | `size` 32 → 0.47–0.51: efecte real; `step` només canvia el cost |
+| Millor k, etapa 2 · MFCC / mel / imatge | 3000: 0.727 / 2000: 0.753 / 1000: 0.647 | Tot dins del soroll a partir de k=500; el màxim és un pic sorollós |
+| Corba contínua k (W2+W3, MFCC 1024/25%) | 0.471 (10) → 0.644 (50) → 0.704 (500) → 0.707 (1000) → 0.707 (3000) | W2 i W3 coincideixen a k=200 i 500 |
+| Corba contínua n_fft (W3 k=1000 + W2 k=500, MFCC / mel) | pla 128–1024 (0.68–0.71); 4096: 0.675 / 0.623 | la finestra llarga perjudica, sobretot Log-Mel |
 
-**Decision.** S'escombra en dues etapes amb **k=1000 fixa** a l'etapa 1 (`K_FIX` a `src/config.py`) i **les 5 millors** (`TOP_N`) passen a l'etapa 2. *(Completar amb `etapa2_analisi.md`: configuració final que fan servir 02, 03 i el Bloc B; si l'òptim torna a ser a la vora — n_fft=128 o k=3000 — ampliar-la.)*  
+**Decision.** S'escombra en dues etapes amb **k=1000 fixa** a l'etapa 1 i **les 5 millors** passen a l'etapa 2. Com que l'òptim de l'etapa 2 queda a la vora (k=3000, n_fft=128–256) però **tot el plateau és dins del soroll**, no s'amplia la graella: s'uneixen les corbes de W2 i W3 (k 10→3000, n_fft 128→4096) i es tria dins de la zona plana pel cost (D14): **n_fft=1024, k=1000**.  
 **Owner.** Amal
 
 --------------------------------------------------------------------------------
@@ -445,7 +460,7 @@ Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/s
 **Problem.** Amb 150 pistes de validació l'error estàndard era ≈ ±3.7 punts: moltes diferències de W2 eren indistingibles del soroll, i només una part de les dades servia per avaluar.  
 **Hypothesis.** K-fold (5) sobre train+validation avalua cada pista un cop (≈ 850 pistes), redueix el soroll de l'estimació i permet comparar configuracions de forma aparellada. El diccionari K-Means s'ha de reajustar dins de cada fold perquè no hi hagi fuga.  
 **Experiment.** La confiança i els classificadors de W3 usen els mateixos 5 folds estratificats sobre train+validation (l'escombrat de paràmetres, en canvi, fa servir una sola validació: D8); el **test és el de W2 i no es toca**. La configuració `k=500, n_fft=512, 50%` era a la graella completa anterior (`results/anterior_graella_completa/`), així que es pot comparar directament amb el 0.718 de W2. Link: [W3/BlocA/src/data.py](W3/BlocA/src/data.py), [W3/BlocA/src/cv.py](W3/BlocA/src/cv.py)  
-**Result.** ⏳ *Pendent d'executar.* Es veu a `classifiers/<feature>/analisi.md` (std entre folds).
+**Result.** Amb 5-fold la std entre folds és 2–5 pts i les diferències **aparellades** tenen EE d'1–2 pts, cosa que permet veure efectes que una sola validació no veia: MFCC > Log-Mel (+3.8 ± 1.2 pts amb SVM, 4/5 folds) i LogReg/SVM > RF (+6.7 a +7.2 pts, 5/5 folds). El sweep d'una sola validació, en canvi, donava Log-Mel com a millor per un pic sorollós (`W3/results_definitius/05_mfcc_vs_logmel.png`).
 
 | | W2 (una validació) | W3 (K-fold) |
 | ------ | ------ | ------ |
@@ -453,7 +468,7 @@ Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/s
 | Error estàndard binomial | ≈ ±3.7 pts | ≈ ±1.6 pts (849 pistes) |
 | `k=500, n_fft=512, 50%` | 0.718 | 0.675 ± 0.040 (std entre folds; protocol anterior) |
 
-**Decision.** *(Completar. Recordar que K-fold no elimina la fuga per artista de GTZAN: només el Bloc C la mesura.)*  
+**Decision.** Les decisions entre representacions i classificadors es prenen amb 5-fold aparellat, no amb el màxim del sweep. K-fold no elimina la fuga per artista de GTZAN: el Bloc C mostra que pot inflar l'accuracy (D13).  
 **Owner.** Amal
 
 --------------------------------------------------------------------------------
@@ -470,15 +485,17 @@ Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/s
 | Random Forest (300 arbres) | `max_features` ∈ {sqrt, 0.1, 0.3} × `min_samples_leaf` ∈ {1, 3, 5} (9) | El nombre d'arbres no s'ajusta (més arbres no empitjora, només costa). `max_features` decideix quantes paraules mira cada divisió (sqrt(1000) ≈ 3% vs 10% vs 30%); `min_samples_leaf` limita la profunditat i és la manera directa de regularitzar. `max_depth` es treu: és redundant amb `min_samples_leaf` (l'imbricat triava `None` a 4/5 folds). Inclou el de W2 (sqrt, 1). |
 | SVM-RBF | C ∈ {1, 10, 100} × gamma = f/d amb f ∈ {0.03, 0.1, 0.3, 1} (12) | C = cost dels errors al train; gamma = abast del nucli. Després de l'`StandardScaler`, `gamma='scale'` ≈ 1/d (f=1, el de W2). L'imbricat triava gamma = 0.1/d als 5 folds i C = 10-100: la graella se centra aquí i hi afegeix C=1 (més regularitzat) i f=0.03 (nucli més ample). |
 
-**Result.** ⏳ *Pendent d'executar amb el protocol nou.* Dades a `W3/BlocA/results/classifiers/<feature>/`: `cerca_hiperparametres.csv` (mitjana, std, mín, màx i veredicte de cada valor), `resultats_folds.csv`, `metriques.csv` (millor de cada model), `comparacio_millors.csv`, gràfiques `cerca_<model>.png` (accuracy vs. hiperparàmetre, amb train), `comparacio.png` (millor vs. default W2), `folds.png` (estabilitat entre folds), `analisi.md`. Referència del protocol anterior (imbricat, MFCC): LogReg 0.735 ± 0.034, SVM 0.735 ± 0.021, RF 0.681 ± 0.018.
+**Result.** Dades a `W3/BlocA/results/classifiers/<feature>/`: `cerca_hiperparametres.csv` (mitjana, std, mín, màx i veredicte de cada valor), `resultats_folds.csv`, `metriques.csv` (millor de cada model), `comparacio_millors.csv`, gràfiques `cerca_<model>.png` (accuracy vs. hiperparàmetre, amb train), `comparacio.png` (millor vs. default W2), `folds.png` (estabilitat entre folds), `analisi.md`. Referència del protocol anterior (imbricat, MFCC): LogReg 0.735 ± 0.034, SVM 0.735 ± 0.021, RF 0.681 ± 0.018.
 
 | Classificador | Millor valor | Accuracy (± std folds) | mín–màx | Train−val | Default W2 | Valors indistingibles del millor |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| Regressió logística | | | | | | |
-| Random Forest | | | | | | |
-| SVM-RBF | | | | | | |
+| Regressió logística | C=0.01 | **0.761 ± 0.030** | 0.729–0.788 | 0.24 | C=1: 0.752 | 5 de 6 (rang 2.8 pts) |
+| Random Forest | mf=0.1, msl=1 | 0.689 ± 0.033 | 0.657–0.741 | 0.31 | sqrt, 1: 0.688 | 6 de 9 (rang 2.9 pts) |
+| SVM-RBF | C=10, γ=0.3/d | 0.756 ± 0.037 | 0.706–0.794 | 0.24 | C=10, γ=1/d: 0.746 | 5 de 12 (rang **26.6 pts**) |
 
-**Decision.** *(Completar amb `analisi.md`. Si molts valors són indistingibles del millor, triar el més regularitzat/senzill d'entre ells; entre models, preferir el més estable entre folds si les mitjanes empaten. Hiperparàmetres per a B i W4: `best_hyperparams.json`.)*  
+(MFCC, fft=256, ov=50%, k=3000, 5 folds.) LogReg ≈ SVM (Δ 0.5 ± 0.8 pts); tots dos superen RF (5/5 folds). Log-Mel: SVM 0.718, LogReg 0.707, RF 0.667; SIFT: SVM 0.666, LogReg 0.662, RF 0.629. LogReg i RF són plans perquè amb d ≫ n les classes ja són separables (train 0.999) i el RF es regularitza pel promig d'arbres; l'SVM-RBF depèn de la interacció C × γ i infraajusta amb C=1 i γ petita (`W3/results_definitius/06` i `07`).
+
+**Decision.** **Regressió logística amb C=0.01** (el valor més regularitzat dels equivalents) com a classificador final; empata amb l'SVM-RBF però és més simple, més estable entre folds, més ràpida i amb probabilitats més ben calibrades. L'SVM-RBF (C=10, γ=0.3/d) queda com a alternativa. Cal tornar a ajustar-los amb la configuració final (D14) abans del test.  
 **Owner.** Amal
 
 --------------------------------------------------------------------------------
@@ -536,6 +553,26 @@ Etapes 1 i 2 amb el protocol nou: ⏳ *pendent d'executar amb GTZAN* (`results/s
 
 **Decision.** S'usa aquest split (`W3/BlocC/results/split.json`, llavor 42) com a partició fixa de FMA; el test no es toca fins a l'avaluació final i no es refà amb `--force`. El Bloc C aplica el mateix protocol que el Bloc A (escombrat en dues etapes sense K-fold i validació creuada simple, D8 i D10), per al split per artista i per a l'aleatori: `python W3/BlocC/main.py`. Pendent: executar-lo amb l'àudio FMA i comparar l'accuracy amb un split aleatori per quantificar quant la inflava la fuga per artista.  
 **Owner.** Mar
+
+--------------------------------------------------------------------------------
+
+#### D14 · Configuració definitiva: MFCC, n_fft=1024, solapament 25%, k=1000 (W2 + W3)
+
+**Problem.** Entre les millors configuracions de finestra, solapament i k les diferències són dins del soroll (±3.7 pts), i els gràfics de W3 semblaven contradir-se: `01_millor_per_caracteristica` donava Log-Mel com a millor i `comparacio.png` MFCC. A més, cada setmana només havia mirat un tros dels rangs (k 10–500 a W2 i 200–3000 a W3; n_fft 512–4096 a W2 i 128–1024 a W3), i el solapament no tenia justificació.  
+**Hypothesis.** (1) Unint els rangs de W2 i W3 amb la mateixa finestra es veurà una corba contínua amb pujada i plateau (k) o pla i baixada (n_fft). (2) La contradicció MFCC/Log-Mel és soroll de selecció (màxim de 25 mesures d'una sola validació) i es resol amb la comparació aparellada de 5 folds. (3) Dins de la zona equivalent, el cost computacional, la parsimònia i l'estabilitat permeten triar sense perdre accuracy.  
+**Experiment.** Sense recalcular cap CSV: `W3/results_definitius/genera_grafics.py` llegeix `W2/results/` i `W3/Bloc{A,B,C}/results/` i genera les corbes contínues (01–02), l'efecte del solapament (03), el cost frames-temps (04), la comparació MFCC vs Log-Mel holdout vs 5-fold aparellat (05), default vs ajustat (06), sensibilitat d'hiperparàmetres (07) i matrius de confusió (08). Link: [W3/results_definitius/ANALISI_RESULTATS.md](W3/results_definitius/ANALISI_RESULTATS.md)  
+**Result.**
+
+| Pregunta | Evidència |
+| ------ | ------ |
+| k | MFCC 1024/25%: 0.471 (10) → 0.704 (500) → 0.707–0.713 (500–3000); temps 10 s (500) → 18 s (1000) → 52 s (3000) |
+| n_fft | Pla de 128 a 1024 (MFCC 0.684–0.707); 2048: 0.685; 4096: 0.675 (Log-Mel: 0.623) |
+| Solapament | W2: 0.624 / 0.624 / 0.627 / 0.625 (MFCC, 0–75%); frames ×1 / ×1.33 / ×2 / ×4 |
+| Cost | 1024/25%: 862 frames/pista, 18 s; 256/25% (millor etapa 1, +1.3 pts dins del soroll): 3 446 frames, 23 s; 128/75%: 20 672 frames, 51 s |
+| MFCC vs Log-Mel | Sweep: màxim 0.727 vs 0.753, mitjana 0.697 vs 0.702 (empat). 5-fold aparellat: +5.4 ± 2.3 (LogReg), +3.8 ± 1.2 (SVM), +2.2 ± 1.5 (RF) a favor de MFCC |
+
+**Decision.** **MFCC (20), n_fft=1024, solapament=25%, k=1000, regressió logística C=0.01.** MFCC perquè guanya amb 5-fold aparellat i és més compacta (20 vs 40 dimensions, decorrelada per la DCT, menys sobreajust, més barata); 1024 perquè és la finestra més barata de la zona plana i 46 ms és l'escala on la música és quasi estacionària; 25% perquè és el mínim que cobreix les vores de la finestra de Hann amb només ×1.33 frames; k=1000 perquè és dins del plateau a les dues setmanes. L'elecció inicial de Log-Mel es descarta: no té suport a les dades.  
+**Owner.** Grup
 
 --------------------------------------------------------------------------------
 
